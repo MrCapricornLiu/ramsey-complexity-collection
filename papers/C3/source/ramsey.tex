@@ -1,0 +1,80 @@
+\section{Minimum unsatisfiable subformulas}\label{sec:ramsey}
+
+In any unsatisfiable subformula of the binary Ramsey formula, fixing
+either value of the selector bit produces a closed system covered by
+Theorem~\ref{thm:total}; combining the two resulting lower bounds
+requires only accounting for the diagonal clauses shared by both
+branches.
+
+\begin{proof}[Proof of Corollary~\ref{cor:ramsey}]
+Use $m$ bits to encode each vertex name $x_i$, introduce a selector bit
+$y$, and fix a single bijection from bit strings to vertices across all
+positions. For every pair $i<j$ and every ordered pair of names $u,v$,
+the formula contains the clause
+\[
+ (x_i\ne u)\ \lor\ (x_j\ne v)\ \lor\
+   \begin{cases}
+      \bot &u=v,\\
+      (y=G(u,v)) &u\ne v ,
+   \end{cases}
+\]
+where name inequalities expand as disjunctions of bit inequalities and
+$G(u,v)$ denotes the adjacency bit under this labeling. Each pair $i<j$
+thus contributes $n$ diagonal clauses ($u=v$) and $n(n-1)$ off-diagonal
+clauses for ordered pairs of distinct names---in particular, $(u,v)$
+and $(v,u)$ yield distinct clauses whenever $u\ne v$---giving a total
+of $\binom{3m}2 n^2$ clauses.\footnote{Here we count the individual
+clauses defined in~\cite[p.~256]{LPRT}. The summary count on the
+following page differs from the count obtained from that definition.}
+
+For either choice of $s\in\{0,1\}$, specializing $y=s$ produces a
+system in the framework of Theorem~\ref{thm:total}. In any
+unsatisfiable subformula, the off-diagonal prohibitions for this sign
+together with \emph{all} diagonal pairs must form a closed system.
+Since all diagonal clauses across the entire formula contribute only
+$\binom{3m}2/n=o(1)$ to the normalized cost $T$, applying
+Theorem~\ref{thm:total} at $\eta=1$ requires at least $(1-o(1))m^2n^2$
+off-diagonal clauses for each sign, and these two families of
+off-diagonal clauses are disjoint. Conversely, applying the final
+first-moment estimate of Section~\ref{sec:count} to both the random
+graph and its complement shows that with high probability neither sign
+admits a homogeneous set of size $2m$. Keeping all clauses on the first
+$2m$ positions therefore renders the formula unsatisfiable at cost
+$\binom{2m}2 n^2$, while restricting to a single sign costs
+$(1+o(1))m^2n^2$ by concentration of the two adjacency densities,
+establishing the ratio $4/9+o(1)$.
+
+Now suppose an unsatisfiable subformula has size at most $(1+o(1))$
+times the minimum. Subtracting the lower bound for one sign leaves at
+most $(1+o(1))m^2n^2$ clauses for the other sign, so we may apply
+stability to each sign separately and discard all diagonal terms in the
+comparison at a negligible cost of $o(m^2 n^2)$. Note that the two
+resulting sets of positions need not coincide: indeed, keeping all
+required clauses on two distinct $2m$-subsets (one per sign) produces
+near-minimum unsatisfiable subformulas with high probability. Because
+the underlying threshold and stability events are uniform, every
+conclusion holds simultaneously for all common labelings. As usual, the
+asymptotic stability statement means that any prescribed accuracy in
+the conclusion holds with high probability once the relative excess in
+the hypothesis is a sufficiently small fixed constant.
+\end{proof}
+
+\paragraph{Input clauses and proof nodes.}
+Let $u_*$ denote the minimum size of an unsatisfiable subformula, and
+consider any refutation in which each line is either an input clause or
+a semantic consequence of at most two preceding lines. At least $u_*$
+distinct input clauses must appear among the ancestors of the final
+contradiction, since otherwise an assignment satisfying those input
+clauses would satisfy every ancestor and hence the conclusion itself.
+
+Form the subgraph induced by the final contradiction and its ancestors,
+letting $l$ denote its number of sources and $t$ its number of
+non-source nodes. This subgraph is weakly connected and every one of
+its $t$ non-source nodes has in-degree at most two, whence
+$l+t-1\le2t$ and therefore $l+t\ge2u_*-1$, even when derived lines are
+freely reused. An analogous bound applies to binary search trees in
+which every reachable leaf outputs a single input clause falsified by
+all assignments reaching that leaf: the set of clauses labeling the
+leaves must be unsatisfiable, forcing at least $u_*$ leaves. Both lower
+bounds hold irrespective of the strength of the inference rules applied
+to the chosen clauses.

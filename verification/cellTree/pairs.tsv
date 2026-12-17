@@ -1,0 +1,4 @@
+Ramsey.CellTree.result	Ramsey.CellTree.Goal
+Ramsey.CellTree.finite_result	Ramsey.CellTree.FiniteGoal
+Ramsey.CellBasis.result	Ramsey.CellTree.CellGoal
+Ramsey.CellRate.result	Ramsey.CellTree.VolumeGoal

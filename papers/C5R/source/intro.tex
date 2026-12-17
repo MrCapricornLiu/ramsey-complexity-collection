@@ -1,0 +1,93 @@
+\section{Introduction}
+
+The diagonal Ramsey number $R_\ell(t)$ is the least integer $n$ such
+that every $\ell$-coloring of the pairs of $[n]$ contains a
+monochromatic $t$-set. The construction of Conlon and Ferber~\cite{CF}
+and subsequent algebraic and geometric methods~\cite{Wig,Sawin,CP,ALM}
+gave exponential improvements over random colorings for several
+values of $\ell$. More recently,
+Brada\v{c}~\cite[Theorem~1.6]{Bradac} proved that for every fixed
+$\ell\ge3$,
+\[
+                      R_\ell(t)=\Omega(2^{(\ell-1)t/2}).
+\]
+As a baseline, overlay $\ell-1$ independent copies of Brada\v{c}'s
+ordered $K_t$-free graph on a common vertex set, coloring each pair
+by the first copy in which it appears and assigning all remaining
+pairs the final color. Because a fixed $t$-set avoids any single
+copy with probability $2^{-\binom t2+O(\log^2t)}$, counting the
+unordered $t$-sets that avoid all copies and deleting one vertex
+from each already achieves a prefactor of $(1-o(1))t/e$ ahead of
+$2^{(\ell-1)t/2}$ for fixed $\ell$ (see Appendix~\ref{sec:delete},
+which also records a near-diagonal two-color consequence).
+
+By reserving two colors for the final stage and applying the
+Lov\'asz local lemma, we gain a further asymptotic factor of
+$2^{(\ell-1)/2}$ for fixed $\ell$, with a threshold on $t$
+independent of $\ell$.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $A_0,t_0$ such that for all integers
+$t\ge t_0$ and $\ell\ge3$,
+\[
+   R_\ell(t)\ge\frac te\,
+   2^{(\ell-1)\left((t+1)/2-A_0(\log_2 t)^2/t\right)} .
+\]
+\end{theorem}
+
+In particular, the prefactor $t/e$ ahead of $2^{(\ell-1)(t+1)/2}$
+is attained up to a $1-o(1)$ factor whenever $\ell=o(t/\log^2 t)$,
+while for fixed $\ell$ the leading exponential growth rate
+matches~\cite{Bradac}.
+
+\paragraph{The large-color regime.}
+When the number of colors is very large, the bound
+$R_\ell(3)\ge(c\ell^{1/3}/\log\ell)^\ell$ of
+OpenAI~\cite[Chapter~9, Theorem~1.1]{Ten} yields stronger estimates
+via lexicographic products whenever $\log\ell$ grows much faster
+than $t/\log t$. Indeed, taking the product of
+$\floor{\log_2(t-1)}$ copies of a triangle-free coloring on the same
+palette and coloring each pair by the first coordinate in which its
+endpoints differ ensures that, among the vertices of a monochromatic
+clique sharing any given prefix, at most two values can appear in
+the next coordinate---since three would form a monochromatic
+triangle---so every monochromatic clique has size at most
+$2^{\floor{\log_2(t-1)}}\le t-1$. In this regime, the logarithm of
+the number of vertices is at least of order $\ell\log\ell\log t$.
+
+\paragraph{Overview and the role of the last two colors.}
+In Spencer's local lemma proof~\cite{Spencer}, the event that a
+given set is monochromatic interacts only with sets sharing at least
+two vertices, yielding a neighborhood scale of $\binom n{t-2}$.
+Because Brada\v{c}'s ordered graph assigns random labels to
+vertices, however, even a single shared vertex induces shared random
+variables. Two avoidance events sharing one vertex are independent.
+Indeed, invertible changes of basis on the row labels, with the
+inverse transpose on the column labels, act transitively on labels,
+so conditioning on the shared label changes neither probability.
+A dependency graph for the local lemma would require each event
+to be independent of the entire family of its non-neighbors.
+
+To recover pair-based dependencies, we stop after $\ell-2$ ordered
+layers and color the remaining pairs independently and uniformly
+with red and blue. Conditional on the layers, two monochromaticity
+events share a random variable only when their underlying sets share
+an uncolored pair. Because some pairs belong to far more surviving
+$t$-sets than others, we separate out a small family of exceptional
+events and control the ordinary events via the \emph{load} of each
+uncolored pair---the sum of the conditional probabilities of the
+ordinary events containing it.
+
+We suppress excessive loads by exposing and coloring selected pairs
+in advance. For three colors, it suffices to expose pairs whose
+endpoints share a row or column label (Section~\ref{sec:three}). For
+more colors, we measure how likely a small labeled set is to extend
+to a $t$-set avoiding every layer, weighting this conditional
+probability by rank defects to offset repeated demands on exposed
+pairs (Sections~\ref{sec:patterns} and~\ref{sec:projections});
+thresholding this quantity dictates both which vertices to delete
+and which pairs to expose (Section~\ref{sec:expose}). Finally, we
+bound the remaining loads via a restricted moment that counts
+ordered lists of $t$-sets through a fixed pair in which each
+successive set introduces at least one new vertex, a restriction
+that keeps our estimates uniform in $\ell$.

@@ -1,0 +1,111 @@
+\section{Formal statements and scope}\label{app:verification}
+
+The accompanying Lean~4.35.0 formalization employs two verification
+profiles relevant to this paper, \texttt{sensitivity} and
+\texttt{extended}. Below we summarize the formal encodings, list the
+seven principal theorem--goal pairs in the first profile, and
+delineate which results are machine-checked versus proved in the
+text.
+
+\paragraph{Encoding.}
+In \texttt{BinaryRamsey.Branch}, the input predicate
+\texttt{IsInput} indexes clauses by strictly increasing position
+pairs. Regular resolution trees are formalized by
+\texttt{LiteralTree}, which counts every node, forbids pivot reuse
+along any path, and requires each pivot to be a fresh singleton
+variable, whereas \texttt{Refutation} permits arbitrary parity
+pivots and semantic weakening. In \texttt{Ramsey}, the binary
+semantic affine model is encoded by \texttt{Parity.Refutation}
+instantiated at \texttt{Parity.cliqueLeaf}, with affine subspaces
+(including the empty set) characterized by closure under triple XOR.
+Polynomial calculus is formalized by the inductive predicate
+\texttt{PC} applied to \texttt{cliqueInputs} under an explicit
+formal degree limit, which is invariant under unfolding shared lines
+into derivation trees. Although the semantic and algebraic encodings
+allow either ordering of two distinct positions, simultaneously
+swapping their vertex names yields identical constraints; theorems
+concerning graph representations quantify uniformly over all
+representations of the reindexed simple graph.
+
+\paragraph{Principal declarations.}
+All identifiers below reside in the \texttt{Ramsey} namespace. The
+seven rows list the theorem--goal pairs checked in
+\texttt{sensitivity}, with the second pair also included in
+\texttt{extended}.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.47\linewidth}%
+                   >{\raggedright\arraybackslash}p{.48\linewidth}@{}}
+\hline
+Result & Proof and goal\\
+\hline
+Theorem~\ref{thm:tree}, extrema included &
+\texttt{TreeProfile.result}, \texttt{TreeProfile.Goal}\\
+Theorem~\ref{thm:large}, large-support extrema and witness &
+\texttt{Palette.Maximum.tradeoff}, \texttt{Palette.Maximum.Goal}\\
+Section~\ref{sec:trees}, support below $c$ &
+\texttt{TreeUpper.result}, \texttt{TreeProfile.UpperGoal}\\
+Theorem~\ref{thm:small}, degree upper bound &
+\texttt{Capacity.result}, \texttt{Capacity.Goal}\\
+Theorem~\ref{thm:small}, degree lower bound &
+\texttt{Expansion.result}, \texttt{Expansion.Goal}\\
+Proposition~\ref{prop:board}, degree statement &
+\texttt{Expansion.board}, \texttt{Expansion.BoardGoal}\\
+Lemma~\ref{lem:graph}, existence up to a constant fraction &
+\texttt{ExpansionGraph.result}, \texttt{ExpansionGraph.Goal}\\
+\hline
+\end{tabular}
+\end{center}
+
+Instantiating \texttt{Palette.Maximum.Goal} with auxiliary
+parameters $1,2$ and projecting to the four cost measures studied
+here yields the large-support theorem (additional conjuncts on
+products and equations lie outside the scope of this paper). The
+threshold $2c^2$ enters the large-support statement directly, while
+the full regular-tree statement evaluates the small-support formula
+at equality. For all $m\ge 2^{23}$, \texttt{Palette.original}
+establishes the identity bounds and \texttt{Palette.sensitivity}
+supplies the explicit finite inequalities for every admissible
+labeling and for the witnessing involution; the identity bounds
+extend to all $m\ge8$ directly from \texttt{Palette.baseline},
+because $8c\le m$ and $d<c$ entail $d\le m$, $c+1\le 3m$, and
+$2c+d\le m$. Internally, the proof relies on the supporting
+declarations \texttt{Palette.rich\_packed\_half}, the detection
+lemmas \texttt{Palette.Rich.detects} and
+\texttt{Palette.Rich.regular}, and the restricted lower bounds
+\texttt{Palette.Section.pc} and \texttt{Palette.Section.affine}.
+
+In the small-support tree regime, \texttt{TreeUpper.by\_changes}
+proves the upper bound with coefficient four, and
+\texttt{TreeProfile.OneHot.size} establishes the node count of
+Lemma~\ref{lem:weight}. For the baseline lower bound, the
+formalization uses \texttt{TreeProfile.diagonal\_bound} (giving
+$2^m$ nodes) in place of the stronger measure argument of
+Lemma~\ref{lem:baseline}, while the corresponding degree bound
+appears as \texttt{ExpansionEnd.baseline}. For small-support
+polynomial calculus degree, \texttt{Capacity.upper} proves the upper
+bound with constant $2^{21}$ in terms of actual color changes,
+building on the pair-quota recursion in
+\texttt{Capacity.Board.reduce} and \texttt{Capacity.Board.middle}.
+On the lower-bound side, \texttt{ExpansionGraph.exists\_expand}
+formalizes boundary expansion with constant $256$, while
+\texttt{Expansion.collapse\_mul}, \texttt{Expansion.weights\_exist},
+and \texttt{Expansion.board\_invariant} establish the restricted
+degree bound, which is embedded and scaled via
+\texttt{ExpansionEnd.realize} and \texttt{ExpansionEnd.finish}.
+
+\paragraph{Arguments proved in the text.}
+For small-support polynomial calculus degree, the formal goals
+supply a lower bound for a witnessing labeling and
+an upper bound for every admissible labeling, from which taking
+extrema and comparing parameter regimes are elementary deductions in
+the text. The small-support affine bounds---comprising the
+application of Theorem~\ref{thm:affine} in Section~\ref{sec:sparse},
+the parity upper bound of Section~\ref{sec:parity}, and the sharing
+of a common witness with the small-support degree lower bound---are
+likewise proved in the text. Also presented solely in the paper are
+the sharper baseline source count, the comparisons with unary
+encodings and chessboard complexes, the alternative lifting
+derivation, and all polynomial-time evaluation claims together with
+Appendix~\ref{app:explicit} (the formal statements for involutions
+cover their support size, action, and proof-complexity lower bounds).

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Negative",
+  "theorem_names": [
+    "Ramsey.Prune.result"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

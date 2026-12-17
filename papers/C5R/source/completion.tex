@@ -1,0 +1,82 @@
+\section{Finishing the coloring}\label{sec:completion}
+
+We now verify the two probability hypotheses of
+Lemma~\ref{lem:finish}, assuming throughout this section that
+$r\ge2$.
+
+\paragraph{Total probability of exceptional events.}
+Classify an event on a surviving free set $S$ as \emph{exceptional}
+if either $S$ is irregular or $b(S)>t^2/4$, and as \emph{ordinary}
+otherwise. By~\eqref{eq:res} and the independence of the exposed
+colors, the conditional expectation of each $p_{S,c}$ given the
+vertex labels is $2^{-C}$. We combine this with
+Lemmas~\ref{lem:weight} and~\ref{lem:few}: a fixed set is free and
+irregular with probability at most $2^{-rC-12rt}$, whereas it is
+free and regular with probability at most
+$2^{-rC}\E W\le 2^{-rC+rt}$ for large $t$, and conditional on any
+regular label assignment on the set, the probability that it
+survives with too many exposed pairs is at most $2^{-12rt}$.
+Summing over both colors, the expected total probability of all
+exceptional events is at most
+\[
+       4\binom nt 2^{-(r+1)C-11rt}=o(t^{-4}).
+\]
+Here $\binom nt 2^{-(r+1)C}\le 2^{(r+1)t}$ follows
+from~\eqref{eq:scale} and $t!\ge(t/e)^t$. Markov's inequality
+therefore controls the exceptional sum as required by
+Lemma~\ref{lem:finish}.
+
+\paragraph{Load through a fixed pair.}
+Fix a pair $e$, and average first over the exposed colors with all
+vertex labels held fixed. For any list contributing to $T_e$, the
+factor in~\eqref{eq:repeat} beyond $2^{-pC}$ is at most
+\[
+               \prod_i 2^{\min\{\binom{k_i}2,t^2/4\}} .
+\]
+This holds because every repeated exposed pair at step $i$ lies in
+$J_i$ and at most $t^2/4$ exposed pairs lie in $S_i$. Moreover,
+whenever $k_i\le K$, inequality~\eqref{eq:ordinaryJ} must hold on
+$J_i$; otherwise $J_i$ itself would be a witness containing $e$,
+forcing $e$ to be exposed.
+
+We may now drop the global conditions that every set survives and
+that $e$ remains unexposed, retaining only the freedom and
+regularity of each $S_i$ together with~\eqref{eq:ordinaryJ} on
+every small overlap. Each retained constraint at step $i$ depends
+solely on the labels inside $S_i$. Fixing the labels on $e$ and
+integrating in reverse order, at step $i$ the vertices in
+$S_i\bs J_i$ have not appeared earlier and therefore retain their
+original independent label distribution.
+
+Conditional on the preceding sets and labels, group the candidates
+for the next set by overlap size $k$. Relative to
+$\binom n{t-2}2^{-(r+1)C}$, the contribution of each $k$ and each
+color is at most
+\[
+           (t^4/n)^{k-2}M\,2^{\min\{\binom k2,t^2/4\}}
+\]
+by~\eqref{eq:choices}, interpreted as zero whenever the
+small-overlap test fails. By Lemmas~\ref{lem:small}
+and~\ref{lem:large}, summing over $2\le k<t$ and both colors yields
+at most $B\,2^{O(r\log^2t)}$. Consequently,
+\[
+   \E T_e\le
+   \left(\binom n{t-2}2^{-(r+1)C+\delta t+O(r\log^2t)}\right)^p .
+\]
+Combining~\eqref{eq:base} with $\delta=\epsilon/16$
+gives~\eqref{eq:momentgoal} for sufficiently large $A$. Because
+every lower bound imposed on $A$ throughout the argument is
+absolute, we fix $A$ to satisfy all of them simultaneously and then
+choose the threshold on $t$ independently of $r$.
+
+By Lemma~\ref{lem:load}, with probability tending to one every pair
+load is at most $t^{-4}$; simultaneously, the total exceptional
+probability is at most $t^{-4}$ and at most $n B^{-1/16}$ vertices
+are deleted. Lemma~\ref{lem:finish} therefore produces a valid
+completion. Combined with Section~\ref{sec:three}, this yields a
+coloring on at least $n(1-t^{-2})$ vertices for every $r\ge1$ and
+all sufficiently large $t$. Finally, replacing $A$ by $A+1$ reduces
+the target bound by a factor of $2^{(r+1)\log^2 t/t}$, which
+absorbs both the integer rounding and the deletion of a $t^{-2}$
+fraction of the vertices, completing the proof of
+Theorem~\ref{thm:main}.

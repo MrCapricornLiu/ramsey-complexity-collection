@@ -1,0 +1,139 @@
+\section{Embedding the tests}\label{sec:assembly}
+
+To embed the detection problem into a binary Ramsey formula, we
+must arrange that every data tuple missing a cross edge extends to
+all remaining positions without introducing any further violations.
+We achieve this by designating one witness position to identify a
+missing cross edge and $h$ guard positions to realize an
+interpolating linear map: the witness position prevents any clique
+transversal across the designated positions, while the guard
+positions ensure that drawing extra vertices from a single part
+cannot compensate for skipping another position.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $m$ sufficiently large and set
+\[
+ h=\floor{m/16},\qquad a_0=\floor{h/256},\qquad
+ n=2^{a_0},\qquad r=\floor{a_0/4096},\qquad s=2r+1 .
+\]
+We designate $s$ positions, consisting of $2r$ data positions and
+one witness position.
+
+\emph{Data and witnesses.} Place the $2r$ parts of
+Theorem~\ref{thm:detect} in the data positions, complete the edges
+within each part independently with fair bits, and write $D$ for the
+resulting vertex set. We may choose a realization satisfying the
+dimension lower bound of that theorem whose clique and independence
+numbers are both at most $8a_0$; indeed, $|D|\le2^{2a_0}$, so the
+probability of a homogeneous $8a_0$-set is at most
+$2^{1+16a_0^2-\binom{8a_0}2}=o(1)$.
+
+Introduce one further witness position $W$ containing a vertex for
+each missing cross edge. The witness for a missing cross pair $x,y$
+is joined to $x$ and $y$ in their respective parts (and to no other
+vertices in those two parts), and to every data vertex in all other
+parts. Equip $W$ internally with a graph whose clique and
+independence numbers are at most $12a_0$, which exists by the same
+first-moment bound since $|W|\le r^2n^2\le2^{4a_0}$. Setting
+$P=D\cup W$, we have $|P|\le 2^{5a_0}$ and both the clique and
+independence numbers of this combined set are at most $20a_0$. No
+clique can select one vertex from each of the $s$ positions, as the
+chosen witness would force a nonedge between two data vertices; on
+the other hand, every data tuple with a missing cross edge has a
+witness adjacent to the entire tuple.
+
+\emph{Two rows at a vertex.} Assign each vertex $v\in P$ a matrix
+$A_v\in\B^{2\times h}$. Whenever two vertices from the same
+position lie in a clique, they will force their matrices to agree
+on every common guard vector. To make such multiplicity costly in
+guard dimension, we impose the following rank condition
+simultaneously over all choices: select one base vertex in each of
+an arbitrary collection of occupied positions, and take
+$1\le l\le20a_0$ additional distinct vertices $v_i$ from these
+occupied positions, none of them a base, letting $b_i$ denote the
+base at the position of $v_i$; then the $2l$ rows of
+\[
+                    A_{v_i}-A_{b_i}\quad(1\le i\le l)
+\]
+must have rank at least $l+1$.
+
+Sample the matrices independently and uniformly. Conditioned on the
+base matrices, these difference rows are independent uniform
+vectors even when several vertices share the same base. There are
+at most $2^{hl+2l^2}$ sequences of rank at most $l$, obtained by
+specifying $l$ spanning vectors together with their coefficients
+for every row. Because only the $l$ pairs $(v_i,b_i)$ enter this
+condition, a union bound shows that the total failure probability
+is at most
+\[
+ \sum_{l=1}^{20a_0} 2^{10a_0l-hl+2l^2}
+      \le\sum_{l=1}^{20a_0}2^{-206a_0l}<1 .
+\]
+We therefore fix a matrix assignment satisfying this rank property.
+
+\emph{The auxiliary vertices.}
+Take the auxiliary graph of Lemma~\ref{lem:guard} with
+$q=2s\le h/8$, and call its vertices \emph{guards}. View each
+guard's label $z$ as two bits per designated position, and join a
+guard with vectors $u,z$ to a vertex $v\in P$ at position $i$ if
+and only if the corresponding pair of bits equals $A_vu$. Every
+transversal of the $s$ positions therefore admits a common
+neighboring $h$-clique of guards: one stacks the $s$ selected
+matrices in position order and applies the interpolation condition,
+requiring no adjacency assumption within the transversal itself.
+
+We claim that the resulting graph contains no clique of size $h+s$.
+Indeed, suppose a clique meets $b$ positions and contains $b+l$
+vertices of $P$. If $l=0$, then the clique takes one vertex from
+each occupied position, so $b\le s-1$, while at most $h$ guards can
+belong to it. Otherwise $1\le l\le20a_0$; selecting one base vertex
+in each occupied position, we see that the first vectors of all
+guards in the clique lie in the joint kernel of the resulting
+difference matrices, a subspace of dimension at most $h-l-1$.
+Because these guard vectors are linearly independent, the clique
+has at most $h+b-1$ vertices in total.
+
+\emph{Completing the graph.} Completely join a fresh clique of
+$k-h-s$ vertices to the graph constructed above. The resulting
+component has clique number strictly below $k$, independence number
+at most $5h+20a_0+1\le m-2$, and at most
+$2^{\floor{3h/4}}+2^{5a_0}+3m<2^m$ vertices. Place the remaining
+vertices in a separate component having no homogeneous set of size
+$2m+2$; this exists by the first-moment bound even on $2^m$
+vertices, since $1+m(2m+2)<\binom{2m+2}2$. In the disjoint union,
+the clique number remains strictly below $k$, while the
+independence number is at most $m-2+2m+1<k$.
+
+\emph{Transfer.} Consider any collection of $d$ tests from the
+linear span of the Ramsey input functions (or of any subfamily
+thereof) with no common zero, and restrict to the clique branch.
+Grouping the $d$ coefficients at each violation into a single
+binary vector expresses the list of tests as a sum of tables
+indexed by pairs of positions, where every table vanishes on
+adjacent ordered pairs while the diagonal remains unrestricted.
+
+Assign the first $2r$ positions to the data parts, the next to the
+witness part, the following $h$ positions to the guards, and the
+remaining positions to the completely joined clique. Given any data
+tuple forming cliques on both sides with a missing cross edge,
+extend it by choosing an adjacent witness, then an $h$-clique of
+guards adjacent to both the data tuple and the witness, and finally
+the vertices of the completely joined clique. All additional pairs
+are edges and therefore contribute zero; since the original tests
+have no common zero, the sum of the data cross tables alone must be
+nonzero. Conversely, when every cross pair is present, all data
+cross tables vanish directly without needing to extend the tuple.
+These tables thus form a detecting test, forcing $d\ge r^2$.
+Because this argument permits arbitrary table entries on missing
+pairs and collisions, it holds under every common vertex labeling.
+
+Finally, for any strict proof, let $B$ be its set of initial
+functions. Combining~\eqref{eq:extraction} with the basis lower
+bound $r_B\ge u$ yields
+\[
+                  r^2\le d_B\le2(S-u)+1 .
+\]
+Since $r=\floor{m/2^{24}}$, this implies $S-u>2^{-56}m^2$ for all
+sufficiently large $m$. The matching upper order for $a\ge2m+1$
+follows from Theorem~\ref{thm:general}.
+\end{proof}

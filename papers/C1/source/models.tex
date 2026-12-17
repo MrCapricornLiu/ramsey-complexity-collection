@@ -1,0 +1,87 @@
+\section{Proof systems and elementary bounds}\label{sec:models}
+
+Each position $i\in[k]=\{1,\ldots,k\}$ is encoded by the bit
+variables $x_{i,1},\ldots,x_{i,m}$, denoted collectively by $x_i$.
+The clauses of the formula are
+\begin{equation}\label{eq:input}
+ (x_i\ne u)\lor(x_j\ne v)
+ \qquad(i<j,\ u,v\in\cube m,\ \gamma(u)=\gamma(v)).
+\end{equation}
+Here each vector inequality abbreviates the disjunction of the
+corresponding bit inequalities, and every ordered pair $u,v$ of
+same-colored names appears. The encoding includes no ordering
+clauses, selector variables, or extension variables.
+
+\paragraph{Resolution.}
+An ordinary resolution tree has input clauses at its leaves; from
+$C\lor x$ and $D\lor\neg x$, it infers $C\lor D$, where the pivot
+is absent from $C,D$. The tree is regular if no pivot is resolved
+upon more than once along any root-to-leaf path, and it refutes the
+formula when its root is the empty clause; size counts every node,
+including repeated leaf occurrences.
+
+In $\Rp$, each line is a disjunction of affine equations over $\F_2$.
+From $C\lor(f=0)$ and $D\lor(f=1)$, the resolution rule infers
+$C\lor D$, where $f$ is an arbitrary parity of input bits (possibly
+spanning multiple positions), while the weakening rule replaces a
+line with any disjunction that it semantically implies on the Boolean
+cube. A refutation is a topologically ordered sequence of lines,
+allowing reuse, that includes the empty disjunction; size counts
+every node, including inputs and weakenings.
+
+In the binary semantic affine system, each proof node is an affine
+subspace of the Boolean cube (allowing the empty set) that is
+contained either in the falsifying set of a single input clause or in
+the union of two earlier nodes (not necessarily distinct), and a
+refutation must reach the entire cube. This view captures arbitrary
+sound two-premise inferences on disjunctions of affine equations via
+their falsifying sets. Passing to falsifying sets converts any parity
+proof into a semantic proof with one node per line, while traversing
+a regular tree in postorder yields a parity proof; hence
+$A(\pi)\le S(\pi)\le T(\pi)$.
+
+\paragraph{Polynomial calculus.}
+Over a field $\F$, define the point indicators
+\[
+ \delta_i(u)=\prod_{a:u_a=1}x_{i,a}\prod_{a:u_a=0}(1-x_{i,a}).
+\]
+Proof lines are formal polynomials asserted to vanish, generated from
+the pair axioms $\delta_i(u)\delta_j(v)$ corresponding
+to~\eqref{eq:input} and the Boolean axioms $x^2-x$ for every variable
+via linear combinations of two earlier lines and multiplication of an
+earlier line by a single variable, with the goal of deriving $1$. The
+degree of a refutation is the maximum formal total degree across all
+lines (after collecting coefficients), including every axiom invoked,
+without free multilinearization. Multiplying an already derived
+polynomial $P$ by another polynomial $H$ term by term introduces new
+lines of degree at most $\deg P+\deg H$, even if earlier steps in the
+derivation of $P$ reached higher degree; in particular, multiplying
+by $1-x$ raises the degree by at most one.
+
+\begin{lemma}\label{lem:baseline}
+For every $\pi$ and field $\F$,
+$D_{\F}(\pi)\ge 2m$ and $A(\pi)\ge 2^{2m}$.
+\end{lemma}
+\begin{proof}
+Because the Boolean axioms vanish identically on the Boolean cube,
+any polynomial calculus refutation must invoke at least one pair
+axiom, whose leading product of all $2m$ variables carries
+coefficient $\pm1$. In a binary semantic affine proof, an induction
+along the lines shows that the input sources cover the entire cube,
+and each source has measure at most $2^{-2m}$ under the uniform
+distribution.
+\end{proof}
+
+\paragraph{Slots.}
+We call the initial $d$-bit prefix of a name $u$ its \emph{nominal
+color}, and call the name \emph{exceptional} if its nominal color
+differs from its actual color $\gamma(u)$, and \emph{ordinary}
+otherwise. Let $E$ denote the set of exceptional names, with size
+$e=|E|\le|\supp\pi|$. A \emph{slot} is either the set of all ordinary
+names sharing a given nominal color or a singleton consisting of one
+exceptional name; all $c$ ordinary slots are counted even if some
+happen to be empty. The ordinary slot of prefix $z$ carries color
+$z$, while each exceptional singleton carries its actual color.
+Consequently, two positions landing in the same slot always collide,
+though collisions can also occur between slots of different types or
+between two distinct singletons of the same actual color.

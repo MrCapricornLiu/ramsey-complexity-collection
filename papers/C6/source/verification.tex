@@ -1,0 +1,106 @@
+\section{Formal statements and scope}\label{app:verification}
+
+The accompanying Lean~4.35.0 development is organized into two
+verification profiles: \texttt{filters}, which covers general row spaces
+and filtrations, and \texttt{extended}, which contains the binary
+specializations. Below we distinguish declarations checked against
+separate goal statements from additional declarations inspected in the
+export; both profiles depend only on the permitted axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\paragraph{Row spaces and filtrations.}
+The table below accounts for the 24 specification--proof pairs in
+\texttt{filters}, with declaration names given relative to
+\texttt{Ramsey.AdaptiveCode}.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.46\linewidth}%
+                   >{\raggedright\arraybackslash}p{.48\linewidth}@{}}
+\hline
+Result & Proof declarations\\
+\hline
+Rank count and mixed matrices &
+\texttt{pattern}, \texttt{rank\_patterns}, \texttt{mixed},
+\texttt{mixed\_patterns\_all}\\
+Double sampling and numerical bounds &
+\texttt{exchange}, \texttt{scheme}, \texttt{budget\_ok},
+\texttt{room}\\
+Theorem~\ref{thm:uniform} and edited restrictions &
+\texttt{uniform}, \texttt{lists}, \texttt{view}\\
+Proposition~\ref{prop:transfer} &
+\texttt{sieve}, \texttt{transfer}\\
+Theorem~\ref{thm:operands} and
+Corollaries~\ref{cor:degree}, \ref{cor:pcr} &
+\texttt{strength}, \texttt{featureCount}, \texttt{featureRate},
+\texttt{polynomial}, \texttt{pcr}\\
+Lemmas and parameters for semantic sums &
+\texttt{weighted}, \texttt{tensor\_bound}, \texttt{window}\\
+Proposition~\ref{prop:finite}, Theorem~\ref{thm:sums}
+and Corollary~\ref{cor:equations} &
+\texttt{finite\_sum}, \texttt{sum\_bound}, \texttt{equations}\\
+\hline
+\end{tabular}
+\end{center}
+
+In these specifications, \texttt{Uniform} quantifies first over disjoint
+vertex lists and then over fields and submodules, producing maps into
+those lists together with a common code, while \texttt{View} abstracts
+the induced graph into a family obeying the one-way implication for
+legal choices on at most two rows. Results on edited instances are
+packaged through \texttt{Across}, which asserts the absence of a clique
+in the sampled graph and quantifies over all edited adjacency relations,
+all linear orders, and a Boolean choice of whether to sort, with
+\texttt{Edit} enforcing the directed edge-loss budget $2N^{2-\eps}$. The
+probability space assigns independent fair bits to unordered pairs; in
+the internal multipartite sampling step, each edge is equivalently
+represented as the exclusive OR of two independent fair bits.
+
+For the proof models, \texttt{Derive} requires span membership only on
+the operand at each multiplication step, and exact dictionaries of
+unrestricted cardinality appear in \texttt{HardOn} (included in
+\texttt{view}). The formal degree bound uses \texttt{Polynomial} with a
+strict degree bound on multiplication operands and formal goal $1$,
+while \texttt{PcrBound} counts formal exponent vectors under the
+one-sided exclusion test $|D_i|>e$ with no positive variable.
+The predicate \texttt{SumDerivation} requires every line to lie in the
+common atom span and measures the length of the atom list (discarding
+zero or repeated atoms is an elementary reduction in the text). Finally,
+\texttt{Equations} defines the falsifying set by simultaneous
+nonvanishing of the tests, \texttt{IndicatorProof} evaluates terms via
+the $(q-1)$st power of a product, and the passage to
+\texttt{SumDerivation} uses $Qa$ as the uniform test-degree cap.
+
+Internally, the fixed-code detection and descent arguments invoke
+\texttt{Ramsey.detect\_all} and \texttt{Ramsey.descend}, and formal list
+selection uses cyclic shifts. In \texttt{Weighted.rank\_pairing},
+inequality \eqref{eq:pair} is proved by comparing the kernels for $u$
+and $u+g$ for each constraint $g$ and intersecting those kernels,
+whereas the text uses independent evaluation functionals directly.
+Fields in the development range over the lowest type universe; because
+any finite collection of scalar entries, coefficients, and witnesses
+lies in a finitely generated subfield and matrix ranks are invariant
+under scalar extension, the theorems hold over arbitrary fields.
+
+\paragraph{Binary specializations.}
+Within the \texttt{extended} profile---which collects 65 checked exact
+pairs across the binary Ramsey development---the declaration
+\texttt{BinaryRamsey.Minimum.joint} yields attained minima on the
+unedited Ramsey instance under a common binary labeling (for fixed
+degree and field order in the semantic bounds). This profile also
+contains additional declarations inspected in the full export outside
+those 65 pairs: \texttt{Ramsey.Encoding.joint} for separate binary
+labelings under a bound on total edge flips, \texttt{Ramsey.Sparse.lower}
+for Proposition~\ref{prop:sparse}, \texttt{Ramsey.Sparse.PCR.derives}
+for the formal PCR translation, \texttt{BinaryRamsey.combined\_both} for
+the two branches and Corollary~\ref{cor:sparse}, and
+\texttt{Ramsey.norm\_equation} for the field norm reduction.
+
+The binary CNF reductions in Corollary~\ref{cor:binary}---which
+combine independent encodings with one-sided edge edits---are proved in
+the text using the grid lower bounds (including the bounded-field
+semantic bounds) verified in \texttt{filters}. Other arguments given
+only in the text include the sharpened two-sided exclusion test
+following Corollary~\ref{cor:pcr}, Proposition~\ref{prop:obstruction},
+the formal compression comparison, the degree obstruction
+\eqref{eq:complement}, and all comparisons and model identifications
+with the external literature.

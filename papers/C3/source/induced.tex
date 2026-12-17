@@ -1,0 +1,221 @@
+\section{Counting with a budget on every subset}\label{sec:induced}
+
+In this section we prove the lower bound on the number of solutions in
+Theorem~\ref{thm:induced}. We work throughout on the high-probability
+graph event of Lemma~\ref{lem:repair}, after which all subsequent
+choices may depend arbitrarily on the input system; implicit constants
+in our estimates may depend on the fixed gap below the threshold, and
+we select a sufficiently small exponent $b>0$ at the end.
+
+\subsection{Choosing the order}
+
+While the induced-cost hypothesis controls the aggregate load inside
+every subset of positions, our sequential sampling procedure requires
+an ordering that controls the load arriving at each position from those
+preceding it. The parameters $F_i$ constructed below serve as lower
+bounds on the probability mass surviving at position $i$ when it is
+reached; normalizing by this remaining mass can amplify the subsequent
+influence of $i$ by a factor of up to $1/F_i$.
+
+Set $\beta=2c$ and $b_{ij}=2a_{ij}/m$. Choose $0<d<\min(\eta,1/2)$
+satisfying $\beta<d(1-d)$, fix an intermediate parameter
+$d<\eta'<\min(\eta,1)$, and set $L=1/(1-d)$. Finally, choose
+$\beta'>\beta$ and $\kappa>0$ sufficiently small that
+\[
+                   1/L+L\beta'+4\kappa<1 .
+\]
+
+\begin{lemma}\label{lem:order}
+There is an order $\prec$ and there are numbers $F_i\in[\kappa,1]$
+with
+\begin{equation}\label{eq:order}
+ \sum_{i\prec j}\frac{b_{ij}}{F_i}\le 1-F_j-\kappa/2
+ \quad\text{for every }j,\qquad
+ \sum_i(1-F_i)\le\eta' k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $U_i\in[H]$ be independent uniform integers with
+$H\ge 2Lk/\kappa$, and for nonnegative integer offsets $A_i$ set
+$T_i=A_i+U_i$. Consider minimizing the objective
+\[
+       \beta'\sum_i A_i-\sum_{i<j}b_{ij}\E\min(T_i,T_j).
+\]
+To verify that a minimizer exists, sum the induced-cost bound over the
+positive integer superlevel sets of $A$, obtaining
+$\sum_{i<j} b_{ij}\min(A_i,A_j)\le\beta\sum_i A_i$. Since
+$\min(T_i,T_j)$ exceeds $\min(A_i,A_j)$ by at most $H$ for every pair
+and $\beta'>\beta$, the objective diverges to infinity with
+$\sum_i A_i$, so a minimum is attained. At a minimizer, incrementing
+$A_i$ by one shows that $\sum_j b_{ij}\Prb(T_j>T_i)\le\beta'$, while
+any pair $j\ne i$ ties with probability at most $1/H$.
+
+For each $t$ in the support of $T_i$, define
+\[
+ x_i(t)=L\sum_{j\ne i}b_{ij}\Prb(T_j\ge t),\qquad
+ f_i(t)=(1-\kappa-x_i(t))\ind{1-\kappa-x_i(t)\ge\kappa}.
+\]
+It follows that $Z_i=\E f_i(T_i)\ge1-2\kappa-L\beta'-2Lk/(mH)\ge1/L$.
+Now sample independent tilted priorities $T'_i$ by reweighting the
+distribution of $T_i$ by $f_i/Z_i$, and put $F_i=f_i(T'_i)$. Because
+$\E(1/F_i)\le 1/Z_i\le L$, Jensen's inequality yields
+$\E(1-F_i)\le d$.
+
+Condition on $T'_j=t$. The sum $\sum_{i\ne j}b_{ij}\ind{T'_i\ge t}/F_i$
+consists of independent terms lying in $[0,2/(\kappa m)]$ whose mean is
+at most $x_j(t)\le1$, since the tilt factor $f_i$ cancels the
+denominator on its support. By Bernstein's inequality, the probability
+that this sum exceeds $x_j(t)+\kappa/2$ is $\exp(-\Omega_\kappa(m))$,
+as its total variance is at most $2/(\kappa m)$. Taking a union bound
+over $j$, this failure probability tends to zero for sufficiently small
+$b$, whereas Markov's inequality bounds the probability of violating
+the second inequality in~\eqref{eq:order} by $d/\eta'<1$. Thus a
+realization satisfying both bounds exists; ordering the positions by
+decreasing tilted priority (breaking ties arbitrarily) completes the
+proof.
+\end{proof}
+
+\subsection{Clipped weights}
+
+Because multiplying by weight-two entries can concentrate mass on a
+small set of labels, we cap the weight of every label after each step
+and track both the resulting mass loss and the entropy loss through a
+single potential $E_j$. We formulate the one-step bound generally so
+that it applies equally when some positions are governed by a different
+sampling rule.
+
+Suppose position $i$ is sampled from a probability vector $p_i$, while
+each later position carries a nonnegative measure $\mu_j$ of total mass
+$M_j\le2$, with normalized law $p_j=\mu_j/M_j$ whenever the mass is
+positive. Assume that every such probability vector has maximum atom at
+most $n^{-2\lambda}$ for a fixed $0<\lambda<1/2$. Upon drawing a label
+$x$ at position $i$, we update each later measure by setting
+\[
+ \widetilde\mu_j(y)=\mu_j(y)W_{ij}(x,y),\qquad
+ \mu'_j(y)=\min\{U,\widetilde\mu_j(y)\}
+\]
+for a prescribed atom cap $U$. Writing $N$ for the initial list size
+used for these measures (which may be smaller than $n$) and choosing
+$a>0$ with $\log_2(NU)\ge am$, we track the potential
+\[
+ E_j=\sum_y\mu_j(y)\frac{\log_2(1+N\mu_j(y))}{m}
+                         +a(1-M_j).
+\]
+
+\begin{lemma}\label{lem:clip}
+Before clipping, the change in the integral of any fixed function
+of absolute value at most two is $O(n^{-\lambda/8})$ in expected
+absolute value. The same bound holds for the change in
+$\iint R_{jl}\,d\mu_j\,d\mu_l$ when both measures are updated
+before clipping. If the errors in the mass and in the integral of
+$f_j(y)=\log_2(1+N\mu_j(y))/m$ are at most $\rho$ in absolute
+value, then
+\begin{equation}\label{eq:clip}
+ E'_j\le E_j+(1+a)\rho+Y_{ij}/m,\qquad
+ Y_{ij}=2\sum_y\mu_j(y)M_{ij}(x,y)\in[0,4].
+\end{equation}
+Here $M_{ij}$ is the set of weight-two entries from
+Lemma~\ref{lem:repair}. The conditional mean of $Y_{ij}$ is at most
+$2\iint R_{ij}\,dp_i\,d\mu_j+O(n^{-\lambda/8})$.
+\end{lemma}
+
+\begin{proof}
+The linear estimate is an immediate consequence of~\eqref{eq:cut}. For
+the pair integral, expand $W_{ij} W_{il}-1=(W_{ij}-1)W_{il}+(W_{il}-1)$:
+in the first term we condition on the label at $l$, pull out
+$W_{il}\le2$, and apply the linear estimate at $j$, while the second
+term is handled identically with the two positions reversed. Notice
+that the same argument applies if one of the multipliers is replaced by
+any function taking values in $[0,2]$ that satisfies the same cut
+estimate.
+
+For the potential update, setting $v=\mu_j(y)$ and $W=W_{ij}(x,y)$
+gives
+\[
+   vW\log_2(1+NvW)
+      \le vW\log_2(1+Nv)+2v\ind{W=2}.
+\]
+Moreover, clipping never increases $E_j$, because whenever $v>U$ the
+decrease in $v\log_2(1+Nv)$ is at least $(v-U)\log_2(NU)$, which
+dominates the accompanying increase in the mass-deficit term. Summing
+over labels proves~\eqref{eq:clip}. Finally, the identity
+$M_{ij}-R_{ij}=W_{ij}-1$ yields the stated bound on the conditional
+mean.
+\end{proof}
+
+\subsection{Entropy of a solution}
+
+Set $N=n$, $a=1-\kappa/8$, $U=n^{-\kappa/8}$, and $\lambda=\kappa/32$,
+and initialize every position with the uniform distribution. Following
+the order from Lemma~\ref{lem:order}, at each step we sample a label
+from $p_i$ and update all remaining measures as described above,
+aborting if any remaining mass drops below $F_j$ or exceeds two. Prior
+to stopping, every sampling distribution has atoms bounded by
+$U/\kappa\le n^{-2\lambda}$ for sufficiently large $n$.
+
+With error tolerance $\rho=n^{-\lambda/16}$, we also abort whenever
+any mass, linear, or pair error in Lemma~\ref{lem:clip} exceeds $\rho$
+in absolute value, testing each linear error against the current
+function $f_j$. Since every $f_j$ is bounded by two, a union bound
+places the total probability of these failures at $O(k^3\rho)=o(1)$
+for sufficiently small $b$. Because clipping can only reduce masses
+and integrals of nonnegative kernels, after $t$ successful steps we
+have
+\[
+ M_j\le1+t\rho,\qquad
+ \iint R_{jl}\,d\mu_j\,d\mu_l\le a_{jl}+t\rho
+\]
+for all distinct remaining positions. In particular, conditional on the
+past, the expectation of $Y_{ij}/m$ is at most
+$b_{ij}/F_i+O_\kappa(k\rho/m)$.
+
+It remains to verify that the cumulative weight-doubling increments
+rarely exhaust the slack in the mass bound. For each position $j$,
+accumulate the increments $Y_{ij}/m$ up to and including the last
+attempted draw prior to $j$, setting subsequent increments to zero once
+the process stops. By~\eqref{eq:order}, the sum of their conditional
+mean bounds is at most $1-F_j-\kappa/2+o(1)$, and since every
+increment lies in $[0,4/m]$, the probability that the sum exceeds
+$1-F_j-\kappa/4$ is $\exp(-\Omega_\kappa(m))$. Indeed, for any random
+variable satisfying $0\le Y\le B$ and any $t>0$, convexity gives the
+chord bound
+\begin{equation}\label{eq:chord}
+    \E e^{tY}\le\exp\big((e^{tB}-1)\E Y/B\big).
+\end{equation}
+Applying this bound conditionally with $B=4/m$ and $t$ equal to a
+sufficiently small constant multiple of $\kappa m$, followed by
+Markov's inequality, yields the exponential tail. We now choose $b>0$
+small enough that this tail bound, the step-error bound, and the
+priority estimate all survive their respective union bounds.
+
+Adding a final stopping rule at the first excess of any of these
+running sums, we claim that the mass conditions can never trigger the
+first failure. Initially $E_j=1/m$, so whenever the error and
+running-sum tests have succeeded,~\eqref{eq:clip} implies
+\[
+ E_j\le 1-F_j-\kappa/4+o(1)
+\]
+even at the step where the mass test is evaluated. Combining
+$E_j\ge a(1-M_j)$ with $a=1-\kappa/8$ guarantees that the lower mass
+bound holds, while the upper bound follows directly from
+$M_j\le1+k\rho$. Hence the overall stopping probability is $o(1)$.
+
+At every active step, the binary entropy of the next draw satisfies
+\[
+ \begin{aligned}
+ H(p_i)&\ge m+\log_2 M_i-
+               m\frac{E_i-a(1-M_i)}{M_i}\\
+       &\ge F_i m.
+ \end{aligned}
+\]
+Here the second inequality uses $a\ge 1-F_i$ together with
+$F_i\le M_i\le1+o(1)$, noting that the fixed slack $\kappa/4$ absorbs
+$\log_2 M_i$. Upon stopping, complete any unassigned positions
+deterministically. By the chain rule for entropy, the resulting random
+tuple has entropy at least $(1-\eta'-o(1))km$. Every successful path
+produces a valid solution because positive updated weights rule out all
+previously tested forbidden pairs; since revealing the success
+indicator costs at most one bit and failed paths contribute only
+$o(km)$ to the conditional entropy, we conclude that
+$\log_2 Z(R)\ge(1-\eta'-o(1))km\ge(1-\eta)km$, as required.

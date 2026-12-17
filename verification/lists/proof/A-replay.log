@@ -1,0 +1,46 @@
+lists inputs 139 source.sha256 e186af5a12cfc84101571444e624316d9aa6e3ecd4eb770ac57293577f378e4a
+Exact type checks passed for 22 theorem-goal pairs.
+Audited 135 local modules, 2032 distinct declarations, 2044 module entries.
+Closed named targets use 787 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 48 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 36), ('def', 500), ('ind', 28), ('rec', 28), ('thm', 1440)]
+Thu Dec 17 02:11:16 UTC 2026
+Exporting all 2032 distinct local names and dependencies.
+Exit 0. Seconds 113.80. Max RSS 6765880 KiB.
+d26ed49a731aa7afab84eca47cef390efca068762ca00dbc060357755dca4404  <A>/complete.ndjson
+  7019428 374017406 <A>/complete.ndjson
+d26ed49a731aa7afab84eca47cef390efca068762ca00dbc060357755dca4404 7019428 rows, 49536 declared names.
+No partial or unsafe definition in the export.
+Present: all 2032 requested, 2032 local names of 2032.
+Local kinds: [('ctor', 36), ('def', 500), ('ind', 28), ('rec', 28), ('thm', 1440)]
+Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Rejected dropped theorem, different kind and added axiom.
+Exit 0. Seconds 41.99. Max RSS 6569708 KiB.
+bf835ae43804174947b73cea554e2456fae450daac7cc03ff3ff512084f18380  <A>/negative.ndjson
+error: Challenge and solution theorem statement do not match: 'Ramsey.Transversal.small_families'
+Command exited with non-zero status 1
+Exit 1. Seconds 28.60. Max RSS 747984 KiB.
+The comparator rejected the extra hypothesis.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 2273
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 1999
+[anonymous]:thmDecl _private.Mathlib.RingTheory.AdicCompletion.AsTensorProduct.0.AdicCompletion.piEquivOfFintype_comp_ofTensorProduct_eq: lean4lean took 1823
+checked 47579 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 47582 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 47582 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice
+Exit 0. Seconds 966.63. Max RSS 748776 KiB.
+Thu Dec 17 02:30:36 UTC 2026
+Completed all without modifying the sources.

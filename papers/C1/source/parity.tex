@@ -1,0 +1,166 @@
+\section{An upper bound for parity proofs}\label{sec:parity}
+
+Returning to the slot decomposition of Section~\ref{sec:models}, we
+design a parity refutation in two stages. Whenever fewer slots remain
+than positions, parity queries locate a collision directly;
+otherwise, line reuse lets us discharge exceptional slots until the
+base regime applies.
+
+Each recursive subproblem maintains $n$ active positions and a
+collection of $W$ retained slots, together with a supplied premise
+$x_i\ne u$ (a disjunction of $m$ bit inequalities) at each active
+position for every name lying outside the retained slots; these
+premises are either discharged at higher levels or supplied by
+earlier derivations. At the root, $n=k$, $W=c+e$, and no auxiliary
+premises are present.
+
+\subsection{Routing by a parity}
+
+Consider a nonempty list of distinct binary labels equipped with positive
+integer weights $w_i$ summing to $W$, where each position carries a
+label determined by specified bits, except that a position violating
+a supplied premise may carry a label absent from the list. Starting
+from $W+1$ positions, our goal is to isolate a single label of
+weight $w$ together with $w+1$ retained positions, each of which
+either carries that label or lies outside the list; the search need
+only preserve this invariant on the retained positions.
+
+\begin{lemma}\label{lem:routing}
+In the weighted label-routing problem above, there is a parity decision
+tree with $2^{O(W)}$ leaves, querying a single position at each node,
+that isolates a label of weight $w$ together with $w+1$ positions
+maintaining the invariant.
+\end{lemma}
+\begin{proof}
+Whenever at least two labels remain, there exists a linear parity
+splitting the total weight into sides $W_0,W_1$ satisfying
+\[
+ W_0W_1\ge (W^2-\textstyle\sum_i w_i^2)/4
+           \ge W(W-w_{\max})/4.
+\]
+Indeed, a uniformly random linear parity separates every pair of
+distinct labels with probability $1/2$, so averaging yields a split
+with $a=\min\{W_0,W_1\}\ge(W-w_{\max})/4$ strictly positive. Query
+this parity on successive positions until one side's tally first
+exceeds its assigned weight, and recurse on the positions and labels
+belonging to that side; by construction, every retained position
+whose label belonged to the previous list still carries a label in
+the reduced list.
+
+The sequences of parity answers at which the queries terminate are
+prefix-free. Padding each stopping sequence to length $W+1$ with
+answers for the non-overflowing side produces binary strings
+containing either $a$ or $a+1$ entries on the smaller side, so the
+logarithm of the branching factor at this step is at most
+\[
+ \log\left(\binom{W+1}{a}+\binom{W+1}{a+1}\right)
+       = O(a\log(2W/a))=O(\sqrt{Wa}).
+\]
+We bound the sum of these logarithmic charges along any root-to-leaf
+path by $O(W_{\rm root})$. Whenever $w_{\max}\le W/2$, the remaining
+weight drops to at most $7W/8$. Otherwise, a heavy label of weight
+$w>W/2$ initiates a run that continues until the path either exits
+that label or reduces the list to a singleton. Throughout such a run,
+$a\le W-w$ and every step retaining $w$ shrinks the residual weight
+$W-w$ by at least one quarter; hence the square-root charges across
+the run---including a possible final split that leaves $w$---form a
+geometric series summing to $O(W_{\rm start})$. Moreover, exiting $w$
+cuts the total weight to at most half its value at the start of the
+run. Summing over all runs and individual balanced steps yields the
+claimed path bound, and because the branching factor at each stage
+multiplies the maximum subsequent leaf count, the logarithm of the
+total number of leaves is bounded by the maximum path sum.
+\end{proof}
+
+\begin{lemma}\label{lem:paritybase}
+Whenever $W<n$, the subproblem with $n$ active positions and $W$
+retained slots admits a parity proof of $2^{O(W+m)}$ nodes, counting
+the supplied premises it uses.
+\end{lemma}
+\begin{proof}
+If $W=0$, querying all bits of a single position immediately exposes
+a forbidden name. Otherwise, apply Lemma~\ref{lem:routing} to the
+nominal prefixes of positive weight, weighted by their counts of
+retained slots, to isolate a single nominal prefix having $v$
+retained exceptions together with $v+1$ positions if its ordinary
+slot is absent, or $v+2$ positions if its ordinary slot is present;
+every retained position not violating a supplied premise shares that
+prefix.
+
+Given $v+1$ positions at this prefix, a subroutine locates either a
+forbidden name, a colliding pair, or a fully read ordinary name. For
+$v\ge2$, partition the $v$ exceptional strings by a parity whose two
+sides each have size at most $7v/8$ (as guaranteed by the
+unit-weight case of Lemma~\ref{lem:routing}), query that parity on
+the $v+1$ positions in the subroutine, and retain $v_j+1$ positions from an overfull
+side containing $v_j$ exceptions. Every surviving position still
+violates a supplied premise, carries an ordinary name of the chosen
+prefix, or matches one of the remaining exceptions. Once $v\le1$,
+reading all remaining names resolves the call---if all are allowed
+and none is ordinary, two must coincide on the same exception---and
+geometric decay keeps the search depth at $O(v+m)$.
+
+When the ordinary slot is present, we use $v+2$ positions to obtain
+a violation without returning an ordinary name. For $v\le1$, reading
+at most three names finishes by the pigeonhole count on slots.
+Otherwise we split the exceptions as before: if either side receives
+at least $v_j+2$ positions, we retain that many and recurse; in the
+remaining balanced case, each side holds exactly $v_j+1$ positions,
+and we invoke the preceding subroutine on both sides. If both calls
+return ordinary names, those two fully read names share the same
+color and collide. Because branching into two subroutines occurs at
+most once along any root-to-leaf path, the post-routing depth
+remains $O(v+m)$. When the ordinary slot is absent, any ordinary
+name returned by the first subroutine already violates a supplied
+premise.
+
+To compile the resulting parity decision tree into a parity proof,
+weaken the designated input clause or supplied premise at each
+reachable leaf to the disjunction of the parity-answer mismatches
+along its path. At any unreachable leaf, this mismatch disjunction
+is a tautology and therefore follows by semantic weakening from an
+arbitrary input clause. Resolving the two child lines at every
+internal node requires only a constant number of proof lines per
+tree node and derives the empty disjunction at the root.
+\end{proof}
+
+\subsection{Discharging forbidden names}
+
+\begin{proof}[Parity upper bound in Theorem~\ref{thm:small}]
+Set $s_0=(c+e-k+1)_+$. If $s_0>m/2$, the tree bound~\eqref{eq:trie}
+already yields log size $O(m\log m)$ because $e<2c^2$. Assume
+henceforth that $s_0\le m/2$, and denote the slot excess of a
+subproblem by $s'=(W-n+1)_+$. The base case $s'=0$ is handled by
+Lemma~\ref{lem:paritybase}. Otherwise $W\ge n$; since every
+recursive step below discards at most one position while reducing
+$s'$ by at least one, we maintain $n\ge k-s_0>2c$ throughout the
+recursion. By averaging over actual colors, some actual color $z$
+owns at least three retained slots, at most one of which is
+ordinary, so we may pick a retained exceptional name $u$ of color
+$z$.
+
+For each retained position $p$, we condition on $x_p=u$ by deleting
+position $p$ together with all retained slots of color $z$, which
+lowers the excess to at most $(s'-2)_+$. To realize this conditional
+subproblem within the proof, adjoin the disjunct $x_p\ne u$ to every
+line of its refutation: every newly forbidden name at another
+position becomes an original pair clause once augmented, every
+previously available source follows by weakening, all inference
+rules remain valid, and the root derives the exclusion $x_p\ne u$.
+
+Once these exclusions have been derived for every active position
+$p$, we delete only the singleton slot of $u$ while keeping all $n$
+positions, reducing $s'$ by one and feeding the lines $x_p\ne u$
+into the resulting subproblem as shared premises. Crucially, each
+exclusion is derived only once regardless of how many times the
+final subproblem reuses it. Letting $T_j$ upper-bound the number of
+proof nodes required at excess at most $j$, we obtain the recurrence
+\[
+ T_0=2^{O(m)},\qquad
+ T_j\le 2kT_{(j-2)_+}+T_{j-1}+O(k) \quad(j\ge1).
+\]
+Here each conditional source incurs at most one extra weakening
+step, and solving the recurrence gives a root refutation of size
+$2^{O(m+s_0\log m)}$. Passing to falsifying sets transfers the same
+upper bound to the binary semantic affine system.
+\end{proof}

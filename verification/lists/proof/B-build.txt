@@ -1,0 +1,179 @@
+Thu Dec 17 01:50:57 UTC 2026
+lists inputs 139 source.sha256 e186af5a12cfc84101571444e624316d9aa6e3ecd4eb770ac57293577f378e4a
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+staged <B>/formal
+No previous local .lake/build True
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+is not definitionally equal to the right-hand side
+Rejected the incorrect statement as expected.
+✔ [9047/9184] Built Ramsey.Core.Light (17s)
+✔ [9048/9184] Built Ramsey.Definitions (20s)
+✔ [9049/9184] Built Ramsey.Model (22s)
+✔ [9050/9184] Built Ramsey.CountBlocks (16s)
+✔ [9051/9184] Built Ramsey.Transversal.OrderGoal (22s)
+✔ [9052/9184] Built Ramsey.Packing (20s)
+✔ [9053/9184] Built Ramsey.CodeBounds (18s)
+✔ [9054/9184] Built Ramsey.Interpolate (24s)
+✔ [9055/9184] Built Ramsey.Rank (23s)
+✔ [9056/9184] Built Ramsey.Polynomial (23s)
+✔ [9057/9184] Built Ramsey.Coordinate (18s)
+✔ [9058/9184] Built Ramsey.Parity (18s)
+✔ [9059/9184] Built Ramsey.Sampling (18s)
+✔ [9060/9184] Built Ramsey.Challenge (16s)
+✔ [9061/9184] Built Ramsey.Transversal.OrderEnergy (26s)
+✔ [9062/9184] Built Ramsey.Descent (22s)
+✔ [9063/9184] Built Ramsey.Adaptive (25s)
+✔ [9064/9184] Built Ramsey.Tail (27s)
+✔ [9065/9184] Built Ramsey.Expose (22s)
+✔ [9066/9184] Built Ramsey.Pairing (25s)
+✔ [9067/9184] Built Ramsey.Bounds (14s)
+✔ [9068/9184] Built Ramsey.Partition (22s)
+✔ [9069/9184] Built Ramsey.Transport (20s)
+✔ [9070/9184] Built Ramsey.GraphModel (15s)
+✔ [9071/9184] Built Ramsey.Transversal.OrderBase (21s)
+✔ [9072/9184] Built Ramsey.Gate (18s)
+✔ [9073/9184] Built Ramsey.Transversal.OrderMoment (24s)
+✔ [9074/9184] Built Ramsey.Numerics (21s)
+✔ [9075/9184] Built Ramsey.Asymptotic (24s)
+✔ [9076/9184] Built Ramsey.Core.Cluster (18s)
+✔ [9077/9184] Built Ramsey.Union (23s)
+✔ [9078/9184] Built Ramsey.Disjoint (18s)
+✔ [9079/9184] Built Ramsey.Calculus (15s)
+✔ [9080/9184] Built Ramsey.Embedding (19s)
+✔ [9081/9184] Built Ramsey.Glue (20s)
+✔ [9082/9184] Built Ramsey.Core.Cost (23s)
+✔ [9083/9184] Built Ramsey.Transversal.Order (24s)
+✔ [9084/9184] Built Ramsey.Substitution (23s)
+✔ [9085/9184] Built Ramsey.FirstMoment (21s)
+✔ [9086/9184] Built Ramsey.Retention (23s)
+✔ [9087/9184] Built Ramsey.Core.Heavy (21s)
+✔ [9088/9184] Built Ramsey.SimpleModel (15s)
+✔ [9089/9184] Built Ramsey.RamseyFormula (19s)
+✔ [9090/9184] Built Ramsey.Mass.Defs (22s)
+✔ [9091/9184] Built Ramsey.Evaluate (18s)
+✔ [9092/9184] Built Ramsey.Core.Fill (21s)
+✔ [9093/9184] Built Ramsey.Semantics (20s)
+✔ [9094/9184] Built Ramsey.Mass.Tail (23s)
+✔ [9095/9184] Built Ramsey.Transversal.FillGoal (15s)
+✔ [9096/9184] Built Ramsey.Mass.Rect (22s)
+✔ [9097/9184] Built Ramsey.Grading (19s)
+✔ [9098/9184] Built Ramsey.Mass.Random (20s)
+✔ [9099/9184] Built Ramsey.RowRank (26s)
+✔ [9100/9184] Built Ramsey.Transversal.ReservoirGoal (13s)
+✔ [9101/9184] Built Ramsey.Transversal.SamplingGoal (22s)
+✔ [9102/9184] Built Ramsey.Transversal.Fill (23s)
+✔ [9103/9184] Built Ramsey.Leaf (22s)
+✔ [9104/9184] Built Ramsey.Flat (17s)
+✔ [9105/9184] Built Ramsey.Drop (27s)
+✔ [9106/9184] Built Ramsey.Transversal.Reservoir (22s)
+✔ [9107/9184] Built Ramsey.Detection (24s)
+✔ [9108/9184] Built Ramsey.Transversal.CountGoal (18s)
+✔ [9109/9184] Built Ramsey.Transversal.AsymptoticGoal (20s)
+✔ [9110/9184] Built Ramsey.Transversal.Weights (23s)
+✔ [9111/9184] Built Ramsey.Clique (17s)
+✔ [9112/9184] Built Ramsey.Weighted (31s)
+✔ [9113/9184] Built Ramsey.Transversal.Count (26s)
+✔ [9114/9184] Built Ramsey.Transversal.ScalesNumbers (18s)
+✔ [9115/9184] Built Ramsey.Transversal.AsymptoticSlack (29s)
+✔ [9116/9184] Built Ramsey.Transversal.DenseGoal (20s)
+✔ [9117/9184] Built Ramsey.Transversal.Entropy (28s)
+✔ [9118/9184] Built Ramsey.Transversal.Average (25s)
+✔ [9119/9184] Built Ramsey.RamseyPC (26s)
+✔ [9120/9184] Built Ramsey.Common (19s)
+✔ [9121/9184] Built Ramsey.Transversal.UpperGoal (19s)
+✔ [9122/9184] Built Ramsey.Transversal.AsymptoticBounds (28s)
+✔ [9123/9184] Built Ramsey.Transversal.ReserveGoal (21s)
+✔ [9124/9184] Built Ramsey.Simulation (18s)
+✔ [9125/9184] Built Ramsey.Transversal.AmbientGoal (17s)
+✔ [9126/9184] Built Ramsey.Transversal.Asymptotic (18s)
+✔ [9127/9184] Built Ramsey.Transversal.Patch (23s)
+✔ [9128/9184] Built Ramsey.Transversal.Reserve (19s)
+✔ [9129/9184] Built Ramsey.DepthFour (23s)
+✔ [9130/9184] Built Ramsey.Lift (17s)
+✔ [9131/9184] Built Ramsey.Transversal.Upper (27s)
+✔ [9132/9184] Built Ramsey.Transversal.Dense (20s)
+✔ [9133/9184] Built Ramsey.Transversal.Moment (25s)
+✔ [9134/9184] Built Ramsey.Transversal.Cost (28s)
+✔ [9135/9184] Built Ramsey.Transversal.Pairs (23s)
+✔ [9136/9184] Built Ramsey.Transversal.Incidence (28s)
+✔ [9137/9184] Built Ramsey.Transversal.StepGoal (19s)
+✔ [9138/9184] Built Ramsey.CubeBasis (16s)
+✔ [9139/9184] Built Ramsey.Products (18s)
+✔ [9140/9184] Built Ramsey.Transversal.TotalGoal (13s)
+✔ [9141/9184] Built Ramsey.MainBound (30s)
+✔ [9142/9184] Built Ramsey.Transversal.Rectangle (26s)
+✔ [9143/9184] Built Ramsey.Transversal.Error (20s)
+✔ [9144/9184] Built Ramsey.Transversal.Sampling (24s)
+✔ [9145/9184] Built Ramsey.FieldLayer (25s)
+✔ [9146/9184] Built Ramsey.ProductCover (22s)
+✔ [9147/9184] Built Ramsey.Transversal.Peel (20s)
+✔ [9148/9184] Built Ramsey.Bridge (16s)
+✔ [9149/9184] Built Ramsey.Transversal.Round (29s)
+✔ [9150/9184] Built Ramsey.Transversal.Propagation (15s)
+✔ [9151/9184] Built Ramsey.Amplification (24s)
+✔ [9152/9184] Built Ramsey.RobustNumbers (34s)
+✔ [9153/9184] Built Ramsey.Transversal.State (20s)
+✔ [9154/9184] Built Ramsey.FieldRank (23s)
+✔ [9155/9184] Built Ramsey.LargeWidth (24s)
+✔ [9156/9184] Built Ramsey.Solution (19s)
+✔ [9157/9184] Built Ramsey.Transversal.Margins (24s)
+✔ [9158/9184] Built Ramsey.Transversal.Prefix (22s)
+✔ [9159/9184] Built Ramsey.Transversal.Step (22s)
+✔ [9160/9184] Built Ramsey.FieldMultiplier (25s)
+✔ [9161/9184] Built Ramsey.Transversal.Reach (25s)
+✔ [9162/9184] Built Ramsey.Robust (27s)
+✔ [9163/9184] Built Ramsey.Transversal.PrefixStep (23s)
+✔ [9164/9184] Built Ramsey.Transversal.Wide (13s)
+✔ [9165/9184] Built Ramsey.Transversal.Lower (23s)
+✔ [9166/9184] Built Ramsey.Transversal.Template (17s)
+✔ [9167/9184] Built Ramsey.FieldSemantic (18s)
+✔ [9168/9184] Built Ramsey.Transversal.ClauseGoal (19s)
+✔ [9169/9184] Built Ramsey.Mass.Avoid (15s)
+✔ [9170/9184] Built Ramsey.Transversal.Compress (24s)
+✔ [9171/9184] Built Ramsey.Transversal.Sharp (18s)
+✔ [9172/9184] Built Ramsey.Transversal.Scales (26s)
+✔ [9173/9184] Built Ramsey.ResPC (15s)
+✔ [9174/9184] Built Negative (20s)
+✔ [9176/9184] Built Ramsey.Transversal.Cutoff (20s)
+✔ [9177/9184] Built Ramsey.EquationCover (20s)
+✔ [9178/9184] Built Ramsey.Transversal.Total (17s)
+✔ [9179/9184] Built Ramsey.Core.Minimum (16s)
+✔ [9180/9184] Built Ramsey.Mass.Link (14s)
+✔ [9181/9184] Built Ramsey.Transversal.Clause (16s)
+✔ [9182/9184] Built Ramsey.Transversal.Result (13s)
+✔ [9183/9184] Built Ramsey (12s)
+Build completed successfully (9184 jobs).
+	Command being timed: "python3 -IBS <LEAN-LAUNCHER> lake -d <B>/formal build Ramsey Negative"
+	User time (seconds): 1756.64
+	System time (seconds): 449.65
+	Percent of CPU this job got: 209%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 17:33.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3006000
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 650
+	Minor (reclaiming a frame) page faults: 28130272
+	Voluntary context switches: 291269
+	Involuntary context switches: 224164
+	Swaps: 0
+	File system inputs: 298048
+	File system outputs: 1577232
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Thu Dec 17 02:09:04 UTC 2026
+Build completed with sources unchanged.

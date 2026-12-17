@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.CliqueScale.result",
+    "Ramsey.CliqueLift.result",
+    "Ramsey.CliqueCover.result",
+    "Ramsey.CliqueScale.packing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

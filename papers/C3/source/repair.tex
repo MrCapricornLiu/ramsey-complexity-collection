@@ -1,0 +1,129 @@
+\section{Balancing a forbidden table}\label{sec:repair}
+
+Deleting a forbidden entry removes one unit of weight; to compensate,
+we double the weight of a carefully chosen collection of reservoir
+entries that the graph guarantees are allowed. Because the available
+lists evolve dynamically as labels are drawn, a single compensating
+set must balance the weights simultaneously on every sufficiently large
+rectangle.
+
+Throughout this section we consider lists of size $n$ injected into an
+ambient random graph on $w$ vertices, where $n\le w\le n^p$ for a fixed
+$p\ge1$. All estimates hold uniformly over the choice of injections,
+whose images at a pair of positions may overlap. A \emph{rectangle} is
+a product $B\times D$ of nonempty subsets of the two lists. We take
+averages with respect to the uniform distribution on each factor.
+
+\begin{lemma}\label{lem:repair}
+With high probability, the density of reservoir entries on every
+rectangle $B\times D$ with $r=\min\{|B|,|D|\}\ge m^4$ differs from
+$1/2$ by at most $2r^{-1/8}$, and for every admissible table $R$ there
+is a set $M$ of reservoir entries such that
+\[
+ W=1-R+M\in\{0,1,2\},\qquad
+ \left|\E_{B\times D}(W-1)\right|\le r^{-1/8}
+ \quad\text{if }r=\min\{|B|,|D|\}\ge m^4.
+\]
+\end{lemma}
+
+\begin{proof}
+We proceed in three steps: we first bound the rectangle discrepancy on
+the ambient vertex square, then apply minimax duality to construct a
+fractional compensation for an arbitrary admissible table, and finally
+round the fractional weights to an integral set.
+
+Fix a sign and let $\xi$ be the indicator of eligible pairs minus the
+indicator of the reservoir on the ambient square. Thus the strict
+upper triangle consists of independent Rademacher signs, the strict
+lower triangle is its transpose, and every diagonal entry equals one.
+Endow matrices with the unnormalized inner product, and let $K$ be the
+convex hull of
+\[
+          \pm r^{1/8}\frac{\one_{B\times D}}{|B||D|}
+          \qquad (r\ge m^4)
+\]
+over all rectangles on the ambient vertex set. Writing $\xi^+$ for the
+strict upper triangle of the sign matrix with all other entries set to
+zero, we claim that the expectation of
+$\sup_{U\in K}\langle\xi^+,U\rangle$ tends to zero. Indeed, for any
+rectangle with side lengths $b,d$, Hoeffding's inequality bounds the
+probability that the absolute sum over its upper-triangular entries
+exceeds $bd\, r^{-1/4}$ by at most $2\exp(-bd/(2\sqrt r))$. Because
+$bd\ge (b+d)r/2$, summing over all choices of the rectangle beats
+$w^{b+d}$ by more than any fixed power of $w$. When this event holds,
+the supremum is at most $m^{-1/2}$, whereas deterministically it never
+exceeds $w^{1/8}$, establishing the claim. The same estimate holds for
+the strict lower triangle, and combining both triangles with the
+negligible diagonal contribution yields the stated bound on reservoir
+densities.
+
+The minimax step requires the corresponding bound when each test matrix
+is replaced by its coordinatewise positive part $U_+$. Applying the
+contraction principle for random signs~\cite{LT} to each triangle gives
+\[
+ \E\sup_{U\in K}\langle \xi^+,U_+\rangle
+ \le \E\sup_{U\in K}\langle \xi^+,U\rangle .
+\]
+To verify this directly, condition on all signs except one and let
+$U,V$ attain the maxima for the two possible values of the remaining
+sign: because taking the positive part is a contraction, the
+contribution of this coordinate to the sum of the two contracted
+maxima is at most the absolute difference between the corresponding
+entries of $U,V$, which can be matched in the sum of the two
+uncontracted objectives by assigning $U,V$ in the appropriate order.
+Iterating over all coordinates establishes the inequality. Since the
+diagonal contributes at most $\sup_{U\in K}\sum_x|U(x,x)|\le m^{-7/2}$,
+summing the bounds for the two triangles and the diagonal---which
+requires no independence between the triangles---and noting that
+$0\in K$, Markov's inequality yields, with high probability for both
+signs,
+\[
+                  \sup_{U\in K}\langle\xi,U_+\rangle\le1/2.
+\]
+
+Now transport $R$ to the ambient square and extend it by zero outside
+the images of the injections, and let $H$ denote the reservoir
+indicator. By finite-dimensional minimax duality, and using that the
+transported table is nonnegative and supported on eligible pairs,
+\[
+ \min_{0\le M'\le H}\max_{U\in K}\langle R-M',U\rangle
+ =\max_{U\in K}\big(\langle R,U\rangle-\langle H,U_+\rangle\big)
+ \le \sup_{U\in K}\langle\xi,U_+\rangle .
+\]
+Finally, round the ordered entries of an optimal fractional matrix $M'$
+independently to zero-one values with their prescribed means. Repeating
+the rectangle tail bound above for independent centered bounded random
+variables with threshold $bd\,r^{-1/8}/2$ shows that with positive
+probability the rounding incurs an additional discrepancy of at most
+$1/2$ over $K$. Pulling the resulting set back to the original table
+completes the construction: since randomized rounding is used solely to
+establish existence for one table at a time, the single graph event
+above suffices simultaneously for every admissible table.
+\end{proof}
+
+For each pair of positions we fix such a compensating set and take its
+transpose in the reverse direction. Two immediate consequences will be
+used throughout the paper. First, setting $A=R+M$, we have the
+identities
+\begin{equation}\label{eq:patch}
+        A-2R=W-1,\qquad WM=2M=A+(W-1).
+\end{equation}
+Second, for any fixed $0<\lambda<1/2$, let $\pi,\nu$ be probability
+vectors whose atoms are all at most $n^{-2\lambda}$; then for every
+function satisfying $|f|\le1$,
+\begin{align}
+ d(x)&=\sum_y\nu(y) f(y)(W(x,y)-1),\nonumber\\
+ \#\{x:|d(x)|>n^{-\lambda/16}\}&\le 2n^\lambda,\qquad
+ \E_\pi |d(x)|=O(n^{-\lambda/8}).\label{eq:cut}
+\end{align}
+To verify this, consider the average of $d$ over any subset of at least
+$n^\lambda$ labels. Decomposing $\nu f$ into its positive and negative
+parts and integrating over their superlevel sets, we observe that
+levels of size below $n^\lambda$ carry total mass at most
+$2n^{-\lambda}$, while every larger level contributes at most
+$n^{-\lambda/8}$ in absolute value by Lemma~\ref{lem:repair}. Applying
+this estimate separately to the sets where $d$ is excessively positive
+or excessively negative yields the cardinality bound, and integrating
+similarly over the level sets of $\pi$ multiplied by the sign of $d$
+yields the expectation bound. Below we invoke both orientations
+of~\eqref{eq:cut}.

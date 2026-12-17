@@ -1,0 +1,105 @@
+\section{Rank defects in several layers}\label{sec:patterns}
+
+We now turn to the multilayer case $r\ge2$. With multiple layers,
+repeated labels are no longer the sole source of large conditional
+probabilities: more generally, rank losses among the prescribed rows
+or columns can make a free completion unusually likely. As a first
+step, we bound the probability of observing a specified pattern of
+rank losses in a single layer.
+
+Fix an ordered $t$-tuple, scan its rows from left to right and its
+columns from right to left, and let $U,V$ be the respective sets of
+indices at which the cumulative rank fails to increase, with $a=|U|$
+and $b=|V|$.
+
+\begin{lemma}\label{lem:patterns}
+For prescribed $U,V$, the probability of $I_1$ and this exact
+pattern is at most
+\begin{equation}\label{eq:patterns}
+ (1-2^{-h})^{-t}2^{-C-F},\qquad
+ F=\binom a2+\binom b2+|\{(i,j)\in U\times V:i\le j\}|.
+\end{equation}
+In particular $F\ge(z^2-a-b)/2$, where $z$ is the maximum
+in~\eqref{eq:cut} for the whole tuple.
+\end{lemma}
+
+\begin{proof}
+Reveal the labels from left to right. After a nonempty free prefix
+whose rows span a subspace of dimension $d$, the linear constraints
+requiring inner product one with each prefix row are consistent (as
+witnessed by the last prefix column), leaving $2^{h-d}$ valid
+choices for the next column. For each such column, exactly $2^{d-1}$
+of the $2^{h-1}$ compatible rows lie in the existing row span.
+Consequently, a successful growth step occurs with probability
+$(2^{h-d}-1)/(2^h-1)$, whereas a successful stall occurs with
+probability $1/(2^h-1)$. The first vertex always grows and succeeds,
+and at the growth steps the prior row rank runs from $0$ to $t-a-1$.
+Thus the probability of avoiding edges with row-stall pattern $U$ is
+at most $(1-2^{-h})^{-t}$ times two raised to the exponent
+\[
+         -\binom{t-a}2-ah=-C-\binom a2.
+\]
+Now condition on all rows and on the event $I_1$. The columns are
+then conditionally independent, with column $j$ uniformly
+distributed over an affine subspace of size $2^{h-j+|U\cap[1,j]|}$.
+Revealing the columns from right to left, a stall requires the
+column to lie in the span of the later columns, which has dimension
+$t-j-|V\cap(j,t]|$ whenever the pattern to the right matches the
+prescription. Since at most half of this span pairs to one with the
+first row, the conditional probability of a stall at that position
+is at most $2^{-|V\cap(j,t]|-|U\cap[1,j]|}$. Multiplying over all
+positions establishes~\eqref{eq:patterns}. Finally, at any cut
+attaining the maximum, the row stalls in the prefix and the column
+stalls in the suffix have combined size $z$, and every pair between
+these two groups contributes to $F$.
+\end{proof}
+
+We aggregate rank defects across the layers in two ways: $Z$ sums
+the worst cut defect in each layer, whereas $g$ totals all row and
+column nullities. Specifically, for any labeled set $J$, define
+\[
+ Z(J)=\sum_{\ell'=1}^r z_{\ell'}(J),\qquad
+ g(J)=\sum_{\ell'=1}^r\big(\nu_{u,\ell'}(J)+\nu_{w,\ell'}(J)\big).
+\]
+Both functions are increasing under inclusion and satisfy
+$Z\le g\le2Z$. On an ordered $t$-set, write
+\[
+ B_2=\sum_{\ell'=1}^r(a_{\ell'}^2+b_{\ell'}^2).
+\]
+Call the set \emph{regular} if $B_2\le D^2rt$, where $D=16$; by
+Cauchy--Schwarz, every regular set satisfies $g\le 2Dr\sqrt t$. To
+counterbalance the elevated extension probabilities of sets with
+large rank defects, we introduce a tilted weight on the random
+ordered $t$-tuple:
+\begin{equation}\label{eq:weight}
+ W=2^{rC}\ind{I}\ind{\rm regular}\,2^{\sigma Z^2/r},
+ \qquad \sigma=17/36.
+\end{equation}
+
+\begin{lemma}\label{lem:weight}
+For sufficiently large $t$ and all $r\ge2$,
+\[
+ \Pr(I\text{ and irregular})\le 2^{-rC-12rt},
+ \qquad \E W\le2^{O(r\log^2t)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Summing~\eqref{eq:patterns} across all layers yields
+$\sum F\ge (B_2-g)/2$, while $g\le2rt$. Even a crude union bound
+over all $2^{2rt}$ stall patterns therefore implies the first
+inequality, where here and below we absorb
+$(1-2^{-h})^{-rt}=2^{O(rt2^{-h})}$. For the second estimate,
+applying Cauchy--Schwarz across layers gives
+\[
+ \sum F-\sigma Z^2/r
+ \ge (1/2-\sigma)Z^2/r-g/2
+ \ge (1/2-\sigma)g^2/(4r)-g/2 .
+\]
+There are $\binom{2rt}g$ stall patterns with total nullity $g$: for
+$g\ge r$ this binomial coefficient is at most $(2et)^g$, and for
+$g<r$ it is at most $(2et)^r$. Since $\sigma<1/2$, completing the
+square in $g$ bounds the contribution of each total nullity by
+$2^{O(r\log^2t)}$, and summing over $g$ preserves this estimate
+because $\log(2rt+1)=O(r\log t)$.
+\end{proof}

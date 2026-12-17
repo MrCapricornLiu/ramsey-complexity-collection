@@ -1,0 +1,91 @@
+\section{Formal statements and scope}\label{app:verification}
+
+The companion Lean~4.35.0 formalization resides in the namespace
+\texttt{Ramsey} and is organized into two verification profiles: one
+establishes the induced-cost threshold, and the other establishes the
+minimum-size and stability results for the binary Ramsey formula on
+$3m$ positions. Both profiles model the random graph through finite
+averages over independent fair bits on unordered vertex pairs.
+
+\paragraph{Induced cost.}
+The profile \texttt{lists} uses the namespace
+\texttt{Ramsey.Transversal}.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.48\linewidth}%
+                   >{\raggedright\arraybackslash}p{.45\linewidth}@{}}
+\hline
+Statement & Lean proof names\\
+\hline
+Counting bound of Theorem~\ref{thm:induced}
+& \texttt{dense}, \texttt{ambient\_dense}\\
+Matching examples
+& \texttt{upper}, \texttt{ambient\_upper}\\
+Order and counting argument
+& \texttt{order}, \texttt{fill}, \texttt{sampling}\\
+Layered tests and first moment
+& \texttt{template}, \texttt{moment}, \texttt{ambient\_moment}\\
+\hline
+\end{tabular}
+\end{center}
+In the formalization, the counting lower bound is proved for
+$0<\eta<1$; the boundary case $\eta=1$ follows directly from
+$\eta=1/2$, which shares the same threshold and guarantees a larger
+number of solutions. For $\eta>1/2$, the matching obstruction uses the
+endpoint $a=1$, and for the ambient graph size an integer exponent
+suffices by rounding up. Methodologically, the formal proof uses an
+adaptive fractional compensation of each table together with a finite
+induction on the logarithm of the solution count (with a small additive
+floor), whereas the presentation here unifies both halves of the paper
+through the integral compensation of Lemma~\ref{lem:repair} and the
+entropy chain rule.
+
+\paragraph{Total cost.}
+The profile \texttt{totalCost} establishes the binary Ramsey
+application directly at $n=2^m$ and $k=3m$ under common labelings. The
+declarations below are given relative to \texttt{Ramsey}.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.47\linewidth}%
+                   >{\raggedright\arraybackslash}p{.46\linewidth}@{}}
+\hline
+Statement & Lean proof names\\
+\hline
+Minimum fraction in Corollary~\ref{cor:ramsey}
+& \texttt{CoreMix.minimum}\\
+Single-sign lower bound on distinct tuples
+& \texttt{CoreMix.thin}\\
+Prefix construction
+& \texttt{ReserveJanson.index\_upper}\\
+Homogeneous sets and sign densities
+& \texttt{ReserveJanson.prefix\_bound}, \texttt{ReserveJanson.balance}\\
+Cost outside the core within admissible buckets
+& \texttt{CoreMix.localized}\\
+Choosing disjoint buckets to approximate the original rates
+& \texttt{ReserveJanson.rates\_limit}\\
+One-sign and two-sign stability on the original labels
+& \texttt{CoreMix.stability}\\
+Partition, compensation, and record estimates
+& \texttt{CorePartition.stable\_biased}, \texttt{UniformMatrix.weightedResult},
+  \texttt{ReserveJanson.graph}\\
+Forward draws, projection bounds, and parameters
+& \texttt{CoreFlow.draw}, \texttt{CoreMix.joint},
+  \texttt{CoreMix.combine}, \texttt{CoreRates.result}\\
+\hline
+\end{tabular}
+\end{center}
+Because this specialization has only $3m$ positions, the formal proof
+places all positions in disjoint buckets and applies the heavy-position
+argument alone, with single-sign lower bounds counting the off-diagonal
+clauses needed to cover injective tuples. The formal stability theorems assert a positive hypothesis tolerance for each
+prescribed accuracy, holding simultaneously for all common labelings of
+a single graph. In the paper, the single-sign upper bound and its limit
+are assembled from the formalized prefix construction, diagonal clause
+count, and sign-density concentration.
+
+For total cost, the Lean development covers the binary Ramsey
+specialization of Theorem~\ref{thm:total}. The proofs for unrestricted
+finite length, for larger ambient graphs with the quantitative
+$O(\sqrt a)$ stability rate in Proposition~\ref{prop:base}, and for
+the random restrictions in Section~\ref{sec:count} appear only in the
+text.

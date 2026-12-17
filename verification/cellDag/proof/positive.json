@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.CellDag.result",
+    "Ramsey.CellDag.rows_result",
+    "Ramsey.CellDag.single_result",
+    "Ramsey.CellCommon.result",
+    "Ramsey.CellBands.result",
+    "Ramsey.CellRank.rank_bound",
+    "Ramsey.CellRank.ratio",
+    "Ramsey.CellRank.fractional",
+    "Ramsey.CellLens.result",
+    "Ramsey.CellCover.result",
+    "Ramsey.CellPrice.result",
+    "Ramsey.CellBatch.result",
+    "Ramsey.CellTerminal.result",
+    "Ramsey.CellSelect.result"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

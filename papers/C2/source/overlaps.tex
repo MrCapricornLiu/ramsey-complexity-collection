@@ -1,0 +1,190 @@
+\section{Counting overlaps for full lists}\label{sec:overlap}
+
+In the unordered full-list system, we can count partial cliques even
+at a level where the global common-neighbor condition fails. Fix
+integers $q\ge2$ and $h\ge2q-1$, let $\mathcal H$ be the family of
+$h$-cliques of $G$, and set
+\[
+      Z=|\mathcal H|,\qquad
+      D^{\cap}_j=|\{(A,B)\in\mathcal H^2: |A\cap B|\ge j\}|.
+\]
+Here we count ordered pairs, including the diagonal; every charged set
+covers the $h$-cliques containing it, and the number of clique pairs
+sharing at least $q$ vertices controls how concentrated this cover can
+be.
+
+\begin{lemma}[Covering cliques]\label{lem:cover}
+In an unordered full-list refutation, every $A\in\mathcal H$
+contains a charged set of size $q$. Consequently
+\[
+                       Z^2\le |\cC_q|D^{\cap}_q .
+\]
+If the refutation is for another graph $H$ with at most $M$ edges
+of $G$ missing, then using $Z$ and $D^\cap_j$ of $G$ we have
+\begin{equation}\label{eq:edited}
+               Z^2\le 2M D^{\cap}_2+2|\cC_q|D^{\cap}_q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assign $A$ as the list at every position, add every missing edge
+incident to $V\bs A$, and replay the given refutation exactly as in
+the proof of Lemma~\ref{lem:use}, omitting the order axioms (noting
+that this replay uses no numerical hypotheses). Because the resulting
+constant lists are rich through $2q-2$, Theorem~\ref{thm:criterion}
+yields the first assertion. Choose one charged set inside each clique
+$A$. Since any two cliques making the same choice share at least $q$
+vertices, applying Cauchy--Schwarz to the sizes of the resulting
+classes gives the first inequality.
+
+For an edited graph, partition $\mathcal H$ according to whether each
+clique survives intact. Applying the preceding argument to the
+surviving cliques in $H$ bounds their squared count, while assigning
+each lost clique to one of its deleted edges yields classes whose sum
+of squared sizes is at most $D^{\cap}_2$. Another application of
+Cauchy--Schwarz together with $(x+y)^2\le2x^2+2y^2$
+yields~\eqref{eq:edited}.
+\end{proof}
+
+\paragraph{Relation to pigeonhole lower bounds.}
+For the first assertion of the lemma, assume $h<k$, since otherwise
+$A$ itself supplies a solution. Applying the restriction
+of~\cite[Theorem~1]{PangClique}---setting all variables outside $A$ to
+zero---and expanding any optional row clauses from the remaining
+axioms leaves precisely the functional pigeonhole principle with $h$
+holes, whose axioms are the row sums, Boolean equations, within-row
+conflicts, and same-hole conflicts across distinct rows.
+
+To see why the degree lower bound applies to our count, normalize each
+monomial by sending it to zero on any conflict and reducing positive
+exponents to one; normalizing before and after a multiplication gives
+the same result as normalizing afterward alone. If no charged $q$-set
+lies in $A$, induction along the proof gives normalized degree at most
+$q$ on every line and at most $q-1$ on every operand, as inputs
+normalize to degree at most one. Moreover, after each multiplication,
+the normalization reductions can themselves be carried out in degree
+at most $q$ using monomial multiples of the Boolean and conflict
+axioms. This would produce a degree-$q$ refutation, contradicting the
+formal total-degree bound $\lceil h/2\rceil+1$ over arbitrary
+fields~\cite[Theorem~3.1]{Raz}, \cite[Theorem~2.9 in the ECCC
+version]{IPS}, since $h\ge2q-1$ implies $\lceil h/2\rceil\ge q$. The
+full-list covering property is therefore also a consequence of known
+pigeonhole degree bounds.
+
+With increasing order on this same clique of $h<k$ vertices,
+one can inductively derive the unit equations enforcing that
+position $i$ chooses a vertex of rank at least $i$. To forbid rank
+$r<i$, multiply the preceding row sum by the variable assigning rank
+$r$ to position $i$, whereupon every term vanishes via either an order
+axiom or a previously derived unit for a rank below $i-1$. At position
+$h+1$, the row equation immediately yields a contradiction, explaining
+why the ordered encoding requires a different argument.
+
+\begin{proof}[Unordered part of Theorem~\ref{thm:half}]
+We carry out a second-moment calculation keeping the overlap threshold
+as a parameter. Put $\mu=\binom nh 2^{-\binom h2}$. Two $h$-sets
+meeting in $t$ vertices are both cliques with probability
+$2^{-2\binom h2+\binom t2}$, and an independent uniformly random
+$h$-set contains any specified $t$ vertices with probability at most
+$(h/n)^t$. For $1\le h\le n$, it follows that
+\begin{align}
+ \E(Z-\mu)^2 &\le \E D^{\cap}_2,\nonumber\\
+ \frac{\E D^{\cap}_j}{\mu^2}
+   &\le (h+1)\max_{j\le t\le h}
+              (h^2/n)^t2^{\binom t2}\qquad(1\le j\le h).
+ \label{eq:moment}
+\end{align}
+Here the variance bound uses independence for pairs overlapping in
+zero or one vertex, while the second bound follows from a union bound
+over the $\binom ht$ possible shared subsets of size $t$.
+
+Set $M=n^{2-\varepsilon}$ and $s=n^{\gamma k}$. If \emph{some} allowed
+edited graph has a refutation with fewer than $s$ charged sets,
+then~\eqref{eq:edited} implies
+\[
+            \mu^2\le 2(Z-\mu)^2+4M D^{\cap}_2+4sD^{\cap}_q .
+\]
+This implication also encompasses the vertex system by
+Proposition~\ref{prop:column}. Because the right-hand side depends
+solely on the original graph, it suffices to bound the probability of
+this single inequality without taking a union bound over edits or
+refutations.
+
+To select the optimal level, write $h=2q$ and $x=q/m$. At $t=q,h$, the
+negative base-two logarithm of the overlap factor divided by $m^2$ has
+leading terms $x-x^2/2$ and $2x-2x^2$, respectively; these coincide at
+$x=2/3$ with common value $4/9$, which for $k=3m$ corresponds to an
+exponent of $4/27$ on $n^k$. Accordingly, set $h=4\lfloor m/3\rfloor$
+and $q=h/2$. The base-two logarithm of the overlap factor
+in~\eqref{eq:moment} is the convex quadratic
+\[
+                t(2\log_2 h-m)+\tbinom t2 .
+\]
+At $t=2$ it evaluates to $-2m+O(\log m)$, whereas at both $t=q$ and
+$t=h$ it evaluates to $-4m^2/9+O(m\log m)$. By convexity, the maximum
+over either interval $[2,h]$ or $[q,h]$ occurs at an endpoint, giving
+\[
+  \frac{(1+M)\E D^{\cap}_2}{\mu^2}=o(1),\qquad
+  \frac{s\E D^{\cap}_q}{\mu^2}=o(1)
+\]
+because $3\gamma<4/9$. By~\eqref{eq:moment}, the right-hand side of
+the failure inequality has expectation $o(\mu^2)$, so Markov's
+inequality bounds the probability of any failure by $o(1)$. The
+first-moment bound ruling out a $k$-clique in $G$ is the same as in
+Section~\ref{sec:rates}.
+\end{proof}
+
+In complementary language, Alon and Sudakov~\cite[Lemma~2.4]{AS} show
+that a random graph retains a large clique meeting few edges of any
+specified edge set; the calculation above tracks a second family
+simultaneously, namely the charged $q$-sets selected by the
+refutation.
+
+At this level, our lower bound already matches the total number of
+available cliques to leading order in the exponent. The next
+proposition records the matching upper bound on $|\cC_q|$ for the
+original graph, noting that a single charged set can still account for
+many distinct monomials.
+
+\begin{proposition}[Upper endpoint at one level]\label{prop:ceiling}
+In the setting of Theorem~\ref{thm:half}, put $q=2\lfloor m/3\rfloor$.
+With high probability on the original graph every refutation in
+either position system has $|\cC_q|<n^{(4/27)k}$.
+\end{proposition}
+
+\begin{proof}
+Since every charged set is a clique, it suffices to bound the number
+of $q$-cliques, whose expectation satisfies
+\[
+  \binom nq2^{-\binom q2}\le
+  \frac{2^{qm-q^2/2+q/2}}{q!}
+  \le 2^{4m^2/9+1-q/2}.
+\]
+Indeed, $qm-q^2/2$ is increasing up to $m$, $q\le 2m/3$, and
+$q!\ge 2^{q-1}$ for all $q\ge1$. Applying Markov's inequality
+together with $n^{(4/27)k}=2^{4m^2/9}$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Small characteristic]\label{prop:char}
+In the setting of Theorem~\ref{thm:half}, with high probability the
+vertex equations have a solution for every allowed graph and every
+field of positive characteristic at most $k$.
+\end{proposition}
+
+\begin{proof}
+Apply~\eqref{eq:moment} with $h=\lfloor k/2\rfloor$. If an allowed
+edited graph destroys every original $h$-clique, then grouping those
+cliques by deleted edges as in Lemma~\ref{lem:cover} gives
+$Z^2\le M D^\cap_2$, and therefore
+\[
+                  \mu^2\le 2(Z-\mu)^2+2M D^\cap_2 .
+\]
+At the endpoints $2$ and $h$, the base-two logarithms of the overlap
+factor are $-2m+O(\log m)$ and $-3m^2/8+O(m\log m)$, respectively, so
+the right-hand side again has expectation $o(\mu^2)$. By Markov's
+inequality, with high probability every allowed graph retains an
+$h$-clique. For any integer $1\le\ell\le k$, the remainder
+$k\bmod\ell$ is at most $h$---being strictly less than $\ell$ when
+$\ell\le k/2$ and equal to $k-\ell$ when $\ell>k/2$---so
+Proposition~\ref{prop:residue} completes the proof.
+\end{proof}

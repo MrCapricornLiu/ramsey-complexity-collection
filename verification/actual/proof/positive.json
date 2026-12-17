@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.Unary.actual_list",
+    "Ramsey.Unary.actual_vertex",
+    "Ramsey.Unary.actual_edit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

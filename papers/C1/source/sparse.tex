@@ -1,0 +1,87 @@
+\section{Fitting the sparse restriction into the budget}\label{sec:sparse}
+
+To instantiate the sparse pigeonhole principle within a sub-quadratic
+budget, we require a bipartite port graph on $k$ pigeons and $c$
+holes with boundary expansion up to a linear fraction of $c$. We
+first establish existence by a short probabilistic argument and then
+embed each pigeon's port list into the vertex names by reserving a
+position-address field.
+
+\begin{lemma}\label{lem:graph}
+For $|H|=c\ge1$ and $|P|\le48c$ there are sixteen ports per pigeon
+satisfying~\eqref{eq:expand} up to $R=\floor{c/256}$.
+\end{lemma}
+\begin{proof}
+Select each port independently and uniformly at random from $H$.
+Whenever $|\partial A|<2j$ for a set with $|A|=j$, we must have
+$|\Gamma(A)|\le9j$, since every nonunique neighbor absorbs at least
+two incidences out of at most $16j$ total incidences (even allowing
+repeated ports). For each $1\le j\le c/256$, a union bound estimates
+the failure probability by
+\[
+ \binom{|P|}{j}\binom{c}{9j}(9j/c)^{16j}
+ \le \bigl[144\cdot3^{23}(j/c)^6\bigr]^j
+ \le 4^{-j},
+\]
+using the standard bound $\binom{n}{a}\le(3n/a)^a$. Summing over all
+sizes yields a total failure probability strictly below one.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{thm:small}]
+Any port graph satisfying boundary expansion up to $R=\Omega(c)$
+with $R\le c$ suffices: Lemma~\ref{lem:graph} proves existence,
+while Appendix~\ref{app:explicit} provides a polynomial-time
+evaluable construction with a smaller absolute constant in $R$.
+
+If $L<2^{d+15}$, then $B\le 17m$ and the identity permutation
+already suffices by Lemma~\ref{lem:baseline}. Otherwise, set
+\[
+                   b=\floor{\log L}-d-7 .
+\]
+Then $8\le b\le d-7$ because $L<2c^2$. Let $P=[k]$ and
+$H=\cube d$, and allocate a suffix of $d+6+b$ bits to hold a
+$(d+6)$-bit position address followed by a $b$-bit local string $v$;
+sufficient space exists because $k<48c$ and $d+(d+6+b)\le m$. Assign
+each position $i$ a distinct address $a_i$ (for instance, the binary
+expansion of $i-1$), and identify the four-bit outputs of
+$\sigma_{b,4}$ numerically with $[16]$.
+
+Define the coloring on this entire suffix via~\eqref{eq:swap} by
+\[
+ \tau(a_i,v)=E_i(\sigma_{b,4}(v)),\qquad
+ \tau(a,v)=0\quad\text{for unused addresses }a .
+\]
+This yields a single involution on the common name space moving at
+most $2^{d+6+b+1}\le L$ names. Restricting each position $i$ to
+source names of the form $(0,0,a_i,v)$ with $v$ free leaves
+precisely the forbidden pairs~\eqref{eq:board} for the chosen port
+map. Because the addresses, ports, and local coloring are fixed
+independently of the coefficient field, the same involution applies
+over every field.
+
+By Lemma~\ref{lem:code}, the local coloring satisfies the
+fiber-injectivity hypothesis over every field, so
+Proposition~\ref{prop:board} yields the degree threshold
+\[
+ \Delta=\floor{R/512}\bigl(\floor{b/32}+1\bigr)=\Theta(mb).
+\]
+In particular, $\Delta\le mb$ with absolute constants, and the
+degree lower bound lifts to the original formula by substitution.
+Over $\F_2$, the stable subspace constructed in the proof of
+Proposition~\ref{prop:board} satisfies the hypotheses of
+Corollary~\ref{cor:linear}, yielding a log-size lower bound of
+$\Omega(mb)$ for both affine proof systems on the very same
+involution. Finally, $L<2^{d+b+8}$ implies $B\le m(b+10)$,
+completing the proof.
+\end{proof}
+
+For comparison, Braun~\cite[Theorem~1.1]{Braun} treats the standard
+bit pigeonhole principle with $c+1$ pigeons and $c$ holes, while
+Pang~\cite[Theorem~7.2(e)]{Pang} extends the bound to linearly many
+pigeons, a range that encompasses $k=3m$. Restricting to a single
+representative per hole, however, yields log-size bounds only at
+scale $c$, even when such a restriction is realizable by fixing
+bits. By contrast, both of our restrictions preserve large fibers of
+names per color or port whose free-bit dimension grows with the
+support budget, supplying the boosted degree and stability
+thresholds needed before invoking the affine size bound.

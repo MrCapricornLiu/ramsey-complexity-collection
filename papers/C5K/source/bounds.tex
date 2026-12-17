@@ -1,0 +1,58 @@
+\section{Choice of parameters}
+
+At each step, increasing $H$ yields more blocks but also enlarges the
+prediction length $s$. We choose $H$ so that the packing loss
+$2sH\log k$ in the logarithm of the vertex count remains at most linear
+in $k$.
+
+Put $X=k/(\log k)^3$, and suppose that for every sufficiently large $k$
+we have a coloring as in Lemma~\ref{lem:lift} satisfying
+\[
+         N\ge(c_1 X^a)^k,\qquad B\le c_2 X^\beta,
+         \qquad 0\le\beta<1/2.
+\]
+Here all displayed exponents and constants are fixed, with $c_1,c_2>0$. Set
+\[
+ d=\frac{1-2\beta}{3},\qquad H=\floor{X^d},\qquad b=\floor{k/H}.
+\]
+Then $H$ tends to infinity and $M=HB=O(X^{d+\beta})$. Applying
+Lemma~\ref{lem:cover} gives
+\[
+ sH=O\big(X^{3d+2\beta}\log^2 k\big)=O(k/\log k).
+\]
+In particular, $s\le k$ for all large $k$, so Lemma~\ref{lem:packing}
+applies for all $j\in[H]$. Using $\log H!\ge H\log H-H$, we obtain
+\begin{align*}
+  \sum_{j=1}^H \log D_j
+   &\ge b\log H!-2sH\log k\\
+   &\ge k\log H-O(k)
+    \ge kd\log X-O(k).
+\end{align*}
+Indeed, $0\le k-Hb<H$, $H\log H=o(k)$, and $H\ge X^d/2$ eventually.
+Consequently, the lifted coloring has at least $(c_3 X^{a+d})^k$
+vertices for a constant $c_3>0$, and its $q$-partition uses at most
+$H+1\le 2X^d$ labels.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Begin with a single vertex, cap one, and one label. Each lifting step
+with the parameters above produces new parameters $q+p$, $q$, $a+d$ and
+$d$ in place of $q$, $p$, $a$ and $\beta$, yielding the following three
+stages.
+\begin{center}
+\begin{tabular}{cccccc}
+\hline
+$q$ & $p$ & $a$ & $\beta$ & $d$ & $a+d$\\
+\hline
+1 & 1 & 0 & 0 & $1/3$ & $1/3$\\
+2 & 1 & $1/3$ & $1/3$ & $1/9$ & $4/9$\\
+3 & 2 & $4/9$ & $1/9$ & $7/27$ & $19/27$\\
+\hline
+\end{tabular}
+\end{center}
+The second stage yields a coloring with no monochromatic $K_4$ together
+with the $2$-partition required for the third stage, which in turn
+avoids monochromatic $K_6$. Substituting $X=k/(\log k)^3$ into these two
+size bounds gives the stated powers of $\log k$ (taking the smaller of
+the two leading constants). Because the floor in $b$ accommodates unused
+colors, the construction holds for every sufficiently large integer $k$.
+\end{proof}

@@ -1,0 +1,90 @@
+% Use pdfLaTeX and BibTeX. Repeat pdfLaTeX until the references stabilize.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Cost of Strict Inputs in Semantic Refutations of Ramsey Formulas},
+            pdfauthor={Chenghao Liu},
+            bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bs}{\setminus}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\B}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cube}[1]{\{0,1\}^{#1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+
+\title{The Cost of Strict Inputs in Semantic\\Refutations of Ramsey Formulas}
+\author{Chenghao Liu\thanks{Peking University,
+  \href{mailto:chliu@stu.pku.edu.cn}{\texttt{chliu@stu.pku.edu.cn}}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider semantic refutations over the binary field in which each
+line is a sum of products of bounded-degree polynomials. We count
+each distinct nonzero product function once across the entire proof.
+How much does the minimum cost increase if every initial line must
+be an input equation? The weaker convention allows any consequence
+of a single input. On $M$ Boolean variables the increase is at most
+$\floor{M/2}$ whenever the factor-degree bound covers all input
+degrees. We construct unsatisfiable binary Ramsey formulas for which
+the increase is $\Omega(M)$ under every common vertex labeling.
+Even with unrestricted factor degree, the strict cost exceeds the
+size of a smallest unsatisfiable subformula by $\Omega(M)$.
+
+We express the strict optimum in the stated degree range in terms of
+the rank and covering dimension of the binary code associated with a
+choice of inputs. The lower bound uses a detection problem on a
+random multipartite graph with $r$ parts on each side and $n$
+vertices per part. Edges between distinct parts appear independently
+with probability $1/2$. Assign a binary vector to each missing cross edge.
+For every transversal forming a clique on each side, the vectors on
+its missing cross edges must have nonzero sum whenever at least one
+such edge is missing. For $1\le r\le(\log_2 n)/4096$ the least
+dimension is exactly $r^2$ with high probability, even if the vectors
+are chosen after seeing the graph. A family of maximum cliques
+interpolating linear maps lets us embed this problem in a Ramsey
+formula.
+\end{abstract}
+
+\input{introduction}
+\input{price}
+\input{detection}
+\input{matching}
+\input{patterns}
+\input{interpolation}
+\input{assembly}
+\input{closing}
+\input{contributions}
+
+\bibliographystyle{plain}
+\pdfbookmark[1]{References}{references}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{redundant}
+\input{verification}
+\end{document}

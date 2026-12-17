@@ -1,0 +1,190 @@
+\section{Bit queries and regular resolution trees}\label{sec:trees}
+
+A bit search tree queries individual input bits along each branch and
+labels every leaf with an input clause falsified by all completions
+of the path to that leaf; bits already queried along a path may be
+remembered without additional queries.
+
+\begin{lemma}\label{lem:compilation}
+A bit search with $\lambda$ leaves and no repeated query along a path
+gives a regular resolution tree of at most $2\lambda-1$ nodes and a
+polynomial calculus refutation of degree at most
+$2m+\floor{\log\lambda}$. If the search has depth $h$, there is also
+a degree-$h$ refutation.
+\end{lemma}
+\begin{proof}
+To construct the regular resolution tree, we derive at each node a
+subclause of the clause falsified by the path to that node. At every
+leaf, the designated input clause already has this property because
+all of its variables are fixed along the path. At an internal node,
+if either child subclause omits the queried variable, we retain that
+child's derivation unchanged; otherwise we resolve the two child
+subclauses. The root receives the empty clause, and the pivots along
+any root-to-leaf path form a subsequence of the queried bits,
+ensuring regularity. For the polynomial calculus depth bound,
+multiplying each leaf's input indicator by the remaining path
+literals yields the full path indicator, and at every internal node
+the sum of the two child indicators equals the parent indicator as a
+formal polynomial.
+
+For the leaf-based degree bound, we apply the small-subtree argument
+of Clegg, Edmonds, and Impagliazzo~\cite[Lemma~9 and
+Theorem~10]{CEI}, proving by structural induction that from the
+equations fixing the path to a node one can derive $1$ within the
+stated degree bound for the subtree rooted there. At a leaf, the path
+assumptions yield $u_j=0$ for the $2m$ truth indicators of the clause
+literals, and summing the products $u_j\prod_{i<j}(1-u_i)$ together
+with the input axiom $\prod_j(1-u_j)$ gives the constant polynomial
+within the base degree.
+
+At an internal query node, induct first on the child with fewer
+leaves (breaking ties arbitrarily), whose extra path assumption takes
+the form $u=0$ for a literal $u$. Multiplying every line of that
+derivation by $1-u$ preserves all inference rules: existing
+assumptions and axioms are multiplied directly, while $u(1-u)$ is a
+signed Boolean axiom. This produces $1-u=0$ at an additive degree
+cost of one, which then serves as the extra assumption for the larger
+child without raising its degree further. Because the smaller child
+contains at most half the leaves of the subtree, the claimed bound
+follows.
+\end{proof}
+
+\subsection{Upper bounds}
+
+For the identity labeling, we follow the binary pigeonhole search
+strategy of~\cite[Theorem~23]{DGM} and~\cite[Theorem~5.9]{DGGM}.
+Starting with $c+1$ positions, in each round $j=0,\ldots,d-1$ the
+$c/2^j+1$ active positions share a common prefix of length $j$;
+querying their next bit and keeping an overfull majority of
+$c/2^{j+1}+1$ positions with a common extended prefix requires
+$2c-2+d$ queries in total. The two surviving positions share the same
+color, and reading the remaining $m-d$ bits of \emph{both} names
+identifies a falsified input clause at total depth at most $3m$.
+Lemma~\ref{lem:compilation} then yields the identity bounds of
+Theorem~\ref{thm:large}.
+
+For an arbitrary labeling, we first build a decision trie that
+determines the color of a single name: query its nominal prefix, and
+then query the remaining bits in a fixed order until either no
+exceptional name remains consistent with the answers or the entire
+name has been read. At each of the final $m-d$ depths, at most $e$
+nodes can branch because their sets of compatible exceptions are
+pairwise disjoint, so the trie has at most $c+(m-d)e$ leaves, each
+fixing the color. Executing this trie independently on $c+1$
+positions forces two positions into the same color, and reading their
+remaining bits yields a bit search whose leaf count is at most
+\begin{equation}\label{eq:trie}
+       \bigl(c+(m-d)e\bigr)^{c+1}2^{2(m-d)} .
+\end{equation}
+When $2c^2\le L\le N$, set $u=\floor{\log L}$. For sufficiently large
+$m$ we have $m\le2^u$, so $e\le L$ yields $c+(m-d)e\le 2^{2u+2}$,
+whence the resulting regular resolution tree has at most
+$2^{32m(u+1)}$ nodes and the polynomial calculus refutation has
+degree at most $2m+32m(u+1)$. For $c\le L\le2c^2$, the same
+bound~\eqref{eq:trie} gives log tree size $O(m\log m)$.
+
+When $e\le c$, we reduce the query count by tracking exceptional
+names during the prefix search itself. Assign each nominal prefix
+having $j$ unread nominal bits and $e'$ exceptional names below it
+the weight $2^j+e'$, and maintain a set of positions whose size
+exceeds the current weight by one; this is feasible at the root
+because $c+e+1\le k$. Querying the next nominal bit of every retained
+position splits the weight additively between the two child prefixes,
+so we may descend into an overfull child and trim its active
+positions to its weight plus one. Repeating this over all nominal
+levels uses at most $2c+d(e+1)$ queries along any path.
+
+At the resulting full nominal prefix, at most $e+2$ active positions
+remain---exceeding its number of slots by one---and running the
+exceptional-name trie on each survivor requires at most $1+me$ leaves
+per position. Some two survivors must therefore share a slot, and
+reading their remaining bits completes the search with node count
+plus one bounded by
+\[
+  2^{1+2c+d(e+1)}(1+me)^{e+2}2^{2m}
+  \le 2^{4(m+e(d+1))}.
+\]
+Here $1+me\le 2^{2d+4}$ follows from $m<16c$, and $2c+5d+9\le 2m$
+holds for every $d\ge0$. Together, these constructions establish all
+regular-tree upper bounds.
+
+\subsection{A unary restriction with few moves}\label{sec:unary}
+
+Set $t=\min\{L,c\}$ and $h=\floor{t/6}$. We construct an involution
+by swapping $3h$ unit vectors supported on distinct suffix
+coordinates with the $3h$ names having zero suffix and distinct
+nominal prefixes numbered $0,\ldots,3h-1$. Sufficient suffix
+coordinates are available because $3h\le c/2\le m-d$. The resulting
+transpositions are pairwise disjoint, can be evaluated in polynomial
+time by scanning the list, and move $6h\le L$ names; when $h=0$, we
+simply take the identity permutation.
+
+For $h\ge1$, restrict every position to the $3h$ chosen unit vectors,
+whose images receive distinct colors. On this restricted domain,
+every bit query is either constant or asks whether a given position
+equals one particular unit vector, recovering the functional unary
+pigeonhole search problem. The $2^{\Omega(n\log n)}$ tree-resolution
+lower bound for $n$ holes goes back to Dantchev and Riis~\cite{DR},
+and the asymmetric game argument of Beyersdorff, Galesi, and
+Lauria~\cite[Theorem~2 and the remark following it]{BGLtree} covers
+the functional variant as well. Concretely, substitute unary
+indicator variables for the $3h$ designated suffix bits and zero for
+all other bits at every position, and follow a resolution tree from
+its falsified root down to a falsified leaf according to the pivot
+values. Even on arbitrary unary assignments, the induced bit
+assignment falsifies the leaf clause, which therefore specifies two
+complete unary rows: if either row has weight zero or at least two
+it violates a row clause, and if both have weight one they occupy the
+same hole and violate a collision clause. Thus the traversal locates
+a falsified functional pigeonhole clause without increasing tree
+size, and the subclause pruning of Lemma~\ref{lem:compilation}
+applies verbatim. For completeness, the next lemma gives a direct
+weight-counting proof for our parameters, recording at each step
+whether a position commits to a value or rejects it.
+
+\begin{lemma}\label{lem:weight}
+Every ordinary regular resolution tree for this labeling has at
+least $h^h$ nodes when $h\ge1$.
+\end{lemma}
+\begin{proof}
+Maintain a set $J$ of positions committed to pairwise distinct values
+among the $3h$ unit vectors, and for each uncommitted position $i$
+let $D_i$ be a set of fewer than $h$ rejected values. Call an
+assignment a \emph{completion} if it respects the commitments and
+assigns each remaining position a value outside $D_i$ and outside the
+committed values (allowing uncommitted choices to coincide). Define
+the weight
+\[
+ W=\prod_{i\notin J}(h-|D_i|).
+\]
+We prove by structural induction that any subtree of $n$ nodes whose
+conclusion is falsified by every completion satisfies
+$W\le n h^{k-h}$. If $|J|\ge h$, the inequality holds immediately
+from the definition of the product. Otherwise, every uncommitted
+position has at least $3h-2(h-1)$ available choices, so completions
+exist and any two positions can take distinct values in some
+completion; in particular, the conclusion cannot be an input clause.
+
+At an internal node, the pivot variable determines which premise is
+falsified. If the pivot's value is forced across all completions, we
+apply the induction hypothesis directly to the corresponding premise.
+Otherwise, the pivot tests whether some uncommitted position $i$
+takes an available value $q$. On the positive branch we commit $i$ to
+$q$, while on the negative branch we insert $q$ into $D_i$,
+discarding this branch whenever the enlarged set reaches size $h$.
+Every completion of a retained child is a completion of the parent
+compatible with the branch's answer. Crucially, the other factors in
+$W$ remain unchanged---even when committing a position removes a
+value from the available pool---whereas the factor for $i$ splits
+into $1$ on the positive branch and $h-|D_i|-1$ on the negative
+branch. Hence the weights of the retained children sum to $W$,
+completing the induction. Evaluating at the root, where $W=h^k$,
+gives the desired bound.
+\end{proof}
+
+Combined with Lemma~\ref{lem:baseline}, this establishes a log tree
+size of $\Omega(m+t\log m)$: when $t\le\sqrt m$ the second term is
+$O(m)$, and otherwise both $h=\Omega(t)$ and $\log h=\Omega(\log m)$
+hold. Notice that this lower bound relies critically on singleton
+coordinate queries, whereas a single parity query can partition the
+unit vectors arbitrarily.

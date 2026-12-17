@@ -1,0 +1,244 @@
+\section{Sampling on the heavy positions}\label{sec:draws}
+
+Suppose now that the matrix produced by Lemma~\ref{lem:partition}
+satisfies the capacity condition~\eqref{eq:capacity}, and fix any seed
+satisfying~\eqref{eq:mixed}. Ignoring the reserved pairs during the
+sampling process, we construct a probability distribution on heavy
+tuples obeying every unreserved constraint for this seed, while
+controlling both the probability mass lost at each draw and the number
+of times any label has its weight doubled; all estimates below hold
+uniformly over good seeds. Define
+\[
+ V_{ij}=\begin{cases}1&ij\in F,\\ W_{ij}&ij\notin F,\end{cases}
+ \qquad B_{ij}=\ind{V_{ij}=2},\qquad K_{ij}=V_{ij}B_{ij}=2B_{ij}.
+\]
+Extend $V=1$ on repeated positions. We call an entry with $B=1$ a
+\emph{mark}; its contribution when weighted by the sampling factor $V$
+is $K=2B$. From~\eqref{eq:patch} we obtain
+\begin{equation}\label{eq:mark}
+                     K=(1-F)A+(V-1).
+\end{equation}
+
+\subsection{An initial trimming}
+
+Condition~\eqref{eq:capacity} implies that every nonempty induced
+subgraph of $P$ contains a vertex of weighted degree at most $z$;
+iteratively placing such a vertex last yields an ordering of the heavy
+positions in which every position has preceding load at most
+$z=(1-a)m$. Relative to this order, set
+\[
+      L_j(v)=\sum_{i\prec j}\E_{x\in Z_i}K_{ij}(x,v).
+\]
+On the uniform sublists, $\cut{K-P}\le 2\nu+o(1)$ by~\eqref{eq:mark},
+\eqref{eq:mixed}, and~\eqref{eq:fcuts}, because the cut error of $V-1$
+is already $o(1)$ within each individual position pair by
+applying~\eqref{eq:cut} to the full sublist laws with indicator tests.
+
+Fix a sufficiently small constant $\chi>0$, and then choose $\nu$
+sufficiently small depending on $\chi$ and the preceding parameters. We
+claim that the fraction of points in the mixed space satisfying
+$L_j(v)>(1-a/2)m$ is at most $\chi^2$. Indeed, partition the ordering
+into $t$ consecutive intervals whose lengths differ by at most one, and
+for each interval test the cut formed by its exceptional labels against
+all labels in the preceding intervals. Summing over intervals---and
+accounting for the possible contribution from within the same
+interval---shows that the exceptional fraction times $am/(2h)$ is at
+most $t(2\nu+o(1))+2/t+O(1/h)$; choosing $t$ sufficiently large before
+fixing $\nu$ establishes the claim.
+
+Now move to the front of the order every position where more than a
+$\chi$ fraction of labels are exceptional; there are at most $\chi h$
+such positions. Retain all labels at these moved positions, discard the
+exceptional labels at all other positions, and write $\pi_j^0$ for the
+uniform distribution on each resulting list, whose atoms are at most
+$2/l_j\le n^{-1+2\lambda}$. Reordering and trimming can increase the
+preceding load of any remaining position by at most $O(\chi h)$ (since
+$0\le K\le2$), while the positions moved to the front have preceding
+load at most $2\chi h$. Consequently, in the adjusted order and on the
+retained supports,
+\begin{equation}\label{eq:forecast}
+     \sum_{i\prec j}\E_{\pi_i^0}K_{ij}(\cdot,v)\le (1-8\sigma)m .
+\end{equation}
+By total variation, the mixed cut norm in~\eqref{eq:mixed} increases by
+at most $O(\chi)$, so all estimates hold for arbitrarily small fixed
+$\chi$ followed by sufficiently small fixed $\nu$.
+
+\subsection{A forecast of the number of marks}
+
+As positions are drawn sequentially, we track at every remaining label
+$v$ the number of marks received from positions already sampled.
+Because too many marks would allow a single atom to capture a large
+fraction of the probability mass, we discard labels whose mark count
+exceeds a threshold and show that the total discarded mass remains
+negligible.
+
+Initialize $\pi_j=\pi_j^0$ and mark counts $b_j(v)=0$. At each step,
+sample a label $y$ from the current distribution $\pi_i$ at the first
+remaining position and form the raw updates at every later position via
+\[
+        \pi'_j(v)=\pi_j(v)V_{ij}(y,v),\qquad
+        b'_j(v)=b_j(v)+B_{ij}(y,v).
+\]
+Discard every label with $b'_j(v)>L_*=(1-4\sigma)m$. Reject the draw
+and abort if any post-trimming mass falls below $1-\rho$ (where
+$\rho=m^{-5}$) or if any raw mass exceeds $1+\rho$; otherwise
+normalize the retained vectors and continue. Along every active
+history, all surviving entries satisfy $b_j(v)\le L_*$ and therefore
+\begin{equation}\label{eq:atom}
+         \pi_j(v)\le n^{-1+2\lambda}(1+2\rho)^h\,2^{b_j(v)}
+                         \le n^{-3\sigma}.
+\end{equation}
+
+\begin{lemma}\label{lem:success}
+The probability of stopping is $o(1)$. The subprobability law of
+successful tuples is pointwise at most
+\begin{equation}\label{eq:dom}
+        (1+2\rho)^{h^2}\prod_i\pi_i^0(x_i)\prod_{i<j}V_{ij}(x_i,x_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to bound the probability mass lost to the lower mass test,
+since by~\eqref{eq:atom} and~\eqref{eq:cut} the additional mass lost to
+the upper test is at most $O(h^2 n^{-\lambda/8}/\rho)$. We carry out
+the one-step analysis prior to conditioning on acceptance of a draw.
+
+For each remaining position $j$, define the forecast
+$G_j(v)=\sum_{l\prec j,\ l\ \mathrm{remaining}}\E_{\pi_l} K_{lj}(\cdot,v)$.
+Here $b_j(v)$ tracks the marks already accumulated, while $G_j(v)$
+predicts the mark load from positions still to be sampled before $j$.
+To control their sum via an exponential potential, fix $\theta>0$, set
+$\alpha=e^\theta-1$, and define
+\[
+       U=\sum_{j\ \mathrm{remaining}}\sum_v \pi_j(v)
+                    \exp\big(\theta(b_j(v)-L_*)+\alpha G_j(v)\big).
+\]
+Initially $U\le h\exp(\alpha(1-8\sigma)m-\theta L_*)$
+by~\eqref{eq:forecast}. Writing $U'$ for the analogous sum evaluated on
+the post-draw raw vectors (excluding position $i$), set
+\[
+           C(y)=U'+\sum_{j\ \mathrm{later}}
+                         \left|\sum_v\pi'_j(v)-1\right|.
+\]
+Letting $e=O(n^{-\lambda/8})$ be a uniform upper bound on the errors
+in~\eqref{eq:cut} and putting $J_*=\exp(\theta+4h\alpha)$, we claim
+that
+\begin{equation}\label{eq:moment}
+        \E_y C(y)\le U+d_*,\qquad
+        d_*=h[1+(1+4h\alpha)J_*]e.
+\end{equation}
+
+To verify this bound, fix $j,v$ with $\pi_j(v)>0$ and decompose
+$G_j(v)=l+G$, where $l=\E_{\pi_i}K_{ij}(\cdot,v)$, while $G'$ denotes
+the updated forecast computed from the later raw vectors.
+Applying~\eqref{eq:cut} with test function $K/2$ yields
+$\E_y|G'-G|\le2he$. Because both forecasts are bounded by $4h$,
+replacing $G'$ by $G$ inside the exponential costs at most
+$2J_*\alpha|G'-G|$ once multiplied by $V_{ij}(y,v)$. For the remaining
+expectation, set $u(v)=\E_y V_{ij}(y,v)$; then
+\[
+ \E_y V_{ij}(y,v)e^{\theta B_{ij}(y,v)}
+       =u(v)+\alpha l\le e^{\alpha l}+|u(v)-1|.
+\]
+The leading factor $e^{\alpha l}$ restores the pre-draw forecast, while
+the reverse orientation of~\eqref{eq:cut} bounds the average of the
+absolute error over $v$ by at most $e$ before multiplying by the
+exponential factor. Since the expected raw mass deviation is likewise
+at most $e$, summing over all remaining positions
+establishes~\eqref{eq:moment}.
+
+Because the mass discarded by trimming at any position cannot exceed
+$U'$, any lower-test failure satisfies $C(y)\ge\rho$. Conversely, on an
+accepted draw the updated potential is at most $D_* C(y)$, where
+\[
+       D_*=(1+2\rho)\exp(8h\alpha\rho),
+\]
+because normalization increases each forecast by at most $8h\rho$.
+Setting the potential to zero upon stopping, iterating~\eqref{eq:moment},
+and summing the step failure probabilities bounds the total mass lost
+to lower-test failures by $hD_*^h(U_{\rm initial}+hd_*)/\rho$. Choosing
+$\theta$ small enough that $\alpha(1-8\sigma)<\theta(1-4\sigma)$ and
+$4A_0\alpha<(\lambda/16)\ln2$ ensures that $D_*^h=1+o(1)$ and that the
+overall stopping probability tends to zero. Finally, multiplying the
+conditional sampling probabilities along any accepted trajectory
+yields~\eqref{eq:dom}.
+\end{proof}
+
+\subsection{The realized marks}
+
+Write $B(x)$ for the position matrix with entries $B_{ij}(x_i,x_j)$.
+Our projection analysis requires simultaneous control over the number
+of realized marks inside \emph{every} subset of heavy positions; we
+obtain this via a four-cycle density estimate, which depends only on
+marginals of at most four coordinates.
+
+\begin{lemma}\label{lem:realized}
+Under~\eqref{eq:capacity}, the parameters $\chi,\nu$ may be chosen
+so that for every seed satisfying~\eqref{eq:mixed}, except for mass
+at most $1/8$ in the successful subprobability law,
+\begin{equation}\label{eq:realized}
+      |e_{B(x)}(S)-e_P(S)|,\quad |e_F(S)-e_P(S)|
+                  \le\beta m^2\qquad(S\subseteq H).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\E_*$ denote integration against the subprobability law on
+successful paths. We first show that for every set $I$ of at most four
+positions and every test function $|\varphi|\le1$ supported on those
+positions,
+\begin{equation}\label{eq:marginal}
+ \E_*\varphi(x_I)=
+ \E_{\prod_{i\in I}\pi_i^0}\!
+     \left[\varphi(x_I)\prod_{i<j\text{ in }I}V_{ij}(x_i,x_j)\right]+o(1)
+\end{equation}
+uniformly in $I,\varphi$. At each intermediate step of the sampling
+process, evaluate the hybrid integral obtained by holding the already
+sampled coordinates in $I$ fixed, integrating the remaining coordinates
+independently under their current laws, and retaining the pairwise
+factors $V_{ij}$ among the still unsampled positions of $I$; this
+quantity is bounded in absolute value by $2^6$. Compare its value with
+its expectation after a single raw update at the current position $i$.
+If this position lies in $I$, the pairwise factors incident with $i$
+absorb directly into the raw updated measures; otherwise, the integrand
+acquires the extra factor
+\[
+            \E_{y\sim\pi_i}\prod_{j\in I\ \mathrm{remaining}}
+                                             V_{ij}(y,x_j).
+\]
+Under the product of the current laws, the deviation of this factor
+from one has mean absolute value $O(n^{-\lambda/8})$: replacing the
+factors with one sequentially, we condition on all other labels so that
+the product of the remaining factors becomes a function of $y$ bounded
+by eight, and apply~\eqref{eq:cut} in the reverse orientation. Because
+trimming and normalization perturb each accepted raw measure by
+$O(\rho)$ in total variation, while raw integrals never exceed $2^{10}$
+in magnitude even on rejected draws, summing the errors across all $h$
+steps and charging each rejection at most once yields
+\eqref{eq:marginal} via Lemma~\ref{lem:success}.
+
+Now consider four distinct positions in cyclic order and
+apply~\eqref{eq:marginal} with $\varphi$ equal to the product around
+the four-cycle of the entries of $B(x)-(1-F)D$. Among the six factors
+$V$ on the right-hand side, replace the two corresponding to the cycle
+diagonals by one, and along each cycle edge invoke~\eqref{eq:mark} to
+decompose
+\[
+        V(B-(1-F)D)=(1-F)(A-D)+(1-(1-F)D)(V-1).
+\]
+Discarding the second summand on each edge, observe that every
+replacement alters the expectation by only $o(1)$: holding the other
+two vertices of the cycle fixed, the remaining factors separate into
+bounded functions of the two endpoints of the replaced edge. Averaging
+the four positions independently and uniformly over the heavy set (with
+repeated positions contributing $O(1/h)$), we obtain
+\[
+  \E_* C_4(B(x)-(1-F)D)\le
+  C_4((1-F)(A-D))+o(1)\le4\nu+O(\chi)+o(1)
+\]
+with the final two quantities evaluated on the trimmed mixed domain. Combining~\eqref{eq:cycle}, Markov's inequality,
+and~\eqref{eq:fcuts}, we can make the position cut norms of both
+$B(x)-P$ and $F-P$ smaller than $\beta/A_0^2$ outside probability mass
+$1/8$, which directly implies~\eqref{eq:realized} because
+$h^2\le A_0^2 m^2$.
+\end{proof}

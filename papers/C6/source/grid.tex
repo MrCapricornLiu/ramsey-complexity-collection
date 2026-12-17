@@ -1,0 +1,119 @@
+\section{The quotient rank on the grid}\label{sec:grid}
+
+Returning to the parameter regime \eqref{eq:room}--\eqref{eq:parameters},
+fix a graph satisfying Theorem~\ref{thm:uniform} together with an edit
+obeying the deletion bound of Lemma~\ref{lem:lists} and any optional
+vertex order. We consider a semantic sum refutation over a finite field
+of order $q\le Q$.
+
+\begin{proposition}[Finite parameters]\label{prop:finite}
+Let $w,d,t$ be positive integers. Suppose that
+$\dim A_i(dw)\le2^r$ in each row and that
+\begin{equation}\label{eq:window}
+ \begin{gathered}
+    0<z\le1/4,\qquad 2Q^2t\le16rd,\\
+    kXz^d\le1/2,\qquad z^t X^k\le\exp(-zt/2).
+ \end{gathered}
+\end{equation}
+Then any refutation with test degree $w$ and $s$ atoms satisfies
+$4s\ge\exp(zt/2)$.
+\end{proposition}
+
+\begin{proof}
+Select vertex lists via Lemma~\ref{lem:lists} (with no error sets) and
+apply Theorem~\ref{thm:uniform} with $W_i=A_i(dw)$. Restrict each row
+filtration by taking its pullback image along $P_i$: the resulting
+filtration remains multiplicative and retains the constant function at
+level zero. Keeping the symbols $A_i,\cP_b$ for the restricted spaces,
+we now have that $A_i(dw)$ lies in the common code $U$.
+
+Because pullback preserves linear combinations and takes preimages of
+supports, each atom restricts to the atom defined by the image of its
+test space in $\cP_w$, and initial supports remain valid inputs on the
+multipartite graph since every clique there maps to a legal tuple in the
+edited instance. We may therefore apply Lemma~\ref{lem:weighted} on
+$\Omega=[X]^k$ with
+\[
+      \cL_j=\cP_{jw},\qquad p=16r,\qquad I=\cI_{p+2}.
+\]
+We first verify multiplicative stability and the initial-support
+condition, and then use the drop of $d$ filtration levels caused by
+removing a high-degree row factor to prove the weighted rank bound.
+
+\paragraph{Stability and initial supports.}
+For any $j\le pd$, every spanning product tensor in $\cL_j$ can exceed
+row degree $dw$ in at most $p$ rows because its total degree budget is
+at most $pdw$, giving $\cL_j\subseteq\cW_p$. Given $f\in I\cap\cL_i$ and
+$g\in\cL_j$ with $i+j\le pd$, expand $g$ into such tensors and multiply
+each tensor into $f$ one row at a time. Every intermediate product
+remains inside $\cL_{i+j}$, since the factors applied so far have total
+degree budget at most $jw$. Each single-row multiplication takes an
+element of $I$ into $\cI_{p+3}$, and the intermediate width returns it
+to $I$ by Lemma~\ref{lem:descent}; since $p+3\le R$, this proves
+stability through $pd\ge2q^2t$.
+
+Next, suppose $f\in\cL_{qt}$ is supported exclusively on assignments
+illegal on a fixed set $S$ of at most two rows. Multiplying by the
+indicator of this illegal set leaves $f$ fixed. Because $qt\le pd$, we
+may expand $f$ in $\cW_p$; by locality and the heredity of cliques,
+multiplying by the indicator maps each summand $W(B)$ into
+$B_{B\cup S}\cap W(B\cup S)$, showing that $f\in I$ without imposing any
+degree bound on the indicator.
+
+\paragraph{Loss of dimension.}
+By Lemma~\ref{lem:descent}, the subspace $I$ is disjoint from
+$W(\varnothing)$. Adopting the convention $\cL_a=0$ for negative $a$, we
+claim that
+\begin{equation}\label{eq:loss}
+         \dim(\cL_j\cap I)\le kX\dim\cL_{j-d}.
+\end{equation}
+Indeed, any tensor of total degree budget $jw$ already lies in
+$W(\varnothing)$ if all its row budgets are at most $dw$. Otherwise,
+replacing one factor of budget greater than $dw$ by the constant $1$
+leaves a tensor in $\cL_{j-d}$, and expanding the deleted factor in the
+$X$ point indicators of its row yields
+\[
+     \cL_j\subseteq W(\varnothing)+
+       \sum_{i\in[k],\,v\in[X]}\ind{x_i=v}\cL_{j-d}.
+\]
+Because the quotient map modulo $W(\varnothing)$ is injective on
+$\cL_j\cap I$, bounding the dimension of the sum of the remaining images
+proves \eqref{eq:loss}, with no degree requirement on the point
+indicators.
+
+Multiplying \eqref{eq:loss} by $z^j$, summing from $0$ to $t$, and
+extending the resulting sum of nonnegative terms from $t-d$ to $t$ gives
+\[
+          M-M(I)\le kXz^d M\le M/2 .
+\]
+Since the remaining condition in \eqref{eq:mass} coincides with the
+final inequality of \eqref{eq:window}, invoking Lemma~\ref{lem:weighted}
+completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sums}]
+Take the parameter $r$ and the graph event from the proof of
+Theorem~\ref{thm:operands}, and set
+\[
+ \alpha=\min\{\delta/w,\tau/Q^2\},\qquad
+ b=2/\alpha,\qquad d=\floor{\alpha m},\qquad t=d^2,
+\]
+\[
+             z=\exp(-4-260b-768b^2),\qquad
+             c=z/(4b^2).
+\]
+For all sufficiently large $m$, we have $m\le bd$,
+$dw\le\floor{\delta m}$, and $Q^2d\le\tau m\le r$, verifying the
+dimension hypothesis and the first line of \eqref{eq:window}. Using
+$r\le m$ and $k=3m$, we further obtain
+\[
+ \begin{aligned}
+      \ln(kXz^d)&\le 3m+256r-260bd\le-m,\\
+      \ln(z^t X^k)&\le768m^2-(1+768b^2)d^2\le-t.
+ \end{aligned}
+\]
+These estimates imply the second line of \eqref{eq:window}. Finally, for
+all sufficiently large $m$, the bounds $2\le cm^2\le zt/4$ ensure
+$4\cdot 2^{cm^2}\le\exp(zt/2)$, so applying
+Proposition~\ref{prop:finite} completes the proof.
+\end{proof}

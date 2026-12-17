@@ -1,0 +1,6 @@
+Exact type checks passed for 14 theorem-goal pairs.
+Audited 330 local modules, 4139 distinct declarations, 4162 module entries.
+Closed named targets use 1922 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 46 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 52), ('def', 867), ('ind', 34), ('rec', 34), ('thm', 3152)]

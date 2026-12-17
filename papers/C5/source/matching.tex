@@ -1,0 +1,166 @@
+\section{A uniform estimate on matchings}\label{sec:matching}
+
+\begin{lemma}\label{lem:match}
+There is an absolute threshold $n_0$ such that for all $n\ge n_0$ and
+all $1\le s\le(\log_2 n)/4096$, if $R_1,\ldots,R_s$ are independent
+$n\times n$ matrices with independent uniform entries in $\{-1,1\}$,
+then except with probability at most $n^{-4s}$,
+\begin{equation}\label{eq:match}
+\left|\E_{x,y}\ g(x)h(y)
+  \prod_{i=1}^s R_i(x_i,y_i)
+  \prod_{i\ne j} f_{ij}(x_i,y_j)\right|
+             \le n^{-s/160},
+\end{equation}
+where $x,y$ are independent and uniform in $[n]^s$.
+The bound holds simultaneously for all functions $g,h$ on
+$[n]^s$ and $f_{ij}$ on $[n]^2$ with values in $[-1,1]$.
+\end{lemma}
+
+A naive union bound over all functions in~\eqref{eq:match} would
+be far too costly. Instead, we capture the set of left tuples on
+which many column biases are large by recording only a small sample
+of columns. Because all candidate descriptions can be enumerated in
+advance---even when the functions are chosen after seeing the
+matrices---we may fix a single description, invoke an entropy
+argument to locate a coordinate with small conditional atoms, and
+conclude via a matrix tail bound.
+
+\begin{proof}
+\emph{Reduction to large column biases.}
+Because the expectation inside the absolute value is separately
+affine in each function value, we may restrict attention to
+sign-valued functions. Applying the Cauchy--Schwarz inequality in
+$y$ eliminates $h$ and bounds the square of the left-hand side by
+\[
+ \E_{x,x'}g(x)g(x')\prod_{j=1}^s
+ \E_z R_j(x_j,z)R_j(x'_j,z)
+      \prod_{i\ne j} f_{ij}(x_i,z) f_{ij}(x'_i,z).
+\]
+Here $x'$ is an independent copy of the left tuple and $z$ is
+uniform in $[n]$. Fixing a maximizing choice of $x'$, moving the
+absolute value inside the outer expectation, and absorbing the
+factors involving the fixed tuple into sign functions $h_j(z)$
+yields the upper bound
+\[
+ \sup_{f,h_j}\E_x\prod_{j=1}^s |b_j(x)|,\qquad
+ b_j(x)=\E_z R_j(x_j,z)h_j(z)\prod_{i\ne j}f_{ij}(x_i,z).
+\]
+Set $t=n^{-1/16}$. We will show that for every subset
+$J\subseteq[s]$ of size at least $s/2$ and every choice of signs
+$\tau_j$, the set
+\[
+               S_0=\{x:\tau_j b_j(x)\ge t\ (j\in J)\}
+\]
+has density less than $n^{-s/32}$. Indeed, all tuples satisfying
+$|b_j(x)|\ge t$ for at least half of the columns are covered by at
+most $3^s$ such sets, while outside their union the product of the
+absolute biases is bounded by $t^{s/2}$. Consequently, the
+expectation is at most $(1+3^s)n^{-s/32}$, whose square root is at
+most $n^{-s/160}$ for all sufficiently large $n$, uniformly in $s$.
+
+\emph{Short descriptions.} For each $j\in J$, sample
+$L=\ceil{256t^{-2}(s+1)\ln n}$ values of $z$ uniformly and
+independently with replacement. For any realized matrices and
+functions, there exists a sample whose empirical averages
+$\widetilde b_j(x)$ of the signed summands of $\tau_j b_j(x)$ lie
+within $t/4$ of their means for every $x,j$; indeed, Hoeffding's
+inequality and a union bound place the failure probability at most
+$2sn^s\exp(-Lt^2/32)<1$. The resulting approximating set
+\[
+                 S=\{x:\widetilde b_j(x)\ge3t/4\ (j\in J)\}
+\]
+therefore contains $S_0$, while on $S$ all signed biases are at
+least $t/2$. Each sampled summand is a product of $s$ unary sign
+functions, including the relevant column of $R_j$ with any constant
+sign absorbed into it. Recording these unary functions together
+with $J$ requires only $O(s^2nL+s)=n^{9/8+o(1)}$ bits, allowing us
+to enumerate a fixed list of candidate pairs $(J,S)$ before the
+matrices are drawn.
+
+\emph{A coordinate with small conditional atoms.}
+Fix a candidate pair with $|S|\ge n^{s-s/32}$ and let $X$ be
+uniformly distributed on $S$. By the chain rule, the conditional
+entropy deficits $\log_2 n-H(X_i\mid X_{<i})$ sum to
+$s\log_2 n-H(X)$, and the same identity holds in reverse coordinate
+order. Since the combined deficit across both orders is at most
+$(s/16)\log_2 n$, averaging over the index set yields a coordinate
+$j\in J$ such that, writing $A=X_{<j}$, $B=X_{>j}$, and $U=X_j$,
+we have
+\[
+ 2\log_2 n-H(U\mid A)-H(U\mid B)\le(\log_2 n)/8 .
+\]
+Denote the joint distribution by $\mu$ and its two original
+marginals by $\mu_A,\mu_B$. Delete every triple $(a,b,u)$ for which
+either $\Prb(U=u\mid A=a)$ or $\Prb(U=u\mid B=b)$ exceeds
+$\theta=n^{-1/2}$, and write $\mu'$ for the remaining unnormalized
+mass. Conditional on $A=a$, at most $n^{1/2}$ symbols can be heavy;
+denoting their conditional mass by $\rho_a$ and grouping by
+heaviness gives $H(U\mid A=a)\le1+\log_2 n-(\rho_a/2)\log_2 n$.
+Combining this estimate with its analogue for $B$ shows that the
+deleted mass is at most $1/4+4/\log_2 n$, so at least half of the
+mass survives for all large $n$ (including when one of the two side
+views is empty).
+
+\emph{A column tail bound.}
+On the supports of the two marginals, define the matrices
+\[
+ K_u(a,b)=\frac{\mu'(a,b,u)}{\sqrt{\mu_A(a)\mu_B(b)}},
+ \qquad M_z=\sum_{u=1}^n R_j(u,z)K_u .
+\]
+Note that every $K_u$ is completely fixed by the description. If
+$S$ exhibits the required biases for some choice of functions, then
+$\E_z\|M_z\|\ge t/4$ in operator norm: integrating the pointwise
+bound $\tau_j b_j(x)\ge t/2$ against the retained mass (which has
+total weight at least one-half) produces the average over $z$ of a
+bilinear form in which all factors other than $R_j(u,z)$ split as a
+sign depending on $a$ times a sign depending on $b$, and weighting
+these signs by $\sqrt{\mu_A(a)}$ and $\sqrt{\mu_B(b)}$ yields two
+unit vectors. Moreover,
+$\|M_z\|\le1$ for every column by the Cauchy--Schwarz inequality
+under $\mu'$ and the domination of its marginals by the original
+ones. Hence at least $tn/8$ columns satisfy $\|M_z\|\ge t/8$.
+
+We control this probability via a high-moment trace estimate for a
+matrix Rademacher series (compare~\cite[Theorem~1.5]{Tropp}).
+Dilate each $K_u$ to the symmetric block matrix with off-diagonal
+blocks $K_u,K_u^\top$ and zero diagonal blocks. Conjugating by the
+diagonal matrix of square roots of the marginal masses (with the
+inverse on the left) yields a nonnegative matrix $B_u$ whose
+entries are $\mu'(a,b,u)/\mu_A(a)$ in the forward direction and
+$\mu'(a,b,u)/\mu_B(b)$ in the reverse direction. By the deletion
+criterion, each $B_u$ has row sums at most $\theta$, while
+$\sum_u B_u$ has row sums at most one. Letting $D\le 2n^s$ be the
+dilation dimension, setting $\epsilon_u=R_j(u,z)$, and fixing any
+positive integer $l$, we have
+\begin{equation}\label{eq:trace}
+ \E\|M_z\|^{2l}
+ \le \E\operatorname{tr}\left[\left(\sum_u\epsilon_u B_u\right)^{2l}\right]
+ \le D\binom{2l}{l}(2l\theta)^l .
+\end{equation}
+The first inequality follows because the conjugated matrix shares
+the spectrum of the symmetric dilation. For the second, expand the
+trace as a sum over closed walks: only walks in which every label
+$u$ occurs an even number of times survive in expectation, and any
+such walk must revisit a previously seen label on at least $l$
+steps. Choosing $l$ revisit steps, dropping the closed-walk
+endpoint constraint, and summing the nonnegative walk weights
+sequentially, we observe that each chosen step has conditional
+transition mass at most $2l\theta$ given the prefix, whereas every
+other step has transition mass at most one. This
+proves~\eqref{eq:trace}.
+
+Setting $l=\floor{t^2/(2048\theta)}$ and applying Markov's
+inequality gives
+\[
+  \Prb(\|M_z\|\ge t/8)
+  \le 2n^s(512l\theta/t^2)^l
+  \le \exp(-\Omega(n^{3/8})).
+\]
+Once the description is fixed, the coordinate $j$ and all matrices
+$K_u$ are fixed as well, and the columns of $R_j$ are independent.
+Summing over at most $2^n$ subsets of columns bounds by
+$\exp(-\Omega(n^{21/16}))$ the probability that at least $tn/8$
+columns attain this norm. Because the logarithm of the number of
+candidate descriptions is $n^{9/8+o(1)}$, a union bound excludes
+every large set $S_0$ except with probability at most $n^{-4s}$.
+\end{proof}

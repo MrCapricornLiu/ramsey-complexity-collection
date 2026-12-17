@@ -1,0 +1,166 @@
+\section{Models and statements}\label{sec:statements}
+
+Let $m\ge1$, $N=2^m$, and $k=3m$, and let $V$ be a set of $N$ vertices.
+All graphs considered are simple. For $0<\eps\le1$, we call a graph $H$
+an \emph{admissible edit} of $G$ if
+\[
+                   |E(G)\bs E(H)|\le N^{2-\eps}.
+\]
+No restriction is placed on the number of added edges
+$|E(H)\bs E(G)|$. One may also specify an arbitrary linear order on $V$
+and require the selected vertices to appear in increasing order. A full
+assignment $x\in V^k$ is \emph{legal on} a subset $S\subseteq[k]$ if the
+vertices $x_i$ for $i\in S$ are pairwise adjacent in $H$ and, whenever
+the order condition is imposed, satisfy $x_i<x_j$ for all $i<j$ in $S$.
+Because graphs are simple, repeated vertices are automatically
+forbidden, while every assignment is vacuously legal on the empty set or
+any singleton. On two rows, for instance, an ordered adjacent pair is
+legal even when it does not extend to a $k$-clique.
+
+Both proof models operate over the full vertex grid $V^k$, with function
+multiplication taken pointwise. A refutation is a finite sequence of
+lines containing the constant function $1$, where each inference draws
+on earlier lines with unrestricted reuse. By induction, every derived
+line vanishes on every legal full assignment; in particular, if edge
+additions create a $k$-clique, the edited instance admits no refutation.
+
+\subsection{Representing the operands of multiplication}
+
+Fix a field $F$. A proof line is a function in $F^{V^k}$. An input line
+depends only on the coordinates in some subset $S$ of at most two rows
+and vanishes on every assignment legal on $S$. From previously derived
+lines, a proof may take arbitrary linear combinations or multiply a
+previous line $f$ by an arbitrary function of a single row, where the
+single-row multiplier need not itself be derived.
+
+A \emph{dictionary} $\cD$ is a set of tuples $g=(g_i)_{i\in[k]}$ with
+$g_i\in F^V$, each defining the product function
+\[
+                     [g](x)=\prod_{i\in[k]}g_i(x_i).
+\]
+A proof \emph{uses} $\cD$ if, at every multiplication step, the operand
+$f$ belongs to $\spn_F\{[g]:g\in\cD\}$. The representation of $f$ may be
+chosen afresh at each use with unrestricted field coefficients, and only
+the tuples in the common dictionary are charged; all other
+lines---including the result of a multiplication until it is later used
+as an operand---are completely unconstrained in degree and
+representation.
+
+Set
+\[
+ \tau=\frac{\eps}{8192},\qquad
+ h=\ceil{\tau k},\qquad e=\floor{N^{1-\eps}} .
+\]
+For a subspace $W\le F^V$, let $\dist(g,W)$ denote the minimum number of
+vertices at which $g$ differs from an element of $W$.
+
+\begin{theorem}[Products on multiplication operands]\label{thm:operands}
+Fix $0<\eps\le1$. For all sufficiently large $m$, with probability
+at least $1-2/N$ the graph $G\sim G(N,1/2)$ has no $k$-clique and
+the following holds simultaneously for all admissible edits,
+orders, and choices of whether to impose order, all fields $F$,
+all $W_i\le F^V$ of dimension at most $N^\tau$, and all dictionaries
+$\cD$.
+\begin{enumerate}
+\item If every $g\in\cD$ satisfies
+\[
+       |\{i:\dist(g_i,W_i)>e\}|<h ,
+\]
+then any refutation using $\cD$ requires $|\cD|>N^{\tau^2 k}$.
+\item If every $g\in\cD$ satisfies
+$|\{i:g_i\notin W_i\}|<h$, there is no refutation using
+$\cD$, regardless of its cardinality.
+\end{enumerate}
+\end{theorem}
+
+Even a single pointwise error per row suffices to make the first model
+complete on every unsatisfiable instance. Indeed, taking
+$W_i=\spn_F\{1\}$, one can obtain the indicator of any full assignment
+by starting from the indicator of one of its forbidden pairs and
+multiplying successively by point indicators in the remaining rows;
+summing these assignment indicators yields the constant $1$. At most
+$kN^k$ dictionary tuples are needed, with every factor either constant
+or a point indicator.
+
+\paragraph{Formal polynomials.}
+Choose an arbitrary family of scalar features $z_{i,\alpha}:V\to F$ for
+each row (even infinitely indexed). Evaluating each formal variable
+$Z_{i,\alpha}$ as $z_{i,\alpha}(x_i)$ defines an algebra homomorphism
+from the polynomial ring to $F^{V^k}$. In PC~\cite{CEI}, a proof may
+introduce any formal polynomial evaluating to a permitted input, form
+linear combinations, and multiply a derived line by a single variable,
+aiming to derive the formal constant $1$; here degree means formal total
+degree after collecting terms. Write $A_i(d)$ for the span of the evaluations
+of all monomials of degree at most $d$ in the variables of row $i$
+alone.
+
+\begin{corollary}[Feature degree]\label{cor:degree}
+On the event of Theorem~\ref{thm:operands}, for every integer $d\ge0$
+with $\dim A_i(d)\le N^\tau$ for all $i$, every PC refutation
+has a multiplication operand of degree at least $h(d+1)$.
+For any fixed $C>0$ and at most $Cm$ features per row, the bound is
+$\Omega_{\eps,C}(m^2)$, uniformly in their values and the field.
+\end{corollary}
+
+\subsection{Semantic sums of indicators}
+
+Let $F$ be a finite field of order $q$, and in each row $i$ choose an
+arbitrary multiplicative filtration of linear subspaces of $F^V$,
+\[
+ 1\in A_i(0)\subseteq A_i(1)\subseteq\cdots,\qquad
+ A_i(u)A_i(v)\subseteq A_i(u+v).
+\]
+In particular, the degree spaces generated by scalar features form such
+a filtration. For each integer $b\ge0$, put
+\[
+ \cP_b=\spn_F\left\{[g]:
+   g_i\in A_i(b_i),\quad b_i\in\mathbb Z_{\ge0},\quad
+   \sum_i b_i\le b\right\}.
+\]
+Hence $\cP_b\cP_c\subseteq\cP_{b+c}$. For a fixed test degree $w\ge1$,
+an \emph{atom} is a common-zero indicator
+\[
+          Q_A(x)=\ind{u(x)=0\ \text{for all }u\in A},
+               \qquad A\le\cP_w .
+\]
+Because any family of tests shares the same common zero set as its
+linear span, restricting to subspaces entails no loss of generality; the
+zero subspace yields the constant $1$. A semantic sum proof specifies a
+common list of $s$ atoms whose linear span contains every line. Deleting
+zero atoms and repetitions preserves the span, so $s$ may equivalently
+count distinct nonzero atom functions. Writing
+$\supp f=\{x:f(x)\ne0\}$, a line $f$ is valid if one of the following
+rules holds:
+\begin{enumerate}
+\item There is a fixed set $S$ of at most two rows such that every
+assignment in $\supp f$ is illegal on $S$.
+\item There are two earlier lines $g,g'$ (not necessarily distinct) such
+that $\supp f\subseteq\supp g\cup\supp g'$.
+\end{enumerate}
+Note that the first rule constrains only the support of an input line,
+which may still depend on all rows, while the second captures arbitrary
+sound two-premise semantic inference for assertions of the form $f=0$.
+Every line, including inputs and the goal, is represented in the span of
+the common atom list.
+
+\begin{theorem}[Semantic sums]\label{thm:sums}
+Fix $0<\eps\le1$, $\delta>0$, and integers $w\ge1$, $Q\ge2$.
+There is a constant $c=c(\eps,\delta,w,Q)>0$ such that, for all
+sufficiently large $m$, with probability at least $1-2/N$ the
+graph $G\sim G(N,1/2)$ has no $k$-clique and the following holds
+simultaneously for all admissible edits, optional orders, fields
+of order at most $Q$, and filtrations. If
+\[
+            \dim A_i(\floor{\delta m})\le N^\tau
+            \qquad\text{for every }i ,
+\]
+then every semantic sum refutation uses $s\ge 2^{c m^2}$ atoms.
+\end{theorem}
+
+For any given $\eps$ and $m$, both theorems hold on the exact same
+random-graph event, with the threshold on $m$ in the second theorem
+depending on the fixed parameters (Proposition~\ref{prop:finite} states
+the explicit finite-parameter bound). Only the random graph is sampled;
+once it is fixed, the field, row spaces or filtrations, and proof may be
+chosen adaptively in that order, while our grid restriction is allowed
+to depend on all three.

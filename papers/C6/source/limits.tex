@@ -1,0 +1,109 @@
+\section{Limits of the size bounds}\label{sec:limits}
+
+Three structural features govern the boundaries of our size lower
+bounds: formal complements can realize arbitrary row factors, nonzero
+field elements can cancel in sums, and the degree of a test limits how
+much a single atom can express.
+
+\subsection{Unary variables and complements}
+
+In unary PCR, we introduce formal variables $X_{iv},\overline X_{iv}$
+evaluating on $V^k$ as $\ind{x_i=v}$ and $1-\ind{x_i=v}$, respectively,
+and admit all inputs permitted in feature PC---including the Boolean and
+complement equations, the row sums $\sum_v X_{iv}-1$, same-row
+exclusions, and forbidden pairs (all except the last of which evaluate
+to zero on the grid). The inference rules are linear combination and
+multiplication by a variable of either sign. Let $C$ denote the union of
+the sets of formal monomials (retaining exponents and both signs)
+occurring in multiplication operands, and for a monomial $M$ let
+$D_i(M)$ be the set of distinct vertices excluded by its negative
+variables in row $i$.
+
+\begin{corollary}[Unary tradeoff]\label{cor:pcr}
+On the event of Theorem~\ref{thm:operands}, over every field,
+a unary PCR refutation satisfies one of the following alternatives.
+\begin{enumerate}
+\item $|C|>N^{\tau^2 k}$.
+\item Some $M\in C$ has at least $h$ rows $i$ with no positive
+variable and $|D_i(M)|>e$.
+\end{enumerate}
+In particular the second alternative forces an operand of degree
+at least $h(e+1)$. With only positive variables the first
+alternative always holds.
+\end{corollary}
+\begin{proof}
+Set $W_i=\spn_F\{1\}$. Whenever a monomial contains a positive variable
+in a row, its factor there evaluates to zero or a point indicator, at
+distance at most one from this space; when no positive variable appears,
+the row factor is the indicator of $V\bs D_i(M)$, at distance at most
+$|D_i(M)|$ from $1$. Since $e\ge1$, failure of the second alternative
+makes every monomial in $C$ evaluate to an admissible tuple in the first
+part of Theorem~\ref{thm:operands}, so evaluating all operands yields a
+dictionary of size at most $|C|$. The degree assertion simply counts the
+distinct negative variables in those rows.
+\end{proof}
+
+Discarding monomials that evaluate to zero on the grid and approximating
+each row factor by the closer of $0$ and $1$ sharpens the second
+alternative to force $e<|D_i(M)|<N-e$ in those rows for some nonzero
+grid monomial whenever the first alternative fails. Because a product of
+negative variables in a single row can specify an arbitrary subset,
+Appendix~\ref{app:obstruction} constructs a cheaply derivable operand
+that resists any small low-error representation, even when the row
+spaces and the entire expansion are chosen for that operand alone.
+Determining the size complexity of unrestricted unary PCR refutations
+thus remains open; formal complements are already known to affect PC
+size exponentially on other formulas~\cite[Theorems~1 and~11]{Negative}.
+
+\subsection{Scalar values of products}
+
+For fields of order $q>2$, the support operation used in
+Corollary~\ref{cor:equations} for a single disjunction cannot in general
+be applied termwise to a linear combination, and there is a direct
+degree obstruction to multiplying arbitrary products down to low degree.
+Specifically, on $\cube n$, fix $\lambda\in F^\times\bs\{1\}$, put
+$u_i=1+(\lambda-1)x_i$, and set $P=\prod_i u_i$; then every nonzero
+function $f$ on the cube satisfies
+\begin{equation}\label{eq:complement}
+                          \deg f+\deg(Pf)\ge n .
+\end{equation}
+Indeed, $u_i^{-1}=1+(\lambda^{-1}-1)x_i$ pointwise, so expanding $f$ in
+the triangular basis $\prod_{i\in S}u_i^{-1}$ over subsets
+$S\subseteq[n]$ preserves the largest occurring subset size as $\deg f$,
+since the leading squarefree monomials of that size are distinct.
+Multiplying by $P$ produces the complementary products
+$\prod_{i\notin S}u_i$, and the same leading-monomial reasoning shows
+$\deg(Pf)=n-\min |S|$ over the terms used---the complementary-basis
+calculation familiar from the study of modular
+functions~\cite[Observation~3.3 and Theorem~3.4]{BeckLi}.
+
+Although the support indicator of $P$ is the constant $1$, the
+difference $P-1$ need not vanish, and any value-preserving identity
+$fP=fP'$ with $f\ne0$ forces $2\deg f+\deg P'\ge n$ by
+\eqref{eq:complement}. This limits the value-preserving
+common-multiplier approach without yielding a short refutation in the
+system of arbitrary field-valued products.
+
+\subsection{The degree of a zero test}
+
+In a binary encoding over an extension field $\F_{p^b}$, any polynomial
+equation of degree $a$ can be replaced, with the exact same Boolean zero
+set, by a single equation of degree at most $ba$ over the prime subfield
+$\F_p$: fix a basis over $\F_p$, replace each coefficient by its
+multiplication matrix, and take the determinant of the resulting
+polynomial matrix. At every Boolean point this matrix is invertible
+precisely when the original evaluation is nonzero. The conversion
+therefore preserves semantic equation proofs node for node for variables
+taking values in the prime field, though it applies only to the zero
+sets of individual equations.
+
+At the other extreme, short proofs become possible once the bottom
+degree reaches the clause width, where the construction
+of~\cite[Proposition~6.15]{AIR} yields short semantic sum proofs over
+$\F_2$. Starting from the clause falsity indicators $P_1,\ldots,P_s$,
+one forms the partial unions $1-\prod_{j\le i}(1-P_j)$ by adjoining one
+input support at a time; only $O(s)$ products occur throughout, and
+unsatisfiability forces the last union to equal $1$. For varying
+parameters, Proposition~\ref{prop:finite} gives explicit sufficient
+conditions for an exponential size lower bound, while determining the
+exact transition to short proofs remains open.

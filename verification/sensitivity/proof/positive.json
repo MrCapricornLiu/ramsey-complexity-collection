@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.TreeProfile.result",
+    "Ramsey.TreeUpper.result",
+    "Ramsey.Capacity.result",
+    "Ramsey.Expansion.result",
+    "Ramsey.ExpansionGraph.result",
+    "Ramsey.Expansion.board",
+    "Ramsey.Palette.Maximum.tradeoff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,128 @@
+\section{Maximum cliques interpolating linear maps}\label{sec:guard}
+
+The detection theorem applies only to the data positions. To extend
+a data tuple to the remaining positions of a Ramsey formula without
+creating additional violations, we need an auxiliary graph endowed
+with a rich family of maximum cliques, each realizing a prescribed
+linear map.
+
+We build on the ordered random graph construction of
+Brada\v{c}~\cite[Lemma~3.1]{Bradac}, augmenting each vertex with a
+short random bit-vector in addition to the vector labels governing
+its edges. This guarantees that every prescribed linear map is
+realized on a maximum clique, allowing the common neighborhood of
+any transversal in our final construction to contain a maximum
+auxiliary clique.
+
+\begin{lemma}\label{lem:guard}
+For every sufficiently large $h$ and every integer $0\le q\le h/8$
+there is a graph on $M_0=2^{\floor{3h/4}}$ vertices with vectors
+$u_v\in\B^h,\ z_v\in\B^q$ such that
+\begin{enumerate}
+\item the independence number is less than $5h$,
+\item the $u_v$ on every clique are linearly independent,
+\item for every linear $A:\B^h\to\B^q$ some $h$-clique has
+      $z_v=Au_v$ throughout.
+\end{enumerate}
+In particular the clique number is $h$ and the graph has at least
+$2^{qh}$ cliques of order $h$.
+\end{lemma}
+
+\begin{proof}
+Fix a linear ordering on the vertices. Independently at each
+vertex, sample $(u_v,w_v)$ uniformly from the $(2^h-1)2^{h-1}$
+pairs in $\B^h\times\B^h$ satisfying $u_v\cdot w_v=1$ (each nonzero
+first vector admits exactly $2^{h-1}$ partners), and sample $z_v$
+uniformly and independently of all other choices. Place an edge
+between an earlier vertex $v$ and a later vertex $v'$ if and only
+if $u_v\cdot w_{v'}=0$. On any clique listed in the vertex order,
+the pairing matrix of the two vector families is triangular with
+ones on the diagonal, so both vector families are linearly
+independent.
+
+To bound the independence number, consider an ordered set of $5h$
+vertices. As we expose the vertices in order, at most $h$ steps can
+increase the rank of the first vectors. At a step where the current
+span has dimension $d$, at most $2^d$ choices for the first vector
+fail to enlarge the span, while nonadjacency to all earlier
+vertices fixes the inner products of the second vector on that span
+and therefore leaves at most $2^{h-d}$ possibilities for it. Thus
+the conditional probability of a rank stall accompanied by all
+required nonadjacencies is at most $2/(2^h-1)$. By a union bound,
+the probability of an independent set of size $5h$ is at most
+\[
+ \binom{M_0}{5h}\binom{5h}h
+       \left(\frac{2}{2^h-1}\right)^{4h}
+ \le 2^{-h^2/4+O(h)}=o(1).
+\]
+
+We next lower-bound the probability of finding a clique that draws
+one vertex from each of $h$ successive disjoint intervals of $R$
+vertices, temporarily ignoring the labels $z_v$. For a fixed
+transversal, let $P$ be the probability that it forms a clique. To
+extend an ordered clique of size $j-1$, the new first vector $u$
+must avoid the span of the preceding first vectors; conditional on
+this event, a uniform partner $w$ with $u\cdot w=1$ satisfies the
+$j-1$ earlier orthogonality constraints with probability
+$2^{-(j-1)}$. Setting $b=\binom h2$, we obtain
+\[
+ P=2^{-b}\prod_{j=1}^h\frac{1-2^{j-1-h}}{1-2^{-h}}
+       \ge \tfrac14\,2^{-b}.
+\]
+Here the last inequality uses
+$\prod_{i=1}^h(1-2^{-i})\ge(1-\sum_{i=2}^h2^{-i})/2$.
+
+Now condition on all labels of a fixed clique transversal, and
+consider another transversal sharing $l$ vertices with it. Expose
+the new vertices in order. At a new position $j$, the first vector
+$u$ must be orthogonal to the $a_j$ second vectors of the shared
+vertices following it; since those second vectors are linearly
+independent, this holds with probability at most
+$2^{-a_j}/(1-2^{-h})$. Just as above, the partner $w$ satisfies
+the earlier orthogonality constraints with probability at most
+$2^{-(j-1)}$, and with probability zero if the new first vector is
+linearly dependent on the preceding ones; together, these
+conditions account for all required edges to shared vertices as
+well. Summing $a_j+j-1$ over the new positions counts exactly
+$b-\binom l2$ pairs, so the conditional probability is at most
+\[
+       (1-2^{-h})^{-h}2^{-b+\binom l2}\le 2\,2^{-b+\binom l2}.
+\]
+Because disjoint transversals are independent, letting $Z$ count
+the successful transversals and summing over all choices of shared
+positions yields
+\[
+ \Prb(Z=0)\le \frac{\operatorname{Var}Z}{(\E Z)^2}
+ \le 8\sum_{l=1}^h\binom hl R^{-l}2^{\binom l2}
+ \le 8\left[\left(1+\frac{2^{(h-1)/2}}R\right)^h-1\right].
+\]
+This bound is $o(1)$ for $R=2^{\floor{9h/16}}$.
+
+We now incorporate the auxiliary labels. For each fixed linear map
+$A$, the vertex set is large enough to support many independent
+attempts at finding a clique transversal, yielding a failure
+probability small enough to union-bound over all maps.
+
+Specifically, fix $A$ and retain each vertex satisfying
+$z_v=Au_v$. Even conditioned on all pairs $(u_v,w_v)$, these
+retention indicators are independent with probability $2^{-q}$, so
+the retention pattern is independent of the edge-defining pairs.
+Partition the vertex order into $h^2$ disjoint batches, each
+consisting of $h$ successive intervals of length $\floor{M_0/h^3}$
+(ignoring leftovers). Each interval contains on average
+$\nu=\floor{M_0/h^3}2^{-q}\ge 2^{5h/8-O(\log h)}$ retained
+vertices, so by a Chernoff bound the probability that some interval
+in a batch contains fewer than $R$ retained vertices is at most
+$h\exp(-\nu/8)$ for large $h$. Whenever every interval meets this
+threshold, take the first $R$ retained vertices in each interval;
+conditional on the retention pattern, the preceding second-moment
+estimate applies and shows that for all sufficiently large $h$ the
+failure probability per batch is below $1/2$. Since distinct
+batches are independent for a fixed map $A$, the probability that
+any of the $2^{qh}$ linear maps fails across all batches is at most
+$2^{qh-h^2}=o(1)$. Combining this with the bound on the
+independence number establishes the existence of the required
+graph. Finally, on each $h$-clique the first vectors form a basis,
+so their labels determine at most one linear map $A$, giving the
+claimed lower bound on the number of maximum cliques.
+\end{proof}

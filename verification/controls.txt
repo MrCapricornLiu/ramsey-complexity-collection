@@ -1,0 +1,11 @@
+Accepted compiler record 5febffa12ea8f79d54d745eafb9dddca52b46e7268ec40a0a607d73d72e3530a
+Rejected inspection.txt via record manifest mismatch
+Rejected types.txt via type controls
+Rejected axioms.txt via sorryAx
+Rejected positive.json via comparator input
+Rejected A-replay.log via A-replay.log kernel results
+Rejected B-replay.log via B-replay.log exit codes
+Rejected A-compare.log via A-compare.log lacks Both builds agree.
+Rejected B-default.log via B-default.log axiom report
+Rejected B-default.log via B-default.log kernel results
+Original rechecked. Nine negative controls passed. No kernel invoked.

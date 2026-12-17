@@ -1,0 +1,281 @@
+\section{Selecting the heavy domains}\label{sec:partition}
+
+Our construction proceeds in three stages: we first select a bucket of
+labels at each heavy position so that distinct cells across heavy pairs
+query distinct ambient edges; we next approximate the resulting tables
+by a position-level matrix and determine which pairs to reserve; and we
+finally subdivide the chosen label types into the coordinate-indexed
+sublists of Section~\ref{sec:seeds}.
+
+Retaining the constants of~\eqref{eq:parameters}, choose $0<\tau<\sigma$
+small enough that
+\[
+                 \sum_{s\le\tau m}\binom hs\le n^{\sigma/4}
+\]
+for all sufficiently large $m$, which is feasible because $h\le A_0m$.
+Next choose $\lambda,\beta>0$ satisfying
+\begin{equation}\label{eq:small}
+           \lambda<c/100,\qquad 6A_0\lambda+4\beta<a\tau/4 .
+\end{equation}
+The upper bound on the number of groups will depend on an additional
+fixed accuracy parameter $\nu>0$, which may be chosen arbitrarily small
+in terms of the preceding parameters; once it is set, we fix a single
+exponent $\zeta>0$ uniformly for all systems. Throughout the remainder
+of the construction we work on the intersection of the graph event from
+Lemma~\ref{lem:repair} and the record event from Lemma~\ref{lem:janson}
+for this $\zeta$ and the decoding rule defined below, which holds with
+high probability by a union bound.
+
+\subsection{Buckets and initial measures}
+
+At each heavy position, draw an independent uniform sample of
+$q=\floor{n/m^9}$ labels without replacement. Considering all pairs of
+distinct heavy positions and all choices of an incident heavy injection
+at each endpoint (evaluated on the original samples), delete both
+labels involved in any collision of vertex images. The expected total
+number of deleted labels is at most $2h^4 q^2/n=o(q/m^3)$, since any
+two full images intersect in at most $n$ vertices. Let $Y_i$ denote the
+surviving buckets: by construction, all vertex images used by different
+heavy positions across heavy pairs are pairwise disjoint, so every cell
+in the surviving bucket products maps to a distinct unordered ambient edge, as
+required by Lemma~\ref{lem:janson}.
+
+There therefore exist buckets of size at least $(1-m^{-3})q$ such that,
+writing $u_i$ for the uniform distribution on $Y_i$,
+\begin{align}
+ \sum_{i<j\text{ in }H}\big|\E_{u_i u_j}R_{ij}-a_{ij}\big|
+    &=o(m^2),\label{eq:buck}\\
+ \sum_{i\in H}\E_{u_i,X_j}R_{ij}&\le(1+o(1))rm+o(1)
+                   &&(j\in J),\label{eq:mrow}\\
+ \sum_{j\in J}\sum_{i\in H}\E_{u_i,X_j}R_{ij}&=O(m^2).\label{eq:mtot}
+\end{align}
+Here $X_j$ in an expectation denotes the uniform law on that list.
+Prior to deletion, two successive applications of Hoeffding's
+inequality for sampling without replacement (one on each side) and a
+union bound over the polynomially many tables ensure that every table
+average deviates from its original value by at most $2n^{-1/4}$ with
+high probability, while the probability of more than $q/m^3$ deletions
+tends to zero. Deletion perturbs each heavy-pair average by $O(m^{-3})$
+and inflates each nonnegative heavy--middle average by at most a factor
+of $1+O(m^{-3})$---a multiplicative bound that remains effective when
+summed over all middle positions.
+
+To establish stability we will also vary the initial label
+distribution, allowing any product distribution $p$ on the heavy
+buckets whose marginals $p_i$ satisfy $u_i/2\le p_i\le2u_i$ pointwise.
+For any kernel $A$ on the buckets, set
+\[
+ \cost_p(A)=\sum_{i<j\text{ in }H}\E_{p_i p_j} A_{ij},\qquad
+ D_i^p(v)=\sum_{j\ne i}\E_{p_j}A_{ij}(v,\cdot),\qquad
+ \bar D_i^p=\E_{p_i}D_i^p .
+\]
+Here and throughout, row sums of a heavy kernel range over $H$. We
+apply these definitions to the symmetric kernel $A=R+M$
+from~\eqref{eq:patch}, extended by zero on same-position blocks and on
+all padded pairs (using empty compensating sets there).
+By~\eqref{eq:cut} and~\eqref{eq:patch}, uniformly over all admissible
+initial laws,
+\begin{equation}\label{eq:costrep}
+               \cost_p(A)=2\cost_p(R)+o(m^2).
+\end{equation}
+For $p=u$, the same estimate holds row by row. The absolute
+differences between the average row loads of $A$ and twice those
+of $R$ sum to $o(m^2)$ over the heavy positions.
+
+\subsection{The approximation}
+
+Endow the disjoint union of heavy label lists with the mixed
+probability measure obtained by sampling a position uniformly from $H$
+and then drawing a label from its assigned distribution. For any
+symmetric kernel $V$ on this space, define its cut norm and four-cycle
+density by
+\[
+ \cut V=\sup_{B,D}\left|\iint_{B\times D}V\right|,\quad
+ C_4(V)=\E\big[V(x_1,x_2)V(x_2,x_3)V(x_3,x_4)V(x_4,x_1)\big]
+\]
+over four independent draws. Whenever $|V|\le1$, these quantities are
+equivalent:
+\begin{equation}\label{eq:cycle}
+           \cut V^4\le C_4(V)\le4\cut V .
+\end{equation}
+The lower bound follows from two applications of the Cauchy--Schwarz
+inequality to a rectangle integral. For the upper bound, condition on
+the two points opposite a fixed edge of the four-cycle: the remaining
+factors incident to that edge separate into bounded functions of its
+two endpoints, so decomposing each signed function into positive and
+negative parts and integrating over level sets gives the factor of
+four. The same level-set argument bounds the integral against any
+product of two $[0,1]$-valued functions by $\cut V$. In particular, for
+a kernel depending only on positions, the cut norm equals the maximum
+absolute rectangle sum divided by $h^2$, as follows by optimizing the
+two vectors of label fractions separately at their extreme points.
+
+\begin{lemma}\label{lem:partition}
+For any sufficiently small fixed $\nu>0$, there is a uniform bound
+on the number of groups and a fixed $0<\zeta<c/100$ for which one
+can choose a symmetric position matrix $D\in[0,1]^{H\times H}$
+with zero diagonal (setting $P=f(D)$), a reserved graph $F$, and the
+sublists of Section~\ref{sec:seeds}, contained in the buckets, so that
+\begin{align}
+ e_D&\le\cost_p(A)+a m^2,\label{eq:dcost}\\
+ \sum_i\left|\sum_j D_{ij}-\bar D_i^p\right|
+ &\le 10\sum_i\E_{p_i}|D_i^p-\bar D_i^p|+a m^2,\label{eq:drow}\\
+ \cut{F-P},\quad \cut{(1-F)D-P}&\le\nu.
+                                                    \label{eq:fcuts}
+\end{align}
+Products of kernels are entrywise. We have~\eqref{eq:subsizes}
+and, for at least half the seeds, on the mixed space uniform within
+the corresponding sublists,
+\begin{equation}\label{eq:mixed}
+                \cut{(1-F)(A-D)}\le\nu .
+\end{equation}
+There are also sublists of size $Q=\floor{n^{1-c/4}}$ at the middle
+positions, common to all seeds. On any seed let $a'_{ij}$ denote
+the forbidden density on the selected sublists, allowing a further
+deletion of at most half of each heavy sublist. For each $j\in J$,
+\begin{equation}\label{eq:middle}
+ \sum_{i\in H\cup J}a'_{ij}\le 100rm,\qquad
+ \sum_{j\in J}\sum_{i\in H\cup J}a'_{ij}=O(m^2).
+\end{equation}
+The total in~\eqref{eq:middle} remains $O(m^2)$ when the heavy
+lists are replaced by their original full lists.
+\end{lemma}
+
+\begin{proof}
+\emph{Approximation by a partition.}
+We apply the energy-increment argument for Frieze--Kannan weak
+regularity~\cite{FK} on the mixed space equipped with the marginals
+$p_i$. Given a partition of the points, let $B$ be the conditional
+expectation of $A$ on the product partition, retaining all blocks of
+$B$ including those on the same position. For any fixed $\xi>0$, we can
+ensure that
+\begin{equation}\label{eq:regular}
+         \cut{A-B},\quad\cut{(1-f(B))(A-B)}\le\xi
+\end{equation}
+with a bounded number of parts. Indeed, whenever either bound fails, we
+refine the partition by adding both sides of a witnessing rectangle.
+Its indicator---weighted by $1-f(B)$ in the second case---is measurable
+with respect to the refined product partition and bounded in magnitude
+by one, so the new conditional expectation differs from $B$ by more
+than $\xi$ in $L^2$ and therefore increases the squared norm by more
+than $\xi^2$. Because the squared norm is bounded by one and each
+refinement at most quadruples the number of parts, the process
+terminates in a bounded number of steps. Testing the weighted residual
+directly avoids any circular dependence between the accuracy and the
+resulting number of parts.
+
+\emph{Choosing a type at each position.}
+Sample independent representatives $x_i$ from the distributions $p_i$,
+and define the \emph{type} $T_i$ at each position to be the
+intersection of $Y_i$ with the partition part containing $x_i$. Set
+$D_{ij}=B(x_i,x_j)$ for distinct positions. Since the number of parts
+is bounded, with probability $1-o(1)$ every selected type has
+$p_i$-mass at least $m^{-2}$. Furthermore, $\E e_D\le\cost_p(A)$,
+because $B$ and $A$ share the same global average on the mixed space
+and omitting the nonnegative same-position blocks of $B$ can only
+decrease the expectation; since modifying a single representative
+alters $e_D$ by at most $h$, bounded differences
+establishes~\eqref{eq:dcost} with probability $1-o(1)$.
+
+Conditioned on $x_i$, the random row sum of $D$ has mean absolute
+deviation at most $\sqrt h$ from its conditional expectation, while
+reintroducing the omitted same-position block changes that expectation
+by at most one. Meanwhile, testing the positive and negative rows
+separately via the first bound in~\eqref{eq:regular} limits the summed
+mean absolute row discrepancy between $A$ and $B$ to $2h^2\xi$.
+Combining these estimates, the expectation of the left-hand side
+of~\eqref{eq:drow} is at most
+\[
+   \sum_i\E_{p_i}|D_i^p-\bar D_i^p|+2h^2\xi+h(1+\sqrt h).
+\]
+By Markov's inequality,~\eqref{eq:drow} fails with probability at most
+$1/10$ once $\xi$ is chosen sufficiently small and $m$ is sufficiently
+large.
+
+Next, consider $(1-P)(A-D)$ on the selected types endowed with their
+conditional laws: its expected four-cycle average is at most
+$4\xi+O(1/h)$. Indeed, on any four distinct positions, first drawing a
+representative and then sampling a label from its type recovers the
+original marginal distribution, while $D$ agrees with $B$ across those
+types; repeated positions occur with probability only $O(1/h)$, so the
+estimate follows from~\eqref{eq:regular} and~\eqref{eq:cycle}. By
+Markov's inequality, the corresponding cut norm can be made arbitrarily
+small with failure probability at most $1/10$. Passing from the
+conditional distributions on these types to the uniform distributions
+changes the cut norm by a factor of at most $16$, because every density
+ratio is bounded by four and we may integrate over its level sets.
+
+We also control the densities between heavy types and middle lists
+under the uniform type distributions. For each middle position $j$, the
+sum of densities against $X_j$ across the heavy types is a sum of
+independent $[0,1]$-valued random variables whose expectation is at
+most $10rm$ by~\eqref{eq:mrow}, since switching from conditional to
+uniform type distributions costs a factor of at most four and replacing
+$u_i$ by $p_i$ costs a factor of at most two; by~\eqref{eq:mtot}, the
+grand sum of these expectations is $O(m^2)$. For any row with mean
+$v\le1$, the probability of exceeding $40rm$ is at most
+$(e/(40rm))^{40rm}$ by~\eqref{eq:chord}, while for a larger mean the
+bound $(ev/(40rm))^{40rm}$ decays exponentially in $m$ and only
+$O(m^2)$ rows have mean exceeding one. Consequently, with high
+probability every row sum is at most $40rm$, and by Markov's inequality
+the grand sum is $O(m^2)$ with failure probability at most $1/10$. By a
+union bound, we may fix representatives satisfying all of these
+conditions simultaneously.
+
+\emph{Reserving pairs.}
+Group the heavy positions according to the partition part of their
+representatives, and subdivide any large group into groups of size at
+most $\omega h$ for a small fixed $\omega>0$, preserving a constant
+upper bound on the total number of groups. Independently for each
+unordered pair of distinct groups, reserve all position pairs between
+them with probability $P_{ij}$ (which is constant on that group pair),
+reserving no pairs within a group. For any fixed kernel $V$ bounded in
+absolute value by one,
+\[
+                    \E_F C_4((F-P)V)=O(\omega+1/h).
+\]
+Indeed, whenever the four sampled points lie in distinct groups, the
+four random factors are independent and centered, while all remaining
+configurations have probability $O(\omega+1/h)$. Applying this bound
+with $V=1,D,A-D$ on the uniform types and invoking~\eqref{eq:cycle}
+together with Markov's inequality allows us to make all three cut norms
+arbitrarily small simultaneously. Because $(1-P)D=P$ and
+\[
+      (1-F)(A-D)=(1-P)(A-D)+(P-F)(A-D),
+\]
+this establishes~\eqref{eq:fcuts} and makes $C_4((1-F)(A-D))$
+arbitrarily small on the uniform types.
+
+\emph{Subdividing the types.}
+Let $B_0$ upper-bound the number of groups, and fix
+$0<\zeta<\min\{c/100,\lambda/(4(B_0+1))\}$. At each heavy position $i$,
+apply an independent uniform random permutation to $T_i$ and partition
+it into $D_0^{r_i}$ disjoint sublists of common length
+$l_i=\floor{|T_i|/D_0^{r_i}}$, discarding any remainder; since
+$r_i\le B_0$ and $|T_i|\ge |Y_i|/(2m^2)$, both inequalities
+in~\eqref{eq:subsizes} hold. For any fixed seed, the expected
+four-cycle average of $(1-F)(A-D)$ on its sublists exceeds the
+preceding four-cycle average on the full types by at most $O(1/h)$, as
+the permutations remain independent across distinct positions even when
+sublists share a coordinate. Choosing $\xi,\omega$ small enough that
+the four-cycle average prior to subdivision falls below $\nu^4/16$,
+Markov's inequality bounds the expected fraction of seeds
+violating~\eqref{eq:mixed} by less than $1/4$ for large $m$, so at
+least half of all seeds satisfy the cut-norm bound with probability at
+least $1/2$.
+
+Finally, independently choose a uniform random sublist of size $Q$ at
+each middle position. With high probability, the forbidden densities on
+every pair having a middle endpoint in $H\cup J$ deviate from their
+values on the preceding types and full middle lists by at most
+$2n^{-1/4}$---simultaneously for every individual heavy sublist as well
+as for the original full heavy lists. As in the proof
+of~\eqref{eq:buck}, this follows from two-sided Hoeffding bounds for
+sampling without replacement, since the number of individual sublists
+is polynomial in $n$ and every sublist has length exceeding $n^{3/4}$.
+These additive errors sum to $o(1)$ because $|H\cup J|\le n^{2b}$.
+Since the middle--middle contribution to any middle row was at most
+$rm$ and further deleting up to half of each heavy sublist can at most
+double its density contribution, combining the type bounds with the
+original global cost bound establishes~\eqref{eq:middle}.
+\end{proof}

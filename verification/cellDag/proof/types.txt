@@ -1,0 +1,16 @@
+Ramsey.CellDag.result	Ramsey.CellDag.Goal	Ramsey.CellDag.Result	Ramsey.CellDag.Goal
+Ramsey.CellDag.rows_result	Ramsey.CellDag.RowsGoal	Ramsey.CellDag.TypicalRows	Ramsey.CellDag.Demand
+Ramsey.CellDag.single_result	Ramsey.CellDag.SingleGoal	Ramsey.CellDag.TypicalRows	Ramsey.CellDag.RandomGoal
+Ramsey.CellCommon.result	Ramsey.CellDag.CommonGoal	Ramsey.CellCommon.Result	Ramsey.CellDag.RandomGoal
+Ramsey.CellBands.result	Ramsey.CellDag.BandsGoal	Ramsey.CellBands.Result	Ramsey.CellDag.Bands
+Ramsey.CellRank.rank_bound	Ramsey.CellDag.RankGoal	Ramsey.CellRank.Result	Ramsey.CellDag.RankGoal
+Ramsey.CellRank.ratio	Ramsey.CellDag.RatioGoal	Ramsey.CellRank.Ratio	Ramsey.CellDag.RankGoal
+Ramsey.CellRank.fractional	Ramsey.CellDag.FractionalGoal	Ramsey.CellRank.Fractional	Ramsey.CellDag.RankGoal
+Ramsey.CellLens.result	Ramsey.CellDag.LensGoal	Ramsey.CellLens.Result	Ramsey.CellDag.Lens
+Ramsey.CellCover.result	Ramsey.CellDag.CoverGoal	Ramsey.CellCover.Result	Ramsey.CellDag.Cover
+Ramsey.CellPrice.result	Ramsey.CellDag.PriceGoal	Ramsey.CellPrice.Result	Ramsey.CellDag.Price
+Ramsey.CellBatch.result	Ramsey.CellDag.BatchGoal	Ramsey.CellBatch.Result	Ramsey.CellDag.BatchGoal
+Ramsey.CellTerminal.result	Ramsey.CellDag.TerminalGoal	Ramsey.CellTerminal.Result	Ramsey.CellDag.GridGoal
+Ramsey.CellSelect.result	Ramsey.CellDag.SelectionGoal	Ramsey.CellSelect.Result	Ramsey.CellDag.SelectGoal
+Checked 14 theorem types against named closed propositions.
+Rejected 14 added premises and 14 changed targets.

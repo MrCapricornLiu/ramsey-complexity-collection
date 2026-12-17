@@ -1,0 +1,24 @@
+Ramsey.Unary.half	Ramsey.Unary.HalfGoal	Ramsey.Unary.Half	Ramsey.Unary.Targets
+Ramsey.Unary.fixed	Ramsey.Unary.FixedGoal	Ramsey.Unary.Fixed	Ramsey.Unary.Targets
+Ramsey.Unary.plain	Ramsey.Unary.PlainGoal	Ramsey.Unary.Fixed	Ramsey.Unary.Targets
+Ramsey.Unary.sorted	Ramsey.Unary.SortedGoal	Ramsey.Unary.Ordered	Ramsey.Unary.Targets
+Ramsey.Unary.plain_range	Ramsey.Unary.RangeGoal	Ramsey.Unary.Range	Ramsey.Unary.Targets
+Ramsey.Unary.ordered_range	Ramsey.Unary.OrderedRangeGoal	Ramsey.Unary.Range	Ramsey.Unary.Targets
+Ramsey.Unary.link_theorem	Ramsey.Unary.LinkGoal	Ramsey.Unary.Local	Ramsey.Unary.Challenge
+Ramsey.Unary.hitting	Ramsey.Unary.HittingGoal	Ramsey.Unary.Local	Ramsey.Unary.Challenge
+Ramsey.Unary.counting	Ramsey.Unary.CountingGoal	Ramsey.Unary.Local	Ramsey.Unary.Challenge
+Ramsey.Unary.Small.upper	Ramsey.Unary.UpperGoal	Ramsey.Unary.Upper	Ramsey.Unary.Existence
+Ramsey.Unary.Pairs.covers	Ramsey.Unary.Pairs.CliqueGoal	Ramsey.Unary.Hits	Ramsey.Unary.Pairs
+Ramsey.Unary.Pairs.moment	Ramsey.Unary.Pairs.MomentGoal	Ramsey.Unary.MomentBound	Ramsey.Unary.Pairs
+Ramsey.Unary.Pairs.robust	Ramsey.Unary.RobustGoal	Ramsey.Unary.Robust	Ramsey.Unary.EditGoal
+Ramsey.Unary.robust_range	Ramsey.Unary.RobustRangeGoal	Ramsey.Unary.RobustOrder	Ramsey.Unary.EditGoal
+Ramsey.Unary.sharp	Ramsey.Unary.SharpGoal	Ramsey.Unary.Sharp	Ramsey.Unary.SharpGoal
+Ramsey.Unary.blocks	Ramsey.Unary.BlocksGoal	Ramsey.Unary.Blocks	Ramsey.Unary.BlocksGoal
+Ramsey.Unary.any_size	Ramsey.Unary.AnyGoal	Ramsey.Unary.Any	Ramsey.Unary.AdditionsGoal
+Ramsey.Unary.Pairs.level	Ramsey.Unary.LevelGoal	Ramsey.Unary.Level	Ramsey.Unary.AdditionsGoal
+Ramsey.Unary.Pairs.small_characteristic	Ramsey.Unary.SmallCharGoal	Ramsey.Unary.Congruence	Ramsey.Unary.AdditionsGoal
+Ramsey.Unary.OrderRate.ordered_half	Ramsey.Unary.OrderedHalfGoal	Ramsey.Unary.OrderRate	Ramsey.Unary.AdditionsGoal
+Ramsey.Unary.vertex_iff	Ramsey.Unary.VertexGoal	Ramsey.Unary.Endpoints	Ramsey.Unary.EndpointGoal
+Ramsey.Unary.ceiling	Ramsey.Unary.CeilingGoal	Ramsey.Unary.Endpoints	Ramsey.Unary.EndpointGoal
+Checked 22 theorem types against named closed propositions.
+Rejected 22 added premises and 22 changed targets.

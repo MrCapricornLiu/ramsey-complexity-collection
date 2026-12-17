@@ -1,0 +1,85 @@
+\section{Three colors}\label{sec:three}
+
+When $r=1$, the observation at the end of Section~\ref{sec:rank}
+suggests a straightforward exposure rule ensuring that every
+unexposed pair has distinct rows and distinct columns.
+
+Define a \emph{class} to be the set of all vertices sharing a fixed
+row, or the set of all vertices sharing a fixed column, and expose
+every pair lying within a single class. Every such pair is
+automatically free, since either $u_i=u_j$ or $w_i=w_j$ implies
+$u_i\cdot w_j=1$ for $i<j$. Color the exposed pairs independently
+and uniformly red or blue, making a single random choice even when
+a pair belongs to both a row class and a column class. Set
+\[
+                        L=16\ceil{\log t}.
+\]
+Delete all vertices belonging to any monochromatic $L$-set
+contained in a single class. For a fixed $L$-set, all rows coincide
+with probability $(2^h-1)^{1-L}$, and the same holds for columns,
+so the expected number of deleted vertices is at most
+\[
+  4L\binom nL (2^h-1)^{1-L} 2^{-\binom L2}
+  \le 4Ln(4t)^{L-1}2^{-\binom L2}=n2^{-\Omega(\log^2t)} ,
+\]
+where we used $n/(2^h-1)\le4t$ for large $t$. By Markov's
+inequality, at most $n/t^2$ vertices are deleted with probability
+tending to one.
+
+Retain only events of positive probability and classify all of them
+as ordinary. Any surviving set capable of becoming monochromatic
+meets each class in fewer than $L$ vertices. Consequently, any $k$
+vertices of such a set span at most $kL$ exposed pairs (bounding
+the degree of each vertex within its two classes), which in
+particular yields $b(S)\le tL<t^2/4$.
+
+\paragraph{The cost of repeated requirements.}
+Fix the vertex labels together with an ordered list of free
+$t$-sets $S_i$ and colors $c_i$, and let $E_i$ denote the set of
+exposed pairs inside $S_i$ prior to deletion. Define
+$\widetilde p_{S_i,c_i}$ via~\eqref{eq:res} with $b(S_i)=|E_i|$,
+omitting the survival requirement on $S_i$. Under independent fair
+coloring of the exposed pairs, $\E\prod_i\widetilde p_{S_i,c_i}$
+vanishes whenever any exposed pair is required to take both colors,
+and otherwise equals
+\begin{equation}\label{eq:repeat}
+          2^{-pC}\,2^{\sum_i |E_i|-|\bigcup_i E_i|}.
+\end{equation}
+This follows by prescribing the color on each pair in the union
+once; moreover, every repeated pair at step $i$ lies inside $J_i$.
+
+For fixed labels, a list makes zero contribution to $T_e$ if any
+constituent set meets some class in at least $L$ vertices, since
+either the exposed colors within that class disagree or a
+monochromatic $L$-set triggers a deletion. For the remaining lists,
+we may therefore drop the survival requirement before averaging
+over colors, whereupon~\eqref{eq:repeat} bounds the color
+contribution by
+\[
+               2^{-pC}\prod_i 2^{k_i L}.
+\]
+To average over the vertex labels, retain only the requirements
+that the endpoints of $e$ have distinct rows and distinct columns
+and that each $S_i$ is free. Holding the labels on $e$ fixed, we
+integrate backward from the end of the list: in the final set, the
+vertices outside its overlap appear nowhere earlier and thus retain
+their original product distribution; since the overlap contains $e$,
+we may apply~\eqref{eq:threecond} and proceed in reverse order
+through the remaining sets.
+
+For each overlap size $2\le k<t$, the base-two logarithm of the
+step cost relative to $\binom n{t-2}2^{-2C}$---including the set
+choices from~\eqref{eq:choices} and both choices for the last
+color---is at most
+\begin{align*}
+ &-(k-2)\log n + O(k\log t) + kL\\
+ &\hspace{12mm}+(k-2)t-\tfrac12 k^2+\tfrac32 k+O(\log^2t)
+       \ \le\ O(\log^2t).
+\end{align*}
+Here $\log n\ge t$ eventually, and the negative quadratic term
+absorbs $O(k\log t)$. Summing over $k$ preserves this logarithmic
+bound, so~\eqref{eq:base} yields~\eqref{eq:momentgoal} for
+sufficiently large $A$. It follows that there exist vertex labels
+and exposed colors for which Lemmas~\ref{lem:load}
+and~\ref{lem:finish} produce a valid coloring on at least
+$n(1-t^{-2})$ vertices.

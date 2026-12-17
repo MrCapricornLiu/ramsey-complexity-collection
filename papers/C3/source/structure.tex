@@ -1,0 +1,76 @@
+\section{From the position matrix to the original tables}\label{sec:structure}
+
+We now complete the proof of Proposition~\ref{prop:base}. If
+$T\le(1-11a)m^2$, taking $p=u$ in our construction and combining
+\eqref{eq:buck},~\eqref{eq:costrep}, and~\eqref{eq:dcost} gives
+\[
+        e_D\le 2T+am^2+o(m^2)\le 2(1-a)^2m^2.
+\]
+Lemma~\ref{lem:tangent} then verifies~\eqref{eq:capacity}, and the
+preceding construction establishes the first assertion of the
+proposition.
+
+For the stability assertion we argue contrapositively: any closed
+system must violate the capacity condition even when we tilt the
+initial sampling laws away from labels carrying above-average row
+loads, which forces those row loads to be nearly uniform within most
+heavy positions.
+
+Suppose $R$ is closed and $T\le(1+a)m^2$. For every choice of $p$ in
+the allowed neighborhood, Lemma~\ref{lem:partition} supplies a matrix
+$D$ that must fail~\eqref{eq:capacity}, so that
+\begin{equation}\label{eq:neighborhood}
+  \cost_p(A)>2(1-a)^2m^2-am^2\ge(2-5a)m^2,\qquad
+  \cost_u(A)\le(2+3a)m^2
+\end{equation}
+for all sufficiently large $n$, where the upper bound follows
+from~\eqref{eq:buck} and~\eqref{eq:costrep}.
+
+Define $s_i(v)$ to be the sign of $D_i^u(v)-\bar D_i^u$ (taking value
+zero when the difference vanishes), and for $\theta=\sqrt a$ set
+\[
+          p_i(v)=u_i(v)\big(1-(\theta/2)(s_i(v)-\E_{u_i}s_i)\big).
+\]
+These marginals lie within the permitted perturbation range. Expanding
+the quadratic cost functional in powers of $\theta$, we see that the
+linear term pairs each vertex with its full row load, while
+nonnegativity bounds the quadratic term in magnitude by
+$\theta^2\cost_u(A)$, yielding
+\[
+ \cost_p(A)\le\cost_u(A)
+      -\frac{\theta}{2}\sum_i\E_{u_i}|D_i^u-\bar D_i^u|
+      +\theta^2\cost_u(A).
+\]
+By~\eqref{eq:neighborhood}, the sum of mean absolute row deviations is
+$O(\sqrt a)m^2$ with an absolute implied constant; bounding the
+quadratic term directly by the cost rather than by the number of heavy
+pairs keeps this constant independent of the ratio $h/m$.
+
+We can now transfer the concentration of the position matrix back to
+the original forbidden tables. Taking the matrix $D$ supplied by
+Lemma~\ref{lem:partition} for $p=u$, we have $e_D\le(2+4a)m^2$, and
+\eqref{eq:drow} bounds the total absolute discrepancy between its row
+sums and $\bar D_i^u$ by $O(\sqrt a)m^2$. Lemma~\ref{lem:tangent}
+therefore yields a subset $U$ of $2m+O(\sqrt a)m$ positions satisfying
+$e_D-e_D(U)=O(a)m^2$, and summing row loads outside $U$ gives
+\[
+              \sum_{i\notin U}\bar D_i^u=O(\sqrt a)m^2 .
+\]
+By the row-wise version of~\eqref{eq:costrep}, the bucket cost of all
+heavy pairs with at least one endpoint outside $U$ obeys the same
+bound. Meanwhile, combining~\eqref{eq:neighborhood}
+and~\eqref{eq:costrep} gives $\cost_u(R)\ge(1-3a)m^2$ over all heavy
+positions for large $n$. Subtracting the exterior cost, transferring
+back to the full lists via~\eqref{eq:buck}, and deleting any padded
+positions from $U$ yields $T(U)\ge(1-O(\sqrt a))m^2$. Since
+$T\le(1+a)m^2$, all position pairs not contained in $U$---including
+those meeting middle or light positions---together contribute at most
+$O(\sqrt a)m^2$.
+
+Finally, by Lemma~\ref{lem:repair}, the set of all eligible cells
+has density $1/2+o(1)$ uniformly over position pairs, so
+$(1/2+o(1))\binom{|U|}2\ge(1-O(\sqrt a))m^2$ even after removing padded
+positions. This yields the matching lower bound on $|U|$, while the
+upper bound already established shows that omitted eligible cells
+inside $U$ contribute at most $O(\sqrt a)m^2$, completing the proof of
+Proposition~\ref{prop:base}.

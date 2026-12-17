@@ -1,0 +1,101 @@
+\section{Formal statements and scope}\label{app:verification}
+
+The Lean~4.35.0 proofs are in the namespace \texttt{Ramsey.Unary}
+unless otherwise indicated. The three verification profiles are
+\texttt{cliqueNext}, \texttt{compiler}, and \texttt{actual}. In the
+formal graph model, edges are sampled independently on unordered pairs
+indexed by a single fixed order, while the hardness event itself
+quantifies simultaneously over all vertex orders in the clique
+equations, including orders chosen after inspecting the graph.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.47\linewidth}%
+                   >{\raggedright\arraybackslash}p{.46\linewidth}@{}}
+\hline
+Statement & Lean proof names\\
+\hline
+Theorem~\ref{thm:order}
+& \texttt{ordered\_range}, \texttt{robust\_range}\\
+Theorem~\ref{thm:lists}, including full lists
+& \texttt{any\_size}, \texttt{plain\_range}\\
+Half density, common level for both position systems without edits,
+$0<\gamma<1/24$
+& \texttt{half}\\
+Theorem~\ref{thm:half}, ordered exponent with edits
+& \texttt{OrderRate.ordered\_half}\\
+Theorem~\ref{thm:half}, unordered exponent
+& \texttt{Pairs.moment}, \texttt{Pairs.robust}\\
+Theorem~\ref{thm:criterion}
+& \texttt{hitting}, \texttt{counting}\\
+Propositions~\ref{prop:column} and~\ref{prop:upper}
+& \texttt{compile\_vertex}, \texttt{Small.upper}\\
+Lemmas~\ref{lem:descent} and~\ref{lem:elim}
+& \texttt{Ramsey.descend}, \texttt{link\_theorem}\\
+Proposition~\ref{prop:sharp}
+& \texttt{sharp}\\
+Proposition~\ref{prop:finite}
+& \texttt{fixed}, \texttt{plain}, \texttt{sorted}\\
+Lemma~\ref{lem:cover}
+& \texttt{Pairs.covers}, \texttt{actual\_edit}\\
+Proposition~\ref{prop:ceiling}
+& \texttt{ceiling}, \texttt{Pairs.level}\\
+Propositions~\ref{prop:residue} and~\ref{prop:char}
+& \texttt{vertex\_iff}, \texttt{Pairs.small\_characteristic}\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Counting the charges of a proof.}
+The inductive relation \texttt{Proves} takes a family of
+\emph{allowed} charges as a parameter, checking membership at each
+multiplication step and permitting the same family in both premises.
+To bound the \emph{actual} charges of a refutation, we instantiate
+this parameter with the family extracted directly from the proof.
+
+For the basic list and vertex equations, \texttt{ProofList.Lines}
+records the inference rule and predecessor indices at each step, and
+induction along these indices yields \texttt{actual\_list} and
+\texttt{actual\_vertex}; the resulting theorems bound the number of
+charges first by the number of distinct operand monomials and then by
+proof size. For full lists, \texttt{Sequence} records the predecessors
+and computes the charged-set family, the degree, and both monomial
+counts (stopping early if $1$ occurs before the last line), and
+translation to \texttt{Proves} preserves the charge bound.
+
+For the vertex equations, the corresponding inductive relation is
+\texttt{CountProves}. The translation \texttt{count\_to\_positions}
+produces a \texttt{Proves} derivation on full lists, while
+\texttt{compile\_proof} flattens such a derivation into a sequence and
+checks each operand against the allowed family; their composition,
+\texttt{compile\_vertex}, guarantees that every charge of the compiled
+sequence belongs to the original family.
+
+\paragraph{Fields and proof details.}
+Fields in the formal statements have type \texttt{Type}. For an
+arbitrary field, the finitely many polynomial coefficients appearing
+in a refutation together with the scalars in its linear inferences
+generate an at most countable subfield over the prime field, and
+transporting the proof to an isomorphic small field preserves all
+supports and charges.
+
+For Lemma~\ref{lem:descent}, \texttt{regular\_of\_extend} supplies the
+hypothesis of \texttt{Ramsey.descend}, which proves inclusion in the
+lower ideal (the reverse inclusion following directly from the
+definitions), while the exclusion of $1$ is proved in
+\texttt{Operand.lean} within \texttt{hit\_of\_regular}. Internally,
+the proof of \texttt{prune} bounds the size of the deleted set and
+records in its conclusion the surviving lists and witness guarantees
+used in the next step. For Lemma~\ref{lem:cover},
+\texttt{actual\_edit} applies \texttt{Pairs.double\_cover} to the
+actual charges and a specified set of deleted edges, and the proof of
+\texttt{Pairs.deleted\_bound} uses the corresponding relaxation to the
+two budgets in the failure event.
+
+The general ordered bound with edits is formalized as
+\texttt{robust\_range}, and the proof of \texttt{Pairs.robust} uses
+explicit quantitative bounds on the two overlap intervals in place of
+the asymptotic notation in the text. Throughout, the formal proofs
+work directly with the list equations; the compressed block
+presentation, the alternative argument via the pigeonhole principle,
+and the comparisons with other proof systems are given in the text.

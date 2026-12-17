@@ -1,0 +1,175 @@
+\section{Counting vertex sets at one level}\label{sec:criterion}
+
+We call a family of lists $A=(A_i)_{i\in[k]}$ \emph{rich through $w$}
+if for every position $i$ and every subset $W\subseteq V$ of size
+$|W|\le w$, the common-neighbor set
+\[
+ \CN(W,A_i)=\{v\in A_i:\ v\sim u\text{ for all }u\in W\}
+\]
+is nonempty; in particular, $\CN(\varnothing,A_i)=A_i$.
+
+\begin{theorem}[Deterministic criterion]\label{thm:criterion}
+Consider a refutation of the unordered list system, and let $q\ge2$.
+For every $B\subseteq V$ such that $(A_i\cap B)_i$ is rich through
+$2q-2$, some $U\in\cC_q$ satisfies $U\subseteq B$.
+If every $|\CN(W,A_i)|$ with $|W|\le 2q-2$ is at least $D$, then
+for $0<\rho\le1$,
+\begin{equation}\label{eq:mask}
+       |\cC_q|\,\rho^q+k(n+1)^{2q-2}(1-\rho)^D\ \ge\ 1 .
+\end{equation}
+Here $D$ is a nonnegative integer and $0^0=1$.
+\end{theorem}
+
+The first assertion is the core of the criterion. To establish it, we
+track the refutation after restricting each list to $B$. Each
+multiplication step may introduce one new position, and the key is to
+recover that single position of slack before the next multiplication,
+even when terms supported on different sets of positions have canceled
+against one another.
+
+For an arbitrary family of lists, we work in the vector space of all
+functions $V^k\to\F$. Write $\cK_S$ for the set of assignments legal
+on $S\subseteq[k]$ (imposing no conditions on the remaining
+coordinates), let $U_S$ be the subspace of functions depending only on
+$S$, and let $B_S$ consist of all functions vanishing on $\cK_S$.
+Define
+\[
+ \cW_r=\sum_{|S|\le r} U_S,\qquad
+ \cI_r=\sum_{|S|\le r} (U_S\cap B_S).
+\]
+Intuitively, $\cI_r$ records local violations of bounded coordinate
+support; in particular, $\cI_0=0$. Because legality passes to subsets
+of positions, multiplying an element of $\cI_r$ by a function of one
+position places the product in $\cI_{r+1}$.
+
+\begin{lemma}[Cancellation]\label{lem:descent}
+If the lists are rich through $2q-2$, then for $1\le r\le q$,
+\[
+                \cI_r\cap\cW_{r-1}=\cI_{r-1}.
+\]
+In particular $1\notin\cI_q$.
+\end{lemma}
+
+We prove this lemma in Section~\ref{sec:elimination}; in the argument
+below, the intersection identity is invoked solely on operands of
+multiplication steps.
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+Throughout the proof of the first assertion, we define the subspaces
+and test monomial legality with respect to the restricted lists
+$A_i\cap B$, while keeping the input axioms and the family $\cC_q$
+from the original refutation. For a formal monomial $M$, let $\pi(M)$
+be zero if $M$ is illegal on the positions it mentions, and otherwise
+the indicator that an assignment agrees with $M$ on those positions;
+extend $\pi$ linearly. Note that multiplying an illegal monomial by
+any variable produces another illegal monomial.
+
+Suppose for contradiction that no charged set is contained in $B$. We
+prove by induction along the refutation that every line $P$ satisfies
+both of the following invariants:
+\begin{enumerate}
+\item Every monomial of $P$ legal on the smaller lists uses at most
+$q$ positions.
+\item $\pi(P)\in\cI_q$.
+\end{enumerate}
+Every input axiom concerns at most two positions, and on assignments
+legal on those positions the projection agrees with evaluation at
+$X_{iv}=\ind{x_i=v}$; this verifies both invariants for all inputs,
+including a positive row clause when present. Linear combinations
+preserve both invariants because they introduce no new monomials.
+
+Now consider a multiplication of $P$ by $X_{iv}$, which makes $P$ an
+operand. Any term of $P$ legal on $q$ positions would also be legal
+for the original lists, so its $q$ distinct vertices would form a
+charged set in $B$, contrary to assumption. Consequently, every legal
+term of $P$ mentions at most $q-1$ positions, whence
+$\pi(P)\in\cI_q\cap\cW_{q-1}=\cI_{q-1}$ and therefore
+$\ind{x_i=v}\pi(P)\in\cI_q$. For each legal term $M$ of $P$, the
+difference
+\[
+                \pi(X_{iv}M)-\ind{x_i=v}\pi(M)
+\]
+depends on at most $q$ positions and vanishes on all choices legal on
+those positions, whereas for every illegal term the difference
+vanishes identically. Summing over all terms establishes the second
+invariant for the product line, and adding a single position preserves
+the first. The last line is the constant $1$, so
+$\pi(1)=1$ contradicts Lemma~\ref{lem:descent}.
+
+To establish~\eqref{eq:mask}, form the random subset $B$ by retaining
+each vertex independently with probability $\rho$. Every charged set
+survives with probability $\rho^q$, whereas each common-neighbor test
+loses all of its witnesses with probability at most $(1-\rho)^D$.
+Writing each test set in a fixed order padded with blanks shows that
+there are at most $k(n+1)^{2q-2}$ tests in total. By the first
+assertion, either some charged set is retained or some test fails, so
+a union bound proves the inequality.
+\end{proof}
+
+\subsection{Vertex equations and a search upper bound}
+
+The full-list lower bound transfers directly to a formulation with one
+variable per vertex, although in that formulation the field
+characteristic determines whether a refutation exists at all.
+
+\begin{proposition}[Vertex equations]\label{prop:column}
+Consider variables $Y_v$ with inputs
+\[
+ Y_v^2-Y_v,\qquad \sum_{v\in V}Y_v-k,\qquad
+ Y_uY_v\quad(u\ne v,\ u\not\sim v).
+\]
+Count the $q$-element clique supports of monomials of operands.
+Any lower bound on $|\cC_q|$ for the unordered full-list system
+holds also for this count in every refutation over the same field.
+\end{proposition}
+
+\begin{proof}
+Substitute $Y_v=\sum_i X_{iv}$ throughout the refutation. Each Boolean
+input becomes a sum of Boolean inputs and same-vertex conflicts, the
+sum input becomes the sum of all row equations, and each nonedge input
+expands into within-row and across-row conflicts; all of these
+translations use only linear combinations. To simulate a
+multiplication by $Y_v$, multiply the translated operand separately by
+each $X_{iv}$ and sum the results. Because every monomial with nonzero
+coefficient in a translated operand arises from a monomial of the
+original operand having the exact same vertex support, every charged
+set in the translation was already counted in the original refutation.
+\end{proof}
+
+\begin{proposition}[Residue criterion]\label{prop:residue}
+In characteristic $\ell>0$ the vertex equations have a solution
+exactly when $G$ has a clique of size $k\bmod\ell$, allowing the
+empty clique. In characteristic zero the required size is $k$.
+\end{proposition}
+
+\begin{proof}
+The Boolean and nonedge equations force every solution to be the
+indicator of a clique whose size equals $k$ in the field, so any such
+clique contains a subset of the required cardinality. Conversely, the
+indicator of any clique of that size satisfies the system.
+\end{proof}
+
+\begin{proposition}[Search upper bound]\label{prop:upper}
+If $G$ has no $k$-clique, both full-list position systems have
+refutations over every field of degree at most $k$ and size at most
+$(n+k+4)(n+1)^{k+1}$. For each $q$, at most $\binom nq$ sets are
+charged.
+\end{proposition}
+
+\begin{proof}
+For each choice of vertices at the first $r$ positions, we derive the
+corresponding monomial $M$ as a line, proceeding by backward induction
+from $r=k$ down to zero. At a leaf, some conflict axiom divides the
+monomial, so multiplying that axiom by the remaining variables derives
+it. At an internal node, we sum the $n$ child lines $MX_{r+1,v}$ and
+subtract the row polynomial multiplied by $M$; reaching the root
+yields $1$. The resulting refutation has degree at most $k$, every
+line has at most $n+1$ nonzero terms, and each node requires at most
+$n+k+4$ additional lines. Since the number of nodes is
+$\sum_{r=0}^k n^r\le(n+1)^k$, the size bound follows, and the bound on
+charged sets is immediate from the definition.
+\end{proof}
+
+The same search works for arbitrary lists whenever no legal full
+choice exists: at any leaf placing a vertex outside its list, the
+corresponding unit input replaces the conflict axiom.

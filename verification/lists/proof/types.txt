@@ -1,0 +1,24 @@
+Ramsey.Transversal.small_families	Ramsey.Transversal.ClauseGoal	Ramsey.Transversal.Result	Ramsey.Transversal.ClauseGoal
+Ramsey.Transversal.total	Ramsey.Transversal.TotalGoal	Ramsey.Transversal.Result	Ramsey.Transversal.TotalGoal
+Ramsey.Transversal.dense	Ramsey.Transversal.DenseGoal	Ramsey.Transversal.Lower	Ramsey.Transversal.DenseGoal
+Ramsey.Transversal.upper	Ramsey.Transversal.UpperGoal	Ramsey.Transversal.Sharp	Ramsey.Transversal.UpperGoal
+Ramsey.Transversal.ambient_dense	Ramsey.Transversal.AmbientDenseGoal	Ramsey.Transversal.Wide	Ramsey.Transversal.AmbientGoal
+Ramsey.Transversal.ambient_upper	Ramsey.Transversal.AmbientUpperGoal	Ramsey.Transversal.Sharp	Ramsey.Transversal.AmbientGoal
+Ramsey.Transversal.sampling	Ramsey.Transversal.SamplingGoal	Ramsey.Transversal.Lower	Ramsey.Transversal.SamplingGoal
+Ramsey.Transversal.one_step	Ramsey.Transversal.StepGoal	Ramsey.Transversal.Step	Ramsey.Transversal.StepGoal
+Ramsey.Transversal.reserve_bound	Ramsey.Transversal.ReserveGoal	Ramsey.Transversal.Reserve	Ramsey.Transversal.ReserveGoal
+Ramsey.Transversal.score_count	Ramsey.Transversal.CountGoal	Ramsey.Transversal.Count	Ramsey.Transversal.CountGoal
+Ramsey.Transversal.order	Ramsey.Transversal.OrderGoal	Ramsey.Transversal.Order	Ramsey.Transversal.OrderGoal
+Ramsey.Transversal.fill	Ramsey.Transversal.FillGoal	Ramsey.Transversal.Fill	Ramsey.Transversal.FillGoal
+Ramsey.Transversal.reservoir_bound	Ramsey.Transversal.ReservoirGoal	Ramsey.Transversal.Reservoir	Ramsey.Transversal.ReservoirGoal
+Ramsey.Transversal.asymptotic	Ramsey.Transversal.AsymptoticGoal	Ramsey.Transversal.Asymptotic	Ramsey.Transversal.AsymptoticGoal
+Ramsey.Transversal.template	Ramsey.Transversal.TemplateGoal	Ramsey.Transversal.Template	Ramsey.Transversal.UpperGoal
+Ramsey.Transversal.moment	Ramsey.Transversal.MomentGoal	Ramsey.Transversal.Moment	Ramsey.Transversal.UpperGoal
+Ramsey.Transversal.cost	Ramsey.Transversal.CostGoal	Ramsey.Transversal.Cost	Ramsey.Transversal.UpperGoal
+Ramsey.Transversal.ambient_moment	Ramsey.Transversal.AmbientMomentGoal	Ramsey.Transversal.Moment	Ramsey.Transversal.AmbientGoal
+Ramsey.Transversal.ambient_cost	Ramsey.Transversal.AmbientCostGoal	Ramsey.Transversal.Cost	Ramsey.Transversal.AmbientGoal
+Ramsey.Transversal.peel	Ramsey.Transversal.PeelGoal	Ramsey.Transversal.Peel	Ramsey.Transversal.TotalGoal
+Ramsey.Transversal.round_lists	Ramsey.Transversal.RoundGoal	Ramsey.Transversal.Round	Ramsey.Transversal.TotalGoal
+Ramsey.Transversal.scales	Ramsey.Transversal.ScaleGoal	Ramsey.Transversal.Scales	Ramsey.Transversal.TotalGoal
+Checked 22 theorem types against named closed propositions.
+Rejected 22 added premises and 22 changed targets.

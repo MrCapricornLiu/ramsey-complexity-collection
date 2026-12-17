@@ -1,0 +1,216 @@
+\section{One subcube for all positions}\label{sec:colors}
+
+Let $X=\cube b$ and let $\sigma:X\to C$ be a coloring such that the
+restriction of the degree-$\ell$ function space $U$ on $X$ to every
+color class is injective. On $X^k$, we forbid all pairs of distinct
+positions from receiving the same color, and we establish the
+detection condition for the block filtration
+of~\cite[Section~3]{Ramsey} by deleting one color at a time.
+
+For any palette $R\subseteq C$, let $\cK_S^R$ denote the set of
+assignments whose entries in positions $S$ take pairwise distinct
+colors in $R$ (with all other positions unconstrained), and let
+$B_S^R$ be the space of functions vanishing identically on this set.
+Write $L_i$ for the space of functions all of whose single-position
+sections in coordinate $i$ lie in $U$, and define
+\[
+ L_J=\sum_{j\in J}L_j,\qquad
+ \cM^R(S,J)=B_S^R+L_J.
+\]
+Here $L_i$ denotes a function space and is unrelated to the support
+budget $L$. For brevity, we write $S-i$ for $S\bs\{i\}$ and $R-z$
+analogously.
+
+\begin{lemma}[Color deletion]\label{lem:delete}
+If $i\in S$, $J\subseteq S-i$ and $|R|\ge |S|+|J|$, then
+\begin{equation}\label{eq:detect}
+ L_i\cap\cM^R(S,J)\subseteq\cM^R(S-i,J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We induct on $|S|+|J|$, simultaneously establishing for all
+$J\subseteq S$ the companion covering property
+\begin{equation}\label{eq:cover}
+ |R|>|S|+|J|
+ \quad\Longrightarrow\quad
+ \bigcap_{z\in R}\cM^{R-z}(S,J)\subseteq\cM^R(S,J).
+\end{equation}
+We first deduce~\eqref{eq:detect} from~\eqref{eq:cover} on a smaller
+set of positions. Take $f$ in the left-hand side of~\eqref{eq:detect},
+fix $z\in R$, and freeze coordinate $i$ at any point of that color.
+The restricted
+function lies in $\cM^{R-z}(S-i,J)$, because any legal assignment on
+$S-i$ extends legally by that point and fixing a coordinate preserves
+$L_J$. By the fiber-injectivity hypothesis, every section of $f$ can
+be reconstructed as a linear combination of these frozen evaluations
+with interpolation coefficients depending solely on $x_i$; since
+multiplication by a function of that coordinate preserves
+$\cM^{R-z}(S-i,J)$, it follows that $f$ itself belongs to this space
+for every $z\in R$. Applying~\eqref{eq:cover} on $S-i$ yields the
+desired inclusion.
+
+To establish~\eqref{eq:cover}, fix a color $z\in R$ and subtract an
+element of $L_J$ from the given function to obtain a function $g$
+vanishing on $\cK_S^{R-z}$; subtracting a term from the additive
+component leaves $g$ in every space on the left-hand side. For each
+$i\in S$, set $e_i=\one_{\sigma(x_i)=z}$ and $J'=J-i$. We claim that
+\[
+             e_i g\in\cM^{R-z}(S-i,J').
+\]
+By~\eqref{eq:cover} applied inductively on $S-i$, it suffices to
+prove this membership with $R-z$ replaced by $R'=R\bs\{z,y\}$ for
+every $y\in R-z$. Using $g\in\cM^{R-y}(S,J)$, decompose $g=p+w$ with
+$w\in\cM^{R-y}(S,J')$, where $p\in L_i$ if $i\in J$ and $p=0$
+otherwise. Then $e_iw\in\cM^{R'}(S-i,J')$, since whenever $e_i=1$ any
+legal assignment on the remaining coordinates extends legally by the
+unused color $z$. Moreover, if $i\in J$, the vanishing of $g$ implies
+$p=g-w\in\cM^{R'}(S,J')$; as $|R'|\ge |S|+|J'|$, the inductive
+instance of~\eqref{eq:detect} places $p$ in $\cM^{R'}(S-i,J')$, and
+multiplying by $e_i$ preserves that space, proving the claim.
+
+Now decompose $e_i g=b_i+w_i$ with $b_i\in B_{S-i}^{R-z}$ and
+$w_i\in L_{J'}$, and multiply both sides by the idempotent $e_i$: the
+first term then lies in $B_S^R$, while the second stays in $L_{J'}$.
+On $\cK_S^R$, at most one coordinate in $S$ receives color $z$, and
+$g$ vanishes whenever none does. Consequently, $g$ coincides on that
+set with $\sum_{i\in S} e_i g$ and hence belongs to $\cM^R(S,J)$,
+with the empty sum covering the base case $S=\varnothing$.
+\end{proof}
+
+\begin{proposition}\label{prop:colors}
+If $3\le r\le k$ and $2r\le |C|+1$, there is a subspace $I$
+containing every forbidden-pair indicator, excluding $1$ and
+stable through $r(\ell+1)-1$.
+\end{proposition}
+\begin{proof}
+Take $R=C$ and, following~\cite[Section~3]{Ramsey}, define
+\[
+ W(S)=\bigcap_{i\notin S}L_i,\quad
+ \cW_q=\sum_{|S|\le q}W(S),\qquad
+ \cI_q=\sum_{|S|\le q}\bigl(B_S^C\cap W(S)\bigr).
+\]
+For every $q<r$, Lemma~\ref{lem:delete} supplies~\eqref{eq:detect}
+for all triples with $|S|=q+1$, since $|S|+|J|\le2r-1$. The descent
+lemma of~\cite[Lemma~3.3]{Ramsey} then gives
+\begin{equation}\label{eq:descent}
+              \cI_{q+1}\cap\cW_q=\cI_q.
+\end{equation}
+Its legality hypotheses are satisfied because the distinct-color
+constraint on $S$ depends only on coordinates in $S$ and is
+inherited by subsets. For completeness, we recall the argument. Fix a
+linear projection onto $U$ acting on a single block, and write
+$\rho_i$ for its action on position $i$; it preserves $L_j$ whenever
+$j\ne i$ and preserves $B_T^C$ whenever $i\notin T$. For $|S|\le r$ and
+$J\subseteq S$, applying~\eqref{eq:detect} yields
+\[
+ B_S^C\cap L_J
+    = \sum_{i\in J}\bigl(B_{S-i}^C\cap L_i\bigr).
+\]
+To see the forward inclusion, write an element of the left-hand side
+as $p+w$ with $p\in L_i$ and $w\in L_{J-i}$, and decompose $p=b+v$
+via~\eqref{eq:detect} with $b\in B_{S-i}^C$ and $v\in L_{J-i}$.
+Subtracting $\rho_i b$ leaves $w+\rho_i v$ in $B_S^C\cap L_{J-i}$,
+allowing induction on the size of the index set, while the reverse
+inclusion is immediate from restricting to legal assignments.
+
+Now take $f\in\cI_{q+1}\cap\cW_q$ and group the terms of a witnessing
+decomposition by their index sets $S$. For each set with $|S|=q+1$,
+both $f$ and every other summand belong to $L_S$. Applying the
+decomposition just proved to the $S$-summand and projecting onto
+every coordinate outside $S$ leaves that summand unchanged while
+placing each resulting piece in $B_{S-i}^C\cap W(S-i)$, thereby
+establishing~\eqref{eq:descent}.
+
+Finally, set $I=\cI_{r-1}$. Because $r-1\ge2$ and $U$ contains the
+constants, this subspace contains every forbidden-pair indicator.
+Moreover, $1\in I$ would descend by induction to $1\in\cI_0=0$, a
+contradiction. Multiplying any element of $I$ by a single input bit
+maps it into $\cI_r$, while any monomial of total degree below
+$r(\ell+1)$ has local degree exceeding $\ell$ in at most $r-1$ blocks
+and therefore lies in $\cW_{r-1}$; applying~\eqref{eq:descent} thus
+establishes stability.
+\end{proof}
+
+\paragraph{Relation to earlier pigeonhole and lifting bounds.}
+The half-palette threshold in Proposition~\ref{prop:colors} mirrors
+the classical barrier for the functional pigeonhole
+principle~\cite{Raz,IPS,Braun}. Indeed, in the special case of one
+point per color and constant space $U$, set $p=|J|\ge1$ and freeze
+legal color choices on $S\bs(J\cup\{i\})$, leaving
+$a=|R|-|S|+p+1$ available colors; the hypothesis of
+Lemma~\ref{lem:delete} becomes $a\ge2p+1$. On this slice,
+\eqref{eq:detect} states that pulling a function on injections of $p$
+rows back to injections of $p+1$ rows is injective modulo sums that
+omit a row of $J$. Dually, any weighting on $p$-row injections whose
+row-sums vanish whenever all other rows are fixed must extend to a
+weighting on the enlarged injections preserving those zero row-sums
+and matching the prescribed sum along the added row. This is
+the assertion that the resulting cycle bounds in the
+chessboard complex on $p+1$ rows and $a$ columns, which holds in this
+regime by~\cite[Theorem~1.1]{BLVZ}. The color-deletion argument above
+handles arbitrary fibers with many points per color directly.
+
+One can also obtain the degree obstruction via the common monomial
+bases of~\cite[Section~4]{AGPRST} and~\cite[Section~8.2]{AIR}. For
+the coloring from Lemma~\ref{lem:code}, restrict each fiber to its
+Hamming ball and take the same low-degree monomials as a basis on
+every ball. Expanding any function on a product of balls in the
+resulting tensor basis produces coefficients that are functions of
+the full color tuple (including colliding tuples). Because every
+low-degree local monomial is already a basis element, any bit
+monomial of degree below $r(\ell+1)$ yields coefficients depending on
+at most $r-1$ colors, and these coefficients therefore admit
+degree-$(r-1)$ representatives in unary color indicators.
+
+Concretely, take $3\le r\le |C|/2$ and $k>|C|$, and let $E_0$ be the
+space of functions on all color tuples represented by degree-$r$
+consequences of the unary functional pigeonhole axioms (expressed in
+Boolean color indicators with row sums equal to one, within-row
+exclusions, and column collisions). Any two representatives of the
+same function of degree at most $r$ are mutually derivable within
+degree $r$: reducing variable powers, eliminating within-row
+conflicts, and eliminating one designated color per row via the
+row-sum axiom leaves the tensor product of the single-row bases
+consisting of $1$ and all remaining indicators, whence $1\notin E_0$
+by~\cite[Theorem~3.9]{IPS}. Requiring every tensor-basis coefficient
+of a bit function to belong to $E_0$ defines a subspace that excludes
+$1$ and contains every pair exclusion (each of whose coefficients is
+either zero or a scalar multiple of a collision monomial).
+Multiplying by a single bit acts on the coefficient array via a
+matrix whose entries depend on a single color and are thus linear
+combinations of its indicators; substituting the degree-$(r-1)$
+representatives prior to multiplication yields stability through
+$r(\ell+1)-1$. This part of the lower bound therefore admits an
+alternative derivation by adapting earlier lifting techniques.
+
+\begin{proof}[Completion of Theorems~\ref{thm:large} and~\ref{thm:tree}]
+It remains only to establish the large-budget lower bounds. Set
+\[
+ u=\floor{\log L},\qquad b=\min\{u-1,m-d\},\qquad
+ \ell=\floor{b/32},\qquad r=\floor{m/32}.
+\]
+For sufficiently large $m$, we have $2d\le b$, $u\le2b$, and
+$2r\le c+1$. Define the involution via~\eqref{eq:swap} using
+$\tau=\sigma_{b,d}$, which moves at most $2^{b+1}\le L$ names, and
+restrict every position to names of the form $(0,0,v)$. The surviving
+input clauses are precisely all same-color exclusions on $b$ free
+bits per block (including exclusions of identical names).
+
+Combining Proposition~\ref{prop:colors} with
+Section~\ref{sec:transfer} gives a polynomial calculus degree lower
+bound of
+\[
+ \Delta=r(\ell+1)\ge mb/2048\ge mu/4096
+                         \ge (m\log L)/8192 .
+\]
+For the binary semantic affine size bound, choose
+$t=\floor{mb/2^{15}}$ and $z=2^{-21}$; then $2b\le t$,
+$3t+2<\Delta$, and $8z(3mb)\le t$ (since $t\ge mb/2^{16}$), so
+Theorem~\ref{thm:affine} yields
+$2A(\pi)\ge\exp(zt/2)\ge\exp(mu/2^{39})$. By the simulations of
+Section~\ref{sec:models}, the same involution witnesses the lower
+bounds for $S$ and $T$, while all matching upper bounds follow from
+Section~\ref{sec:trees}. Finally, both the coloring and the name
+swaps are evaluable in time polynomial in $m$, because $b\le m$ and
+$2^d=c$.
+\end{proof}

@@ -1,0 +1,61 @@
+cellDag inputs 334 source.sha256 75e3730f52e896bcb82f9c48c6aa4b7ecc88dc85d0f38b6ea1224de43c765589
+Exact type checks passed for 14 theorem-goal pairs.
+Audited 330 local modules, 4139 distinct declarations, 4162 module entries.
+Closed named targets use 1922 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 46 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 52), ('def', 867), ('ind', 34), ('rec', 34), ('thm', 3152)]
+Exact type checks passed for 14 theorem-goal pairs.
+Audited 330 local modules, 4139 distinct declarations, 4162 module entries.
+Closed named targets use 1922 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 46 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 52), ('def', 867), ('ind', 34), ('rec', 34), ('thm', 3152)]
+Thu Dec 17 07:18:05 UTC 2026
+75e3730f52e896bcb82f9c48c6aa4b7ecc88dc85d0f38b6ea1224de43c765589  <A>/formal/source.sha256
+2c2b79b5016df79d7d4fe54ecf836d7ebcebb447b426f15e60317ba3a7b74663  <A>/Audit.lean
+3a3bb291f9b3e41961a722448e1d17392d1bc25e74c7e3fa57a224d1d005ad9a  <A>/pairs.tsv
+16a16231df17a47ea172da835d8bb8f8aa4339a3da401bbebb2c3321420eeacd  <A>/positive.json
+be5dd2fc85155ab2ffe95c019091a72a8a744197d202f702ebf4a87d740d5bfa  <A>/negative.json
+894b1b595e4463082d6532d71058ff20bd085a24248d2db550d54557ec822427  <A>/types.txt
+bdc32f4018ed284659c34735b673b6d80852b3653ef58b2dba950312c18e4de2  <A>/inventory.tsv
+a36f11c8d72958b1ec0ca1d99db4b63f72d98f9a090f07cf2bf6856db92399ec  <A>/signatures.jsonl
+184315709547682a36304629fb65b0d8d00ac3ebd3726025206990987e5d84a9  <A>/axioms.txt
+60a021aef04fb5d53b1bac26d0c036c8971e5e5fef6ad696bcee81c8a8e238b9  <A>/inspection.txt
+081724c7c03cabbf0ba3e6189096d486101f3e9e53a6ab916b84c5a9a723cd1f  <A>/export-check.txt
+eb17ca19a98b247113061235ecf21621a1afa45f30a86c8557c8cbeec860317a  <A>/complete.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl tensorKaehlerQuotKerSqEquiv._proof_1: lean4lean took 1096
+[anonymous]:thmDecl retractionKerCotangentToTensorEquivSection._proof_19: lean4lean took 1179
+[anonymous]:thmDecl retractionKerCotangentToTensorEquivSection._proof_20: lean4lean took 1222
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 2750
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 3207
+[anonymous]:thmDecl Coalgebra.IsFrobenius.left_eq_comul_comp_mul': lean4lean took 1099
+[anonymous]:thmDecl AdicCompletion.map._proof_4: lean4lean took 1191
+[anonymous]:thmDecl AdicCompletion.sum_comp_sumInv: lean4lean took 1120
+[anonymous]:thmDecl _private.Mathlib.RingTheory.AdicCompletion.AsTensorProduct.0.AdicCompletion.piEquivOfFintype_comp_ofTensorProduct_eq: lean4lean took 2082
+[anonymous]:thmDecl HasFTaylorSeriesUpToOn.comp: lean4lean took 2998
+[anonymous]:thmDecl _private.Mathlib.RingTheory.AdicCompletion.AsTensorProduct.0.AdicCompletion.ofTensorProduct_eq: lean4lean took 1535
+[anonymous]:thmDecl AdicCompletion.ofTensorProduct_comp_ofTensorProductInvOfPiFintype: lean4lean took 1188
+[anonymous]:thmDecl contDiffWithinAt_succ_iff_hasFDerivWithinAt: lean4lean took 1100
+[anonymous]:thmDecl _private.Ramsey.CellBands.Above.0.Ramsey.CellBands.rare._proof_1_5: lean4lean took 1060
+[anonymous]:thmDecl _private.Ramsey.CellBands.Above.0.Ramsey.CellBands.near._proof_1_5: lean4lean took 1593
+[anonymous]:thmDecl _private.Ramsey.CellBands.Above.0.Ramsey.CellBands.near._proof_1_6: lean4lean took 1014
+checked 61613 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 61616 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 61616 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit 0. Seconds 2641.83. Max RSS 1267228 KiB.
+Thu Dec 17 08:02:42 UTC 2026
+Both builds agree.

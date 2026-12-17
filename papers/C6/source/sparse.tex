@@ -1,0 +1,144 @@
+\section{Signed supports in binary multiplication operands}\label{app:sparse}
+
+In this appendix we study a functional proof model in which the
+dictionary consists of products of Boolean literals and each multiplier
+may itself be an arbitrary linear combination of dictionary entries,
+potentially depending on many rows. Applying this model to the unedited
+random graph under a common binary labeling adapts the frequent-variable
+restriction of Impagliazzo, Pudl\'ak, and Sgall~\cite{IPS,IPStr}.
+
+On $n$ Boolean variables over an arbitrary field $F$, let $V_j$ denote
+the space of functions of multilinear degree at most $j$. A \emph{signed
+support} is a set of variables with signs, interpreted as the pointwise
+product of the corresponding literal functions $x_i$ or $1-x_i$, where
+any support containing both signs of a variable yields the zero
+function. For a finite family $\Gamma$ of signed supports, write
+$U_\Gamma$ for the linear span of these products. A derivation may
+introduce the given inputs or zero, take arbitrary linear combinations,
+and multiply any derived $f\in U_\Gamma$ by an arbitrary multiplier
+$g\in V_1\cup U_\Gamma$ without requiring $g$ to be derived.
+
+\begin{proposition}\label{prop:sparse}
+Let $I$ be a linear subspace containing the input functions
+and excluding $1$. Suppose it is stable
+through $D$ for the filtration $(V_j)$. If all inputs have
+degree at most $d$ and
+\[
+       L,d\ge1,\qquad L+2d\le D,\qquad
+       0<z\le1,\qquad 2nz\le d ,
+\]
+where $L,d$ are integers, then a derivation of $1$ in this
+model requires $|\Gamma|\ge\exp(zL)$.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $|\Gamma|<\exp(zL)$. We iteratively
+maintain a partial assignment $\sigma$, an integer $0\le t\le L$, and a
+function $f\in V_t\bs I$ satisfying
+\[
+             f(x_i-\sigma_i)\in I
+                 \quad(i\in\operatorname{dom}\sigma).
+\]
+Initialize with the empty assignment, $t=0$, and $f=1$. Call a signed
+support \emph{long} if it contains no falsified literal and more than
+$d$ free literals; we preserve the invariant that the number $b$ of long
+supports remains strictly below $\exp(z(L-t))$.
+
+Whenever $b>0$, the invariant forces $t<L$, and counting incidences
+across the $2n$ literals produces a free literal $x_i=c$ occurring in
+more than $zb$ long supports. If $f(x_i-c)\in I$, set $x_i=c$ at no
+cost. Otherwise set $x_i=1-c$, replace $f$ by $f(x_i-c)$, and increment
+$t$ by one: the updated function remains outside $I$, the new condition
+at coordinate $i$ holds because $(x_i-c)(x_i-(1-c))=0$ on Boolean
+inputs, and all previous conditions persist by stability (using degree
+at most $t+2$ in terms of the old value of $t$). Moreover, falsifying
+this literal leaves fewer than $(1-z)b$ long supports, so
+$1-z\le\exp(-z)$ maintains the invariant in both cases. Because each
+step fixes a variable, the procedure terminates with $b=0$, ensuring
+that every function in $U_\Gamma$ restricts into $V_d$.
+
+We now show by induction that every derived line $p$ satisfies
+$f(p|_\sigma)\in I$. For an input, stability gives $fp\in I$, while
+successive substitutions in a multilinear representative express
+$p-p|_\sigma$ as a sum of multiples $(x_i-\sigma_i)p_i$ with
+$p_i\in V_{d-1}$, so the invariant and stability yield the claim. Linear
+combinations preserve membership with no degree bound. At a
+multiplication step, the restricted operand multiplied by $f$ belongs to
+$I\cap V_{t+d}$ by induction, and the multiplier restricts into $V_d$,
+so stability applies via $t+2d\le D$. Evaluating at the constant goal
+line gives $f\in I$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:sparse}
+For $m\ge2^{23}$, except with probability at most $3/N$, the
+unedited graph has no homogeneous $k$-set and the following
+holds for every common binary labeling and every field.
+For the Ramsey formula and the clique formulas on $G$ and its
+complement, refuting their clause falsity indicators in this
+model requires
+\[
+                            |\Gamma|\ge\exp(m^2/2^{43}).
+\]
+The same lower bound holds for the number of distinct signed
+supports of formal monomials occurring in multiplication
+operands of binary PCR.
+\end{corollary}
+
+\begin{proof}
+Apply the prefix-restriction event of~\cite[Section~7]{Ramsey} to $G$
+and separately to its complement, each with failure probability at most
+$1/N$; avoiding a homogeneous $k$-set costs at most $1/N$ additional
+failure probability since $2N^k2^{-\binom k2}\le1/N$. For each common
+binary labeling, take the resulting regular restriction with
+$b=\floor{m/8}$ free bits per row, additionally pinning $y=1$ for the
+Ramsey formula while using the respective graph restrictions directly
+for the two clique branches.
+
+Set $r_0=\floor{b/8}$ and $d_0=\floor{b/32}$, and let $I$ be the
+preimage of $\cI_{r_0-1}$ under the restriction, with respect to the row
+code of functions of degree at most $d_0$. Because clause falsity
+indicators restrict to zero or forbidden pairs, $I$ contains all input
+functions and excludes $1$. It is stable through $D=r_0(d_0+1)-1$:
+multiplying by a single variable maps any restricted element of the
+subspace into $\cI_{r_0}$, while every function of degree at most $D$
+restricts into $\cW_{r_0-1}$ (expanding into monomials and counting rows
+of degree exceeding $d_0$), so descent applies after each single-bit
+multiplication and linear expansion yields stability for any multiplier
+within the combined degree budget.
+
+With $n\le3m^2+1$, setting $L=d=\floor{m^2/2^{18}}$ and $z=2^{-24}$
+gives $d\ge m^2/2^{19}\ge2m+1$, $2nz\le d$, and
+$r_0(d_0+1)>b^2/512\ge m^2/41472>3d$ (since $b\ge m/9$), whence
+Proposition~\ref{prop:sparse} yields the stated bound.
+
+For binary PCR, evaluate each formal complement variable as $1-x_i$. The
+Boolean and complement axioms evaluate to zero, each formal clause
+monomial evaluates to its falsity indicator, and replacing every
+positive exponent by one gives a signed support representing the exact
+same function. Collecting $\Gamma$ from the multiplication operands,
+every multiplier variable evaluates into $V_1$; the evaluated derivation
+is therefore valid in the function model, and its signed support count
+is at most the number of distinct formal monomials.
+\end{proof}
+
+\paragraph{Comparison with formal compression.}
+For ordinary binary PCR, the asymptotic order of this last bound can
+also be recovered from the size--degree relation~\cite{IPS,MN}. Treating
+the two signs as separate formal variables and multilinearizing them
+independently, if $g$ distinct signed supports appear in multiplication
+operands, then every multilinearized line is spanned by the input
+monomials, those $g$ monomials, and their products with one of the $2n$
+variables followed by multilinearization---at most
+$R=O(k^2N^2+n+(2n+1)g)$ monomials in all. Retaining only inputs and
+multiplication results that strictly enlarge the span leaves at most $R$
+retained lines. Each retained multiplication result can be obtained
+formally by reconstructing its multilinearized operand from the earlier
+basis, multiplying by the variable, and removing each resulting square
+using its Boolean axiom multiplied by a monomial (requiring $O(n)$
+variable multiplications per reduction). This yields a formal proof with
+$\operatorname{poly}(n,R)$ monomial occurrences, including the final
+linear combination deriving $1$, so an $\Omega(m^2)$ degree lower bound
+forces $g=2^{\Omega(m^2)}$ since $k^2N^2=2^{O(m)}$. Unlike this
+syntactic compression, however, the functional model of
+Proposition~\ref{prop:sparse} also allows arbitrary changes of
+representation and arbitrary multipliers from $U_\Gamma$.

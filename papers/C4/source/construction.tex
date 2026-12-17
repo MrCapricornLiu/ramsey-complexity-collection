@@ -1,0 +1,276 @@
+\section{A refutation with shared lines}\label{sec:dag}
+
+Nearly the entire node budget of our refutation goes into grouping
+the clauses of a minimum cover into reusable lines, so that later
+comparisons can cite an entire group at once. Keeping the remaining
+overhead negligible then requires sharing the work of combining those
+comparisons across branches.
+
+Fix an unsatisfiable instance together with a vertex labeling
+satisfying Lemma~\ref{lem:rows}. Throughout this section we take $m$
+sufficiently large, set $d=\floor{A/2}$, and require all lines to
+have degree at most $A$.
+
+\subsection{Storing the input groups}
+
+Fix a set $R$ of $r$ distinguished positions, start from a minimum
+cover of size $u$, and adjoin all cylinders for position pairs
+meeting $R$, adding at most $rkN^2$ cylinders. We first construct a
+prefix of at most
+\begin{equation}\label{eq:prefix}
+                     2u+2rkN^2=2u+6mrN^2
+\end{equation}
+nodes that stores this enlarged family in grouped form.
+
+Applying \eqref{eq:bandsb} and Lemma~\ref{lem:cover} on $2m$ bits
+partitions $X^2$ into at most three interpolation sets at degree
+$A-2$. For each position pair, group the selected cylinders according
+to the partition piece containing their ordered name pair. Then the
+exact union of \emph{any} subfamily within a single group is closed:
+on each selector slice $y=c$, the required pairs form a subset of
+that interpolation set and are cut out by equations $f=0$ of degree
+at most $A-1$ via Lemma~\ref{lem:closed}; replacing them with
+$\ind{y=c}f=0$ across both slices raises the degree by at most one
+(since the selector indicator is a literal) and handles collisions in
+both slices without duplicating their clauses.
+
+Deriving each nonempty group union by binary joins spends on a group
+of $v$ cylinders exactly $2v-1$ nodes (including its inputs),
+establishing \eqref{eq:prefix}. Let $\cH$ denote the resulting list
+of stored group unions together with their associated position pairs.
+We then have
+\begin{equation}\label{eq:stored}
+          |\cH|\le 3\binom k2,\qquad
+          \bigcup_{H\in\cH}H=\cube M .
+\end{equation}
+Moreover, for every position pair meeting $R$, these stored lines
+cover \emph{all} violating pairs.
+
+\subsection{Using stored lines and semantic case splits}
+
+We say that a region $D$ is \emph{handled} once the proof contains a
+derived line covering $D$. Under this convention, any subregion of a
+handled region inherits the same line at zero cost, and the empty
+region can cite any stored line. Furthermore, if $D$ is closed and
+$D\subseteq D_1\cup D_2$, then once both $D_i$ have been handled we
+can append $D$ itself in a single inference; notably, $D_1$ and $D_2$
+need not themselves be closed, because the derived lines covering
+them already justify the step for $D$.
+
+Two immediate consequences drive the rest of the construction:
+\begin{enumerate}
+\item Suppose a polynomial $f$ of degree at most $A$ agrees on a
+closed region $D$ with the indicator of some stored line $H\in\cH$.
+Then $D'=D\cap\{f=0\}$ is closed and satisfies $D\subseteq H\cup D'$,
+so once $D'$ is handled we require at most one additional node to
+handle $D$, regardless of how $f$ behaves outside $D$.
+\item Suppose $D$ is a closed region in which the feasible names at
+some single position are covered by $b$ sets $U_j$, and suppose that
+every closed subregion of $D$ restricting that position to $U_j$ can
+be handled at cost at most $f_j$. Then $D$ itself can be handled at
+cost at most
+\begin{equation}\label{eq:unary}
+                  2\sum_{j=1}^b(f_j+1)+1 .
+\end{equation}
+Here $D$ must be closed, whereas the covering sets $U_j$ may be
+arbitrary.
+\end{enumerate}
+To verify the second consequence, apply \eqref{eq:bandsb} and
+Lemma~\ref{lem:cover} to partition $X$ into two interpolation sets at
+degree $A-1$ (padding with an empty set if needed), so that within
+either part every subset defines a closed condition on a single name.
+On each part, intersect $D$ with the part and with each $U_j$ in
+turn, accumulating the resulting closed subregions via binary joins
+whose intermediate lines restrict $D$ to that part intersected with
+the union of the cases processed so far; a final join combines the
+two parts to recover $D$. Note that this semantic case split avoids
+testing arbitrary membership predicates directly, which on a full
+name can require degree $m>A$.
+
+\subsection{Handling a fixed choice of centers}
+
+Fix the selector $y=c$ together with vertex names $v_i$ on a nonempty
+set $T\subseteq R$ of positions, called \emph{centers}, and denote
+this closed region by $D_0$. Let $S$ be the common color-$c$
+neighborhood of the fixed names (setting $S=\varnothing$ if any two
+centers receive the same name), and suppose that $S$ has rank density
+at least $q$ at degree $d$ for one of the two parameter pairs
+\[
+                    (q,p)=(.81,1)\quad\text{or}\quad(.65,2).
+\]
+
+\begin{lemma}\label{lem:rectangle-cost}
+For a fixed choice as above, $D_0$ can be handled using at most
+$2^{.98pm+o(m)}$ further nodes. The estimate is uniform in all
+choices.
+\end{lemma}
+\begin{proof}
+Each Cartesian rectangle serves a dual purpose: before compatibility
+with the centers is enforced, it supports tests at degree $A-1$ on a
+single name; afterward, it supports degree-$d$ tests on each endpoint
+separately and hence tests of degree at most $2d\le A$ on every pair
+of names.
+
+\paragraph{Single-name interpolation sets.}
+By \eqref{eq:bandsb}, \eqref{eq:rank}, and Lemma~\ref{lem:cover},
+there exist 100 degree-$(A-1)$ interpolation sets $J_i$ on $X$
+covering each point 99 times, together with 100 degree-$d$
+interpolation sets $K_j$ on $S$ covering each point of $S$ exactly
+$100q$ times. Form the $10^4$ combined sets
+\[
+                   I_{ij}=J_i\cap\big((X\bs S)\cup K_j\big).
+\]
+Every such set is an interpolation set at degree $A-1$, while its
+intersection with $S$ is an interpolation set at degree $d$.
+Moreover, every point of $X$ lies in at least $99\cdot100q$ of these
+sets (namely $8019$ or $6435$, respectively), which in both cases is
+at least $10^4(4/5)^p$. Reindex the family as $I_j$ with a single
+index in $[10^4]$.
+
+\paragraph{Handling a single rectangle.}
+Suppose a closed subregion of $D_0$ restricts each position $i$ to a
+prescribed set $I_{j_i}$. We first scan all stored lines whose
+position pairs meet $T$. Because at least one endpoint is fixed and
+$y=c$, each stored-line indicator restricts to a function of at most
+one name and therefore agrees on the region with a polynomial of
+degree at most $A-1$ by interpolation. Whenever a test evaluates to
+one we cite the stored line; on a miss we adjoin the equation that
+the test polynomial vanishes, invoking the first consequence above.
+
+On the residual region surviving all misses, every pair meeting $T$
+is forced to be compatible by the extra cylinders stored in
+\eqref{eq:prefix}. Hence either the residual region is empty, or the
+fixed center names are pairwise distinct and every remaining name
+belongs to $S$. In the latter case, for every remaining position
+pair, both endpoints now lie in their respective sets $I_{j_i}\cap S$.
+On the Cartesian product of two such sets, any Boolean function can
+be written as a sum of products of single-endpoint point indicators
+and thus extends to a polynomial on the full cube of degree at most
+$2d\le A$. Scanning the remaining stored lines with these extensions
+reduces the region to the empty set by \eqref{eq:stored}, and
+assembling the joins in reverse order requires at most $3\binom k2$
+nodes per rectangle. Crucially, membership in $S$ is enforced
+implicitly by the initial misses, so the proof never needs a separate
+line defining $S$.
+
+\paragraph{Covering a segment by rectangles.}
+Set $w=32$ and partition the $k$ positions into
+$s=\floor{m/(100w)}+1$ segments of length at most $300w$ (allowing
+empty segments). For any segment of length $b$, there exists a list
+of
+\[
+                         K=2^{98wp}
+\]
+vectors in $[10^4]^b$ such that for every tuple of subsets
+$U_i\subseteq[10^4]$ each of size at least $10^4(4/5)^p$, at least
+one listed vector has its $i$th coordinate in $U_i$ for every $i$.
+Indeed, a uniformly random vector covers a fixed tuple with
+probability at least $(4/5)^{pb}\ge2^{-97wp}$ (since
+$5^{300}\le 2^{97}4^{300}$), so a union bound over all choices of
+subsets bounds the probability that $K$ independent random draws miss
+some tuple by
+\[
+                  2^{10000b}\exp(-2^{wp})<1 .
+\]
+This inequality holds because $10000b\le 3000000w\le2^w$. Associating
+each name $v$ with its index set $\{j:v\in I_j\}$, the resulting list
+yields $K$ rectangles covering the segment.
+
+\paragraph{Combining segments via line sharing.}
+Consider a closed region obtained from $D_0$ by restricting each
+already-processed initial segment to a listed rectangle. To handle
+the next segment, we first recursively handle the restriction of this
+region to each of the segment's listed rectangles once; every such
+restriction is closed by Lemma~\ref{lem:closed}, leaving us with $K$
+reusable derived lines (whose union need not itself be closed).
+
+We now apply \eqref{eq:unary} iteratively across the positions of the
+next segment, branching at each position on its exact membership
+pattern among the $10^4$ sets (at most $2^{10000}$ cases per
+position). In each nonempty terminal case, pick a representative
+assignment together with a listed vector covering its pattern; the
+entire terminal case lies inside the corresponding rectangle and can
+therefore cite the already-derived continuation line at no extra
+cost. This sharing allows exponentially many pattern combinations to
+reuse a single continuation. Given the precomputed continuations, the
+combining cost for $b$ positions satisfies
+\[
+       U_0=0,\qquad U_{b+1}\le 2\cdot2^{10000}(U_b+1)+1,
+       \qquad U_b\le2^{10002 b}-1.
+\]
+In particular, this combining overhead is bounded by the absolute
+constant $H=2^{10002(300w+1)}$.
+
+With $l$ segments remaining, the additional node count is therefore
+at most $F_l$, defined by $F_0=3\binom k2$ and $F_{l+1}=KF_l+H$,
+which yields
+\[
+    F_s\le K^s(F_0+sH)=2^{.98pm+o(m)}.
+\]
+This recurrence directly reflects the derivation order: all $K$
+continuations for a segment are constructed once before any branch
+cites them, while the stored input groups remain shared throughout
+the entire refutation.
+\end{proof}
+
+\subsection{Selecting the centers and budgeting the search}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Work on the intersection of the events of Lemma~\ref{lem:rows} and
+Proposition~\ref{prop:mass}, where the latter ensures unsatisfiability
+together with $2^{32}u>m^2N^2$ outside an event of probability at most
+$4/N$. After constructing the stored input groups in
+\eqref{eq:prefix}, branch on the two selector values $y=c$.
+
+The branching rule balances continuation cost against candidate list
+size: well-interpolating centers permit cheap continuations and can be
+enumerated over all vertices, whereas more expensive continuations are
+invoked only on short lists of exceptional names. Scan the $r$
+positions of $R$ in a fixed order, applying \eqref{eq:unary} at each
+position to split its name into three cases:
+\begin{enumerate}
+\item If the name is not exceptional at level $.81$, enumerate it
+among at most $N$ choices and invoke Lemma~\ref{lem:rectangle-cost}
+with this single center and $p=1$.
+\item If the name is exceptional at $.81$ but not at $.65$, enumerate
+it among at most $2^{2r+\floor{r/100}}$ choices and invoke the lemma
+with this single center and $p=2$.
+\item If the name is exceptional at $.65$, record only that membership
+and advance to the next position. Only when all $r$ positions fall
+into this third branch do we enumerate all their names---at most
+$2^{r+\floor{r/100}}$ possibilities per position---and take all $r$
+positions as centers. If any names repeat then $S$ is empty, and
+otherwise $|S|\le 2^{m-r+2}$ by Lemma~\ref{lem:rows}; in either case
+the common neighborhood has rank density at least $.81$, so we invoke
+the lemma with $p=1$.
+\end{enumerate}
+Each name enumeration uses \eqref{eq:unary} again. Once a single
+center or full tuple of centers has been fixed, the derived line for
+the corresponding region $D_0$ covers the current branch even if
+earlier case splits imposed additional constraints; in particular,
+stopping at a single center avoids enumerating any previously
+encountered exceptional positions.
+
+The overhead from binary joins and partitioning into two
+interpolation sets multiplies the total continuation cost by a factor
+of at most $2^{O(r)}\operatorname{poly}(m)$: every path performs at
+most $2r+1$ successive case splits, and in \eqref{eq:unary} the cost
+plus one satisfies $2\sum_j(f_j+1)+2\le4\sum_j(f_j+1)$ for any
+nonempty list of cases (omitting empty regions). Prior to this factor,
+the three cases contribute at most
+\[
+\begin{array}{ll}
+ rN\,2^{.98m+o(m)} & =2^{1.98m+o(m)},\\
+ r2^{2r+\floor{r/100}}\,2^{1.96m+o(m)}
+    & =2^{1.96m+o(m)},\\
+ 2^{r(r+\floor{r/100})}\,2^{.98m+o(m)}
+    & \le2^{1.99m+o(m)}.
+\end{array}
+\]
+Summing both selector branches and their final join therefore requires
+at most $N^2-1$ additional nodes for all sufficiently large $m$.
+Together with the stored groups in \eqref{eq:prefix}, the total size
+is at most $2u-1+8mrN^2$. The matching lower bound follows from
+Proposition~\ref{prop:baseline}, and dividing by $2u-1\ge u$ yields
+the stated relative excess.
+\end{proof}

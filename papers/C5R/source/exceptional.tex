@@ -1,0 +1,81 @@
+\section{Which pairs to expose}\label{sec:expose}
+
+We test small vertex sets twice. The first test identifies sets
+from which we delete a vertex. On the surviving vertices, the
+second test identifies sets whose free pairs we color in advance.
+
+Call a set $J$ of size $1\le j\le K$ \emph{forbidden} if
+\begin{equation}\label{eq:forbid}
+                L(J)>n^{j-1}B^{1/4}t^{20rj}.
+\end{equation}
+Combining Lemma~\ref{lem:weight}, \eqref{eq:proj}, and Markov's
+inequality, the expected number of forbidden sets is at most
+\[
+   nB^{-1/4}2^{O(r\log^2t)}
+          \sum_{j=1}^{K} t^{-(20r-1)j}/j! .
+\]
+For sufficiently large $A$, there are at most $n B^{-1/16}$
+forbidden sets with probability tending to one. We delete the first
+vertex of every forbidden set. Among the surviving vertices, a set
+of size between $2$ and $K$ that violates~\eqref{eq:ordinaryJ} is
+called a \emph{witness}; we expose every surviving free pair
+contained in at least one witness, and then color all exposed pairs
+independently and uniformly with red and blue.
+
+Because a witness exposing a pair inside a fixed $t$-set $S$ may
+include vertices outside $S$, bounding the number of exposed pairs
+requires controlling how much $L$ can grow when additional labels
+are prescribed. The next lemma bounds this growth in terms of the
+resulting increase in total nullity.
+
+\begin{lemma}[Extending a prescription]\label{lem:orbit}
+Suppose $J,Y$ are disjoint sets of sizes $j,y$ with $j+y\le K$.
+Put $d=g(J\cup Y)-g(J)$. Then
+\[
+        L(J\cup Y)\le 2^{hd+O(ry(j+y))} L(J) .
+\]
+\end{lemma}
+
+\begin{proof}
+Within each layer, transforming all rows by an invertible linear
+map and all columns by its inverse transpose preserves both $W$ and
+the distribution of a fresh label. We therefore lower-bound the
+probability that fresh labels on $Y$ fall in the orbit of the given
+extension under such transformations fixing the labels on $J$.
+
+Work in a single layer. Choose bases among the old rows and old
+columns, and extend each by a subset of the new vectors, letting
+$p',q'$ be the respective numbers of vectors added. Select the $p'$
+new basis rows sequentially so that each has the prescribed inner
+products against the old column basis and lies outside the span of
+the rows chosen so far; each step offers at least
+$2^{h-j}-2^{j+y}\ge2^{h-j-1}$ choices. Next, select the $q'$ new
+basis columns sequentially with the prescribed inner products
+against the full row basis and outside the existing column span,
+leaving at least $2^{h-j-y-1}$ choices at each step. Finally, define
+all remaining new vectors via the original linear-combination
+coefficients in these bases. By construction, the resulting vectors
+reproduce all original pairings and linear relations, including the
+diagonal conditions.
+
+To verify that every such configuration lies in the orbit, identify
+the original and new row spans via the chosen bases. The evaluation
+maps from the ambient space to coordinate space induced by the
+respective column bases are both surjective and agree under this
+identification. We first extend the identification to the sum of
+each row span and its corresponding kernel by matching bases of the
+kernels modulo their intersections with the row spans. Lifting a
+common complementary basis of the target space modulo the image of
+the row span in each space and matching the lifts then extends the
+identification to an invertible linear map intertwining the two
+evaluations, as required.
+
+Distinct choices of basis vectors yield distinct label tuples,
+while each layer admits at most $2^{2hy}$ valid label tuples on the
+new vertices. Dividing by this upper bound, multiplying across
+layers, and using $\sum(2y-p'-q')=d$ shows that the orbit has
+probability at least $2^{-hd-O(ry(j+y))}$. In a placement attaining
+$L(J\cup Y)$, every point in this orbit yields the same conditional
+expectation over the remaining slots; averaging over $Y$ and using
+nonnegativity completes the proof.
+\end{proof}

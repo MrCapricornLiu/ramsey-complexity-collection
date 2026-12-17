@@ -1,0 +1,96 @@
+\section{Conditioning on part of a tuple}\label{sec:rank}
+
+When a new set in a list overlaps vertices whose labels have already
+been revealed, those prescribed labels can substantially increase
+the probability that the set avoids an ordered layer. As we now
+show, the relevant parameters are the row ranks to the left of each
+unprescribed vertex and the column ranks to its right.
+
+For a set $J$ of labeled positions in a single layer, define its row
+and column nullities by
+\[
+ \nu_u(J)=|J|-\operatorname{rk}(u_i:i\in J),
+ \qquad
+ \nu_w(J)=|J|-\operatorname{rk}(w_i:i\in J).
+\]
+Equipping $J$ with the inherited order, we define
+\begin{equation}\label{eq:cut}
+ z(J)=\max_{P\text{ a prefix of }J}
+                 \big(\nu_u(P)+\nu_w(J\bs P)\big),
+ \qquad q(J)=|J|-z(J).
+\end{equation}
+Both the empty and full prefixes are included. Equivalently, the
+minimum over all cuts in $J$ of the sum of the prefix row rank and
+the suffix column rank equals $q(J)$. Observe that $z$ is increasing
+under inclusion, since any cut extends to a larger set and each
+nullity is monotone increasing.
+
+Now prescribe labels on a subset $J$ of $k$ slots in an ordered
+$t$-tuple, while keeping independent uniform labels on the remaining
+$m=t-k$ slots. Let $I_1$ denote the event that the entire tuple is
+free in one layer, where conditioning on $J$ refers to fixing its
+labels.
+
+\begin{lemma}[Conditional count]\label{lem:conditional}
+With $k=|J|$, $m=t-k$, and $h=t-1$ as above, for any $0\le q\le q(J)$,
+\[
+ \Pr(I_1\mid J)
+ \le (1-2^{-h})^{-m}\sum_{b=0}^m \binom mb\,
+  2^{-\binom{m-b}2-(m-b)q-b(h-k-1)} .
+\]
+In particular
+\begin{align}
+ \log\big(2^C\Pr(I_1\mid J)\big)
+      &\le t z(J)+O(k^2+\log^2 t),\label{eq:smallcond}\\
+ \log\big(2^C\Pr(I_1\mid J)\big)
+      &\le (k-2)t-\tfrac12 k^2+\tfrac32 k+O(\log^2 t)
+                    &&\text{if }q(J)\ge 2.\label{eq:threecond}
+\end{align}
+Use $\log 0=-\infty$ in these estimates.
+\end{lemma}
+
+\begin{proof}
+Reveal the slots outside $J$ from left to right; call these the
+unprescribed slots. At the $j$th unprescribed slot, let $P,Q$ denote
+the prescribed slots preceding and following it, respectively, let
+$d$ be the rank of all rows appearing before this step, and let $f$
+be the rank of the columns on $Q$. We say that a \emph{stall} occurs
+if the new row lies in the span of the previously revealed
+unprescribed rows together with \emph{all} prescribed rows. If $s$
+stalls have already occurred, then the remaining $j-1-s$
+unprescribed rows are linearly independent modulo the prescribed
+rows, and hence
+\[
+             d+f\ge j-1-s+q .
+\]
+For a growth step that preserves freedom, the new row must pair to
+one with every later prescribed column, leaving at most $2^{h-f}$
+choices; its pairing with the new column must also equal one
+independently of the $d$ linear constraints imposed by earlier rows
+on that column, leaving at most $2^{h-d-1}$ column choices. Thus a successful growth
+step occurs with probability at most $2^{-d-f}/(1-2^{-h})$. At a
+stall, there are at most $2^{d+k}$ choices for the new row and at
+most $2^{h-d}$ choices for the new column, giving a probability of
+at most $2^{k+1-h}/(1-2^{-h})$. Along any pattern containing $b$
+stalls, the quantity $j-1-s$ at the growth steps runs through
+$0,\ldots,m-b-1$. Multiplying the step bounds for a fixed pattern
+and summing over all $\binom mb$ choices of stall locations
+establishes the first inequality.
+
+Since $h-k-1=m-2$, the exponent of the summand simplifies to
+\[
+ \binom{m-b}2+(m-b)q+b(m-2)
+     =\binom m2+mq+\tfrac12 b^2-(q+\tfrac32)b .
+\]
+Bounding $\binom mb\le t^b$ and completing the square shows that,
+relative to $2^{-\binom m2-mq}$, the sum incurs an additional
+logarithmic factor of at most $O(q^2+\log^2t)$. Substituting
+$q=k-z(J)$ and $q=2$ yields the two stated bounds.
+\end{proof}
+
+The second estimate will drive the single-layer argument: any pair
+whose endpoints have distinct rows and distinct columns guarantees
+$q(J)\ge2$ for every set $J$ containing that pair, because two
+distinct nonzero binary vectors are linearly independent and any cut
+separating the pair contributes at least one dimension from each
+side.

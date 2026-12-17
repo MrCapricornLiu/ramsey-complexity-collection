@@ -1,0 +1,45 @@
+multicolourClean inputs 81 source.sha256 79a1eafe68bae9259db7ec1ef8cca3bb0ed5e4cc7ec848cdb54a35a798f7004a
+Exact type checks passed for 4 theorem-goal pairs.
+Audited 77 local modules, 1216 distinct declarations, 1232 module entries.
+Closed named targets use 1053 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 45 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 12), ('def', 240), ('ind', 12), ('rec', 12), ('thm', 940)]
+Thu Dec 17 04:46:22 UTC 2026
+Exporting all 1216 distinct local names and dependencies.
+Exit 0. Seconds 43.00. Max RSS 6834204 KiB.
+06ee3d3f1a91a031efdee90bd052238b76905a48b934e988f158d6ae46301b48  <B>/complete.ndjson
+  4365637 233928643 <B>/complete.ndjson
+06ee3d3f1a91a031efdee90bd052238b76905a48b934e988f158d6ae46301b48 4365637 rows, 38121 declared names.
+No partial or unsafe definition in the export.
+Present: all 1216 requested, 1216 local names of 1216.
+Local kinds: [('ctor', 12), ('def', 240), ('ind', 12), ('rec', 12), ('thm', 940)]
+Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Rejected dropped theorem, different kind and added axiom.
+Exit 0. Seconds 23.40. Max RSS 6687052 KiB.
+00a541b22e48ac68e12355fd77502999c5fb32c0f4c44b84a3c70e3ab013eb24  <B>/negative.ndjson
+error: Challenge and solution theorem statement do not match: 'Ramsey.Triangular.result'
+Command exited with non-zero status 1
+Exit 1. Seconds 21.25. Max RSS 466908 KiB.
+The comparator rejected the extra hypothesis.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 36399 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 36402 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 36402 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice
+Exit 0. Seconds 589.50. Max RSS 467216 KiB.
+Thu Dec 17 04:57:46 UTC 2026
+Completed all without modifying the sources.

@@ -1,0 +1,58 @@
+\section{Detection on a random multipartite graph}\label{sec:detect}
+
+Fix integers $n$ and $r$ satisfying $1\le r\le(\log_2 n)/4096$, and
+consider a random multipartite graph consisting of $r$ left parts
+and $r$ right parts, each containing $n$ vertices identified with
+$[n]$, in which edges between vertices in distinct parts are
+present independently with probability one-half. A \emph{test} of
+dimension $d$ assigns a table $T_{ij}:[n]^2\to\B^d$ to each pair of
+a left part $i$ and a right part $j$, subject to the requirement
+that entries vanish on edges. We call a test \emph{detecting} if,
+for all transversals $x,y\in[n]^r$ forming cliques on the left and
+right sides respectively,
+\[
+       \sum_{i,j} T_{ij}(x_i,y_j)=0
+          \quad\Longleftrightarrow\quad
+       \text{all cross pairs are edges}.
+\]
+Because entries on edges vanish, only the forward implication
+imposes a nontrivial condition. In the covering-dimension
+formulation, the rows of the matrix are the indicators of
+individual missing cross pairs and the columns correspond to
+transversals forming cliques on both sides with at least one cross
+pair missing; each coordinate of a test is a linear combination of
+the rows, and restricting to columns with a missing cross pair
+simply excludes the automatically zero columns.
+
+Given subsets $A,B\subseteq[r]$ of left and right parts and a
+subset $E\subseteq A\times B$ of cross positions, the
+\emph{pattern} $(A,B,E)$ is the collection of tuples on these parts
+that form cliques within each side and miss precisely the cross
+pairs in $E$. Whenever we sample from a pattern, the distribution
+is uniform over its tuples.
+
+\begin{theorem}\label{thm:detect}
+As $n\to\infty$, with probability $1-o(1)$ the least dimension of a
+detecting test is $r^2$, every pattern $(A,B,E)$ is nonempty, and for
+every detecting test and every pattern $(A,B,E)$ the fraction of
+tuples $(x,y)$ in the pattern for which
+\[
+                   \big(T_{ij}(x_i,y_j)\big)_{(i,j)\in E}
+\]
+is linearly dependent is $o(1)$. All errors tend to zero uniformly
+in the stated range of $r$, and a test may depend on the graph.
+\end{theorem}
+
+The upper bound is immediate, as one may reserve a separate
+coordinate for each pair of opposite parts, while the lower bound
+follows from the second assertion applied to the full pattern in
+which all $r^2$ cross pairs are missing. The fraction of dependent
+tuples is computed separately within each pattern, with the empty
+family of vectors regarded as linearly independent.
+
+To establish the second assertion, we average characters of the
+vector sum; expanding this average produces terms weighted by
+random edge signs, which we control uniformly by an estimate on
+matchings even when the test itself depends on the graph.
+Throughout, all logarithms used for entropy are binary, while $\ln$
+denotes the natural logarithm.

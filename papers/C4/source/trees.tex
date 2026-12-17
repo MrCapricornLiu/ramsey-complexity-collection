@@ -1,0 +1,158 @@
+\section{Two constructions without sharing}\label{sec:trees}
+
+Even without line sharing, decision trees remain small well below the
+local degree threshold, while above that threshold one can match the
+optimal leading constant by building on a minimum cover. We present
+both constructions in this section.
+
+\subsection{Partitioning each half of a name}
+
+\begin{proposition}\label{prop:celltree}
+For $m\ge4$, let $t\ge0$ be an integer with $t+2\le\floor{m/2}$.
+Every unsatisfiable instance has a decision tree at degree $m-t$
+with at most $2CB^k$ leaves, where
+\[
+ B=\prod_{i=1}^2\ceil{\frac{2^{n_i}}{D(n_i,h)}},\qquad
+ n_1=\floor{m/2},\quad n_2=\ceil{m/2},\quad
+ h=\floor{(m-t)/4}.
+\]
+In particular the number of nodes is $2^{O(m+t^2)}$ uniformly
+in this range.
+\end{proposition}
+\begin{proof}
+Split each vertex name into its two halves and apply
+Lemma~\ref{lem:cover} to partition each half into interpolation sets
+at degree $h$. Begin by querying the selector $y$ and identifying, for
+every position, which class contains each half of its name by testing
+class membership sequentially; each membership predicate depends on
+at most $n_i\le m-t$ bits, and this initial phase produces at most
+$2B^k$ outcomes.
+
+Once all classes are fixed, scan the violating pairs compatible with
+the selector in a fixed order. On the resulting product of four
+interpolation sets, each pair indicator factors as a product of four
+interpolated point indicators of degree at most $h$ and therefore
+extends to a polynomial of degree at most $4h\le m-t$. Stopping at
+the first hit identifies the violated clause, contributing at most
+$C$ reachable leaves per outcome of the initial phase.
+
+To estimate the number of classes, set $n=n_i$ and $j=\floor{n/2}$.
+When $4t+14>m$, the trivial bound $B\le 2^m$ already suffices because
+$m^2=O(m+t^2)$. Otherwise let $l=j-h\ge0$, which satisfies
+$4l\le t+4$ and $h+1-l\ge0$. Compare each term of
+$\sum_{i=h+1}^j\binom ni$ with the term $l$ positions to its left.
+Across every unit step from $i$ to $i+1$ in these comparisons, we
+have $m\le8(i+1)$ and $n\le2i+t+4$, because the smallest index
+encountered is $h+1-l$, where $h\ge(m-t-3)/4$ and $l\le(t+4)/4$.
+Each single step therefore multiplies a binomial coefficient by at
+most $\exp(8(t+4)/m)$. Since the shifted sum is bounded by $D(n,h)$,
+we obtain
+\[
+   2^n\le 2D(n,j)\le 4\exp(8l(t+4)/m)D(n,h).
+\]
+This inequality remains valid when $l=0$, yielding
+$\log B=O(1+t^2/m)$ and completing the proof.
+\end{proof}
+
+Combining half-name interpolation with a binomial tail bound thus
+produces polynomial-size decision trees well below the pointwise
+certificate window. Enumerating tuples of classes still incurs a factor
+exponential in $m$. The rectangle covers and shared continuations
+in Section~\ref{sec:dag} let us achieve a vanishing relative excess
+at degree $A$.
+
+\subsection{Repairing a minimum cover above the window}
+
+\begin{proposition}\label{prop:near}
+For all sufficiently large $m$, with probability at least $1-4/N$,
+simultaneously for every labeling and every integer
+$L+2\le t<m$, there is a degree-$(m+t)$ decision tree with at most
+\[
+               u+4C\,\frac{\sqrt m}{t}\exp(-t^2/m)
+\]
+leaves. In particular if $t/\sqrt m\to\infty$, the minimum node
+count of a partitioning tree at this degree is
+$(1+o(1))(2u-1)$ with high probability.
+\end{proposition}
+\begin{proof}
+Exclude satisfiable instances via \eqref{eq:first}, impose the
+pseudorandomness test of Lemma~\ref{lem:rectangle} for both colors,
+and require the two-color condition of Lemma~\ref{lem:rich} across
+all labelings. These events fail with total probability at most
+$1/N+2/N+1/N$ and, by Appendix~\ref{sec:mass}, guarantee
+$2^{32}u>m^2N^2$. Fix any $t$ in the stated range and set $a=m+t$ and
+$h=m-t\ge1$, so that the two-color condition holds through degree $h$.
+
+Our strategy is to augment a minimum cover with a small number of
+extra cylinders so that every original cylinder belongs to a union
+admitting a low-degree indicator, obtained from linear dependencies
+among evaluation functionals.
+
+On $Z=X^2$, let $O$ denote the off-diagonal pairs and set
+$V_j=\cV_j(2m)$. For any position pair, a binary combination of
+violating cylinders with coefficient function $b$ takes the form
+\[
+     H_b(z,y)=b(z)\one_{B_0}(z)+yb(z)\one_O(z).
+\]
+This expression assigns every collision the same coefficient in both
+selector branches. To each pair $z$, associate the linear functional
+\[
+ p_z(\alpha,\beta)=
+       \one_{B_0}(z)\alpha(z)+\one_O(z)\beta(z)
+                \quad\text{on }V_{h-1}\times V_h .
+\]
+Whenever $\sum_z b(z)p_z=0$, evaluating on each coordinate separately
+and invoking \eqref{eq:dual} yields degree bounds of at most $a$ and
+$a-1$ for the coefficients of $1$ and $y$ in $H_b$, respectively.
+
+We claim that every column $p_z$ lies in the linear span of the
+remaining columns. Indeed, suppose $(\alpha,\beta)$ annihilates every
+column except possibly $p_z$. Then $\beta$ vanishes on all
+off-diagonal nonedges and $\alpha+\beta$ vanishes on all off-diagonal
+edges, each with at most one exception at $z$. Consequently, at least
+one color has no exception at all, forcing its corresponding
+polynomial to vanish identically by the two-color condition; the
+other polynomial therefore equals $\alpha$. Multiplying $\alpha$ by
+any affine form vanishing at $z$ yields a polynomial of degree at
+most $h$ that vanishes on an entire off-diagonal color and is thus
+identically zero. Hence $\alpha$ can be supported only at $z$, which
+forces $\alpha=0$ as well, establishing the claim by duality.
+
+Now fix a position pair and let $U$ be the set of ordered pairs
+selected by a minimum cover. Choose a subset of columns from $Z\bs U$
+forming a basis for the span of that complement, indexed by $E$. For
+each $z\in U$, express $p_z$ as a linear combination of the remaining
+columns and expand all terms outside $U$ in this basis, producing a
+linear dependence supported on $U\cup E$ with coefficient one at $z$.
+The corresponding test $H_b$ has degree at most $a$, detects the
+entire original cylinder at $z$, and has support equal to a disjoint
+union of cylinders from the enlarged cover on that position pair.
+
+Build the decision tree by querying these tests in a fixed order and,
+upon the first hit, reading both endpoint names to identify the
+violated clause. Because the tests detect every original cylinder,
+every assignment hits some test. After pruning unreachable branches,
+each clause can be output at most once: every test on its position pair
+either contains its entire cylinder or is disjoint from it, and the
+two endpoint names determine all remaining answers after a hit. Thus
+the pruned tree has at most $u$ leaves from the original cover plus
+the number of added columns.
+
+Each position pair contributes at most $2D(2m,h)$ additional clauses.
+Setting $B_j=\binom{2m}j$, the identity $jB_j=(2m-j+1)B_{j-1}$ gives
+\[
+ 2t\sum_{j=0}^h B_j\le\sum_{j=0}^h2(m-j)B_j
+        =(2m-h)B_h\le2mB_h .
+\]
+The central binomial coefficient satisfies $B_m\sqrt{m+1}\le4^m$ by
+induction on $m$. Setting $x=(2j+1)/(m+1/2)$ and differentiating
+the logarithm of the ratio gives
+$B_{m-j-1}/B_{m-j}=(2-x)/(2+x)\le e^{-x}$ for all $0\le j<t$, whence
+multiplying over this range yields
+\[
+ B_h\le B_m\exp(-t^2/(m+1/2))\le 2B_m\exp(-t^2/m).
+\]
+Summing over all position pairs proves the leaf bound. Finally, since
+$C/u$ is bounded on this event, the relative node estimate follows
+from Proposition~\ref{prop:baseline}.
+\end{proof}

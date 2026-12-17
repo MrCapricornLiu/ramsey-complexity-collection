@@ -1,0 +1,24 @@
+import Ramsey
+#print axioms Ramsey.CellTree.result
+#print axioms Ramsey.CellTree.finite_result
+#print axioms Ramsey.CellBasis.result
+#print axioms Ramsey.CellRate.result
+#print axioms Ramsey.CellBasis.exact_partition
+#print axioms Ramsey.CellBasis.Separates.pieces_le
+#print axioms Ramsey.CellBasis.Hall.representatives
+#print axioms Ramsey.CellBasis.colour_exists
+#print axioms Ramsey.CellBasis.independent_on_ball
+#print axioms Ramsey.CellBasis.candidate_hall
+#print axioms Ramsey.CellBasis.interpolate
+#print axioms Ramsey.CellRate.estimate
+#print axioms Ramsey.CellRate.small
+#print axioms Ramsey.CellRate.pieces_power
+#print axioms Ramsey.CellTree.inside
+#print axioms Ramsey.CellTree.all_of_card
+#print axioms Ramsey.CellTree.refine_labels
+#print axioms Ramsey.CellTree.scan_inputs
+#print axioms Ramsey.CellTree.combine
+#print axioms Ramsey.CellTree.tagged
+#print axioms Ramsey.CellTree.assemble
+#print axioms Ramsey.CellTree.limit
+#print axioms Ramsey.Local.Tree.clauseTree

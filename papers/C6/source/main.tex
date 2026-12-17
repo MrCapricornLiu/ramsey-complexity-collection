@@ -1,0 +1,106 @@
+% Use pdfLaTeX and BibTeX. Repeat pdfLaTeX until the references stabilize.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Algebraic Proofs of Clique under Graph-Dependent Encodings},
+            pdfauthor={Chenghao Liu},
+            bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bs}{\setminus}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cube}[1]{\{0,1\}^{#1}}
+
+\title{Algebraic Proofs of Clique\\under Graph-Dependent Encodings}
+\author{Chenghao Liu\thanks{Peking University,
+  \href{mailto:chliu@stu.pku.edu.cn}{\texttt{chliu@stu.pku.edu.cn}}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G\sim G(N,1/2)$ be a random graph on $N=2^m$ vertices. To encode a
+clique of size $3m$, equip each clique position with its own
+representation of the vertices by $O(m)$ scalar features, where both the
+underlying field and all feature maps may be chosen after
+seeing $G$. We prove that with high probability, simultaneously over
+every such field and encoding, every polynomial calculus refutation uses
+a multiplication operand of degree $\Omega(m^2)$, even when the proof is
+granted every input polynomial whose evaluation depends on at most two
+positions and vanishes on all legal vertex choices for those positions.
+
+More generally, we lower-bound the size of any common dictionary of
+products of one-row functions whose span contains all multiplication
+operands. For every fixed $0<\eps\le1$ there is a constant $\tau>0$
+such that the dictionary needs $2^{\Omega_\eps(m^2)}$ entries under the following
+condition. In each product, a row factor may differ from an element
+of its prescribed row space of dimension at most $N^\tau$ at up
+to $N^{1-\eps}$ vertices. Fewer than $\ceil{3\tau m}$ rows per
+product may violate this condition. Over fields of bounded order, we further
+consider two-premise semantic proofs whose lines are linear combinations
+of common-zero indicators of bounded-degree tests. Under the same budget
+of $O(m)$ features per row, every refutation requires $2^{\Omega(m^2)}$
+distinct indicators, yielding the same exponential node lower bound for
+semantic resolution over bounded-degree polynomial equations.
+
+All of these lower bounds hold simultaneously with unrestricted reuse of
+lines, an optional linear vertex order, arbitrary edge additions, and up
+to $N^{2-\eps}$ edge deletions for the same fixed $\eps$, whenever a
+refutation exists. To handle graph-dependent row spaces, we construct an
+adapted multipartite grid by counting matrix rank patterns across all
+fields and applying a double-sampling exchange argument. For semantic
+proofs, we estimate the dimension surviving in a local-consequence
+quotient via a geometrically weighted sum across degrees.
+\end{abstract}
+
+\input{introduction}
+\input{statements}
+\input{detection}
+\input{uniform}
+\input{operands}
+\input{weighted}
+\input{grid}
+\input{binary}
+\input{limits}
+\input{contributions}
+
+\bibliographystyle{plain}
+\pdfbookmark[1]{References}{references}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{obstruction}
+\input{sparse}
+\input{verification}
+\end{document}

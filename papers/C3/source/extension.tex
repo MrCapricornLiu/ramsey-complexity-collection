@@ -1,0 +1,248 @@
+\section{Extensions beyond the heavy positions}\label{sec:extension}
+
+Lemma~\ref{lem:janson} produces a single heavy tuple. To convert it
+into a large number of full solutions, we restrict the decoded family
+to heavy tuples admitting many valid extensions, which requires
+checking two things: enough probability mass must survive to apply
+Lemma~\ref{lem:projectionlaw}, and the auxiliary information describing
+the extensions must fit within the record-length budget. Throughout
+this section we continue to assume~\eqref{eq:capacity} and retain the
+parameters of~\eqref{eq:parameters}.
+
+\subsection{Sampling the middle positions}
+
+For each good seed from Lemma~\ref{lem:partition}, we first sample the
+heavy positions via the preceding procedure and then draw the middle
+positions in an arbitrary fixed order. Initialize each middle position
+with the uniform probability measure on its $Q$-element sublist, and
+after every heavy or middle draw update all remaining middle measures
+according to Lemma~\ref{lem:clip} with
+\[
+                   N=Q,\quad U=n^{c/4}/Q,\quad
+                   a_{\rm clip}=c/4 .
+\]
+Here $a_{\rm clip}$ plays the role of the parameter $a$ in that lemma,
+and we use the same compensating sets $M_{ij}$ supplied by the graph
+event. Heavy draws continue to follow the heavy sampling law, while
+each middle position is sampled from its current middle measure
+normalized by its mass.
+
+Abort the process if any middle mass leaves $[1/2,2]$. Prior to
+stopping, every normalized middle law has maximum atom at most
+$2n^{c/4}/Q\le n^{-1+c}$, so we may apply~\eqref{eq:cut} across all
+heavy and middle distributions with $\sigma$ in place of $\lambda$---a
+decisive gain, since $\lambda$ itself may be much smaller than $b$.
+Setting $\rho_0=n^{-\sigma/64}$, we test all middle masses, linear
+integrals as in Lemma~\ref{lem:clip}, and remaining pair integrals on
+$H\cup J$ having at least one middle endpoint, prior to clipping or
+normalization. For tests involving an unsampled heavy position, we use
+its current probability distribution and its raw update under $V$,
+which obeys the same cut estimate because $V$ equals either $W$ or one
+on any given pair. By Lemma~\ref{lem:clip} and a union bound, the probability that any
+of these step errors exceeds $\rho_0$ is at most
+$O(n^{6b}n^{-\sigma/8}/\rho_0)=o(1)$. Aborting at the first such error
+ensures that the bounds entering each draw rely solely on tests passed
+at earlier steps.
+
+At the step of drawing $i$, integrate $R_{ij}$ against
+$\pi_i\otimes\mu_j$ when $i$ is heavy and against $\mu_i\otimes\mu_j$
+when $i$ is middle, for any later middle position $j$ (taking middle
+measures before normalization). This integral is bounded by
+\begin{equation}\label{eq:currentdensity}
+   a'_{ij}+n^{2b}\rho_0+\ind{i\in H}O(h\rho).
+\end{equation}
+Here $a'_{ij}$ refers to the heavy lists after the initial trimming,
+and clipping can only lower the integral; when $i\in H$, its
+probability law has undergone at most $h$ prior updates, each differing
+from the raw update by $O(\rho)$ due to trimming and normalization.
+Crucially, for a given $j$ only the $h$ heavy positions contribute this
+final error term, even though the middle set may be vastly larger.
+
+Now accumulate the increments $Y_{ij}$ from~\eqref{eq:clip} for this
+same position $j$ up through the last attempted draw before any stop,
+setting subsequent increments to zero. Because normalizing the draw
+distribution divides by a mass of at least $1/2$, the conditional
+means of these increments sum to at most
+\[
+        4\sum_{i\in H\cup J}a'_{ij}
+             + O(n^{4b}\rho_0+n^{2b}n^{-\sigma/8}+h^2\rho).
+\]
+By~\eqref{eq:middle}, this bound is at most $400rm+o(1)$ for every
+middle position and at most five for all but $O(m^2)$ of them. For any
+adapted sequence of increments in $[0,4]$ whose conditional means sum
+to at most $v$, the chord bound~\eqref{eq:chord} bounds the upper tail
+at $t>v$ by $(ev/t)^{t/4}$. Choosing $t=cm/16$, for the $O(m^2)$
+exceptional middle positions this probability is exponentially small in
+$m$---since $v/t\le6400r/c+o(1)=0.0064+o(1)$ for $r=c/10^6$---and
+decays as $\exp(-\Omega_c(m\ln m))$ elsewhere, easily surviving a union
+bound over all $n^{2b}$ middle positions. Outside mass $o(1)$, every running sum therefore stays below $t$. On all such
+paths (including at the step where the mass test is checked), every
+middle mass is at most $1+n^{2b}\rho_0$, and~\eqref{eq:clip} yields
+\[
+               E_j\le 1/m+2n^{2b}\rho_0+c/16<c/8 .
+\]
+This forces every middle mass to remain strictly above $1/2$, so the
+middle-sampling phase loses only $o(1)$ additional probability mass.
+Every tuple surviving to this point avoids all forbidden pairs among
+its coordinates except possibly across reserved heavy pairs.
+
+\subsection{Available labels at the light positions}
+
+Restrict attention to the subprobability law on paths whose heavy
+prefix is good and whose middle draws succeed. For any fixed integer
+$t$ and any prescribed labels on $t$ distinct positions in $H\cup J$,
+the total mass of paths realizing those labels is at most
+\begin{equation}\label{eq:fixed}
+                         C_t n^{-(1-c)t}.
+\end{equation}
+Indeed, the bound on the heavy coordinates follows from
+Lemma~\ref{lem:projectionlaw},~\eqref{eq:short}, and~\eqref{eq:subsizes}
+because $\lambda<c$, while each prescribed middle coordinate
+contributes the conditional atom bound at its draw, and additional
+acceptance tests can only decrease the unnormalized mass.
+
+\begin{lemma}\label{lem:light}
+For some fixed $\alpha>0$, except for further mass $o(1)$, at every
+light position at least $\alpha n$ labels are compatible with the
+entire chosen tuple on $H\cup J$.
+\end{lemma}
+
+\begin{proof}
+We treat individually the handful of heavy or middle rows that delete a
+substantial fraction of a light list, and bound the aggregate effect of
+all remaining rows. Set $t=\ceil{6/b}$ and $v=3^{-t}/(100t)$, and for
+each light position $j$ define $f_{ij}(x_i)=\E_{y\in X_j} R_{ij}(x_i,y)$.
+We first show that after excluding the $t-1$ largest values among
+$(f_{ij}(x_i))_{i\in H\cup J}$ (or all values if fewer exist), the
+remaining sum is at most $v$ outside mass $o(1)$, simultaneously for
+every $j$. Indeed, any violation implies that the sum of products over
+ordered sequences of $t$ distinct indices exceeds $v^t$, as follows by
+summing successively with fewer than $t$ exclusions.
+By~\eqref{eq:fixed}, the integral of this sum is at most
+\[
+             C_t n^{ct}\left(\sum_{i\in H\cup J}a_{ij}\right)^t
+                              \le C_t n^{-(b-c)t}.
+\]
+Summing over all at most $4m^2 n^2$ light positions establishes the
+claim.
+
+Next, form the intersection of the allowed label sets corresponding to
+indices with $f_{ij}\ge v$; on the preceding event there are at most
+$t$ such indices. The first leaves at least $n/3$ labels by the row
+condition. Consider the first index along the intersection whose row
+fails to preserve at least one third of the preceding intersection: at
+that moment the preceding set has size at least $3^{-t}n$, so by the
+reservoir-density bound of Lemma~\ref{lem:repair}, fewer than
+$\ceil{n^{1/4}}$ labels at the newly considered position can trigger a
+failure---even when the injections for different rows are completely
+unrelated.
+
+For any ordered sequence of $s$ indices with $2\le s\le t$, each
+earlier index admits at most $na_{ij}/v$ candidate labels, while once
+the earlier labels are fixed the final index admits at most
+$\ceil{n^{1/4}}$ failing labels and at most $n^{2b}$ choices of index.
+By~\eqref{eq:fixed}, the total failure mass for sequences of this
+length, summed over all light positions, is at most
+\[
+ O_{t,v}\left(n^{-3/4+cs+2b}
+       \sum_{j\in L_0}\left(\sum_{i\in H\cup J}a_{ij}\right)^{s-1}\right)
+                                =o(1).
+\]
+This vanishes because $ct<1/100$, every inner sum is bounded by one,
+and their sum over light positions is $O(m^2)$. Consequently, the
+intersection retains at least $3^{-t}n$ labels, while the remaining
+rows eliminate at most $tvn$ additional labels by the tail bound after
+the $t-1$ largest values. Taking $\alpha=3^{-t}/2$ completes the proof.
+\end{proof}
+
+Now suppose a fixed tuple on the heavy and middle positions leaves at
+least $\alpha n/2$ compatible labels at every light position, and draw
+the light labels independently and uniformly from these surviving sets.
+For each nonempty light pair $ij$, the probability of hitting a
+forbidden entry is at most $4a_{ij}/\alpha^2$; assign this bad event
+the parameter $p_{ij}=8a_{ij}/\alpha^2$ (omitting empty tables). The
+parameters of all other bad events sharing an endpoint sum to at most
+$16n^{-b}/\alpha^2<1/2$, so the asymmetric Lov\'asz local lemma implies
+that all light constraints are simultaneously satisfied with
+probability at least $\prod_{i<j\text{ in }L_0}(1-p_{ij})$. (Indeed,
+the standard induction bounds each conditional failure probability by
+$p_{ij}$ given avoidance of any subset of the remaining events,
+separating events disjoint from $ij$ and paying the reciprocal product
+over those sharing a position.) Because the sum of all parameters is at
+most $4n^{-b}|L_0|/\alpha^2$, the product is at least $2^{-|L_0|}$ for
+sufficiently large $n$, yielding at least
+\begin{equation}\label{eq:lightmany}
+                       (\alpha n/4)^{|L_0|}
+\end{equation}
+valid light completions.
+
+\subsection{Recording many extensions}\label{sec:recordrest}
+
+To certify the existence of many extensions within a short record, we
+store all relevant forbidden entries on the middle sublists explicitly,
+whereas at each light position a small random sample suffices to
+estimate the surviving fraction of compatible labels. Re-index the
+nonisolated positions consecutively so that each position index takes
+$O(\log n)$ bits. Appending to the header~\eqref{eq:head}, we record
+the middle sublists together with every forbidden cell between two
+middle sublists or between a middle sublist and a full heavy list. By
+Lemma~\ref{lem:partition}, there are $O(m^2 nQ)$ such forbidden
+entries; storing the sublists requires $O(n^{1+2b}\log n)$ bits, and
+each recorded entry costs $O(\log n)$ bits.
+
+At each light position, draw $s=\ceil{\sqrt n}$ independent uniform
+label samples with replacement, and for each sample slot record every
+forbidden incidence with a label from a full heavy or middle list by
+storing the light position, sample index, partner position, and partner
+label (the sampled light labels themselves need not be stored, and
+omitted incidences are treated as allowed). The expected number of
+recorded incidences is at most $2m^2ns$. With high probability,
+simultaneously for every light position and every tuple on $H\cup J$,
+the empirical fraction of compatible sampled labels lies within
+$\alpha/8$ of the true compatible fraction, as follows from Hoeffding's
+inequality and a union bound over at most $4m^2 n^2\cdot n^{n^{2b}}$
+queries. We may therefore fix samples achieving this accuracy while
+generating at most $8m^2ns$ recorded incidences. Together with the
+header, fixed-length indices, list lengths, and group data, the
+complete record uses at most $n^{2-\zeta/2}$ bits for sufficiently
+large $n$, since $\zeta<c/100$.
+
+The decoding rule reads only the record and restricts the heavy family
+of Section~\ref{sec:seeds} to those tuples admitting at least
+\begin{equation}\label{eq:many}
+                        n^{(1-c)|J|}/4
+\end{equation}
+compatible middle tuples in the recorded sublists for which every
+empirical light fraction is at least $3\alpha/4$. Whenever the record
+is constructed as above, every such extension is guaranteed to leave a
+true compatible fraction of at least $\alpha/2$ at every light
+position.
+
+Fix any seed satisfying~\eqref{eq:mixed}. After imposing all success
+conditions, including Lemma~\ref{lem:light}, the surviving probability
+mass is at least $3/4$ for sufficiently large $n$. Conditioned on any
+heavy history, each middle tuple receives mass at most $n^{-(1-c)|J|}$
+in the unnormalized continuation process, and every retained middle
+tuple passes the empirical light test. Consequently, any heavy tuple
+violating~\eqref{eq:many} accounts for conditional extension mass at
+most $1/4$, so discarding all such heavy tuples removes at most $1/4$
+of the total mass. Projecting the remaining subprobability onto the
+heavy positions produces a measure dominated by the law on good heavy
+paths with total mass at least $1/2$. By
+Lemmas~\ref{lem:projectionlaw} and~\ref{lem:projections}, the decoded
+family supports a witnessing law for Lemma~\ref{lem:janson}, which
+therefore yields a heavy tuple in the decoded family satisfying every
+reserved sign. Combining its counted middle extensions with the light
+completions from~\eqref{eq:lightmany} produces at least
+\[
+              \tfrac14 n^{(1-c)|J|}(\alpha n/4)^{|L_0|}
+\]
+solutions on the nonisolated positions. Because only a single heavy
+tuple is used, dropping any padded positions leaves the count
+unchanged, and restoring the isolated positions gives at least
+$n^{(k-h_0)/2}/4$ solutions.
+
+This completes the proof that~\eqref{eq:capacity} guarantees the
+desired solution count for every permitted choice of the initial
+measures in Section~\ref{sec:partition}; in particular, any closed
+system must violate the capacity test for every such choice.

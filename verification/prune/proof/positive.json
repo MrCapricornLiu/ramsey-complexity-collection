@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.Prune.result",
+    "Ramsey.Prune.finite_result",
+    "Ramsey.Prune.endpoint",
+    "Ramsey.Prune.consequences",
+    "Ramsey.PruneWeight.result",
+    "Ramsey.PruneRandom.result"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

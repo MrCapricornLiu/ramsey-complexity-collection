@@ -1,0 +1,24 @@
+import Ramsey
+#print axioms Ramsey.TreeProfile.result
+#print axioms Ramsey.TreeUpper.result
+#print axioms Ramsey.Capacity.result
+#print axioms Ramsey.Expansion.result
+#print axioms Ramsey.ExpansionGraph.result
+#print axioms Ramsey.Expansion.board
+#print axioms Ramsey.Palette.Maximum.tradeoff
+#print axioms Ramsey.TreeProfile.small_lower
+#print axioms Ramsey.TreeProfile.OneHot.size
+#print axioms Ramsey.TreeProfile.finish
+#print axioms Ramsey.TreeUpper.by_changes
+#print axioms Ramsey.TreeUpper.prefix_tree_count
+#print axioms Ramsey.TreeUpper.descend
+#print axioms Ramsey.Capacity.support_upper
+#print axioms Ramsey.Capacity.upper
+#print axioms Ramsey.ExpansionEnd.finish
+#print axioms Ramsey.ExpansionEnd.realize
+#print axioms Ramsey.ExpansionEnd.choose_width
+#print axioms Ramsey.ExpansionEnd.baseline
+#print axioms Ramsey.ExpansionGraph.exists_expand
+#print axioms Ramsey.Expansion.collapse_mul
+#print axioms Ramsey.Expansion.collapse_kill
+#print axioms Ramsey.Expansion.weights_exist

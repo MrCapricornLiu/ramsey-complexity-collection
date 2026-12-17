@@ -1,0 +1,45 @@
+actual inputs 39 source.sha256 1dd781e1f15d9dd98052fb968c6e4063e44f567472ebc4408ad4a5d10b7bae02
+Exact type checks passed for 3 theorem-goal pairs.
+Audited 35 local modules, 653 distinct declarations, 656 module entries.
+Closed named targets use 267 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 8 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 36), ('def', 203), ('ind', 12), ('rec', 12), ('thm', 390)]
+Exact type checks passed for 3 theorem-goal pairs.
+Audited 35 local modules, 653 distinct declarations, 656 module entries.
+Closed named targets use 267 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 8 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 36), ('def', 203), ('ind', 12), ('rec', 12), ('thm', 390)]
+Thu Dec 17 04:56:45 UTC 2026
+1dd781e1f15d9dd98052fb968c6e4063e44f567472ebc4408ad4a5d10b7bae02  <A>/formal/source.sha256
+cc9e66b4e6d2b90881dd563f208a00ef6d9bb34f64839d731e2a26118dafaede  <A>/Audit.lean
+b394deaf5d657574a8e15883e3d28f2c6c861ed92a7a801a61a2448c8fb97452  <A>/pairs.tsv
+5ea37e3855902ce29b692adc6e3a3e5ff55b3349ae2fc5bdb3e4ea83f6fc7759  <A>/positive.json
+e791f838541d87093a854cc5bc328d0af3215b46544902269848a12943ba8638  <A>/negative.json
+ba8d2ea849c066fa4120bea92e20077313e8ba9e192450140bfe9256d75b9225  <A>/types.txt
+c8bae62bb300d6cfe54b978cd6e158680602d4122a1b521f78da9fa00c2181b3  <A>/inventory.tsv
+480db9db71e3ac66da57c1e9eda580dd1dad77bf3d0ce5d7aa17d94e84a4aaaa  <A>/signatures.jsonl
+0a810d7866d2686d115250382d1646a563090eed94c7d8c6e2f3c401c89ffe59  <A>/axioms.txt
+27e28d0d7b00a683cd93df4ead978b5c32c03ed44a3e44617a2dfade443325f3  <A>/inspection.txt
+a669bb515b20dce008eb91a2af7948dcff0c2f2cf349a62b070949faf22da7fb  <A>/export-check.txt
+be08259a188e034321594cb53a88b9c157d8c905328fbe1f4a2fdb4f812dab99  <A>/complete.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 30207 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 30210 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 30210 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit 0. Seconds 572.21. Max RSS 492280 KiB.
+Thu Dec 17 05:06:33 UTC 2026
+Both builds agree.

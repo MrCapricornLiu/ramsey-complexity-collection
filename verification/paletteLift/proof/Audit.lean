@@ -1,0 +1,27 @@
+import Ramsey
+#print axioms Ramsey.CliqueScale.result
+#print axioms Ramsey.CliqueLift.result
+#print axioms Ramsey.CliqueCover.result
+#print axioms Ramsey.CliqueScale.packing
+#print axioms Ramsey.CliqueLift.initial
+#print axioms Ramsey.CliqueLift.Built.unlabelled
+#print axioms Ramsey.CliqueLift.finite_lift
+#print axioms Ramsey.CliqueLift.predict
+#print axioms Ramsey.CliqueLift.Glue.cap
+#print axioms Ramsey.CliqueCover.explicit_cover
+#print axioms Ramsey.CliqueCover.exists_table
+#print axioms Ramsey.CliqueCover.cover_of_table
+#print axioms Ramsey.CliqueScale.counting
+#print axioms Ramsey.CliqueScale.small_size
+#print axioms Ramsey.CliqueScale.ball_size
+#print axioms Ramsey.CliqueScale.saturated
+#print axioms Ramsey.CliqueScale.product_num
+#print axioms Ramsey.CliqueScale.total_gain
+#print axioms Ramsey.CliqueScale.loss
+#print axioms Ramsey.CliqueScale.eventual
+#print axioms Ramsey.CliqueScale.Large.prices
+#print axioms Ramsey.CliqueScale.Large.width
+#print axioms Ramsey.CliqueScale.Large.step
+#print axioms Ramsey.CliqueScale.Large.win
+#print axioms Ramsey.CliqueScale.Large.three
+#print axioms Ramsey.CliqueScale.combine

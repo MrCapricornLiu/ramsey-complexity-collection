@@ -1,0 +1,69 @@
+Thu Dec 17 04:51:22 UTC 2026
+paletteLift inputs 29 source.sha256 779ac992bc3ccafabcba563f4ff4e7e42a4c3af064ed7688bfa3930ebe4e5144
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+staged <A>/formal
+No previous local .lake/build True
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+is not definitionally equal to the right-hand side
+Rejected the incorrect statement as expected.
+✔ [9047/9074] Built Ramsey.CliqueLift.Goal (19s)
+✔ [9048/9074] Built Ramsey.CliqueScale.PackingGoal (22s)
+✔ [9049/9074] Built Ramsey.CliqueCover.Goal (22s)
+✔ [9050/9074] Built Ramsey.CliqueLift.Stage (25s)
+✔ [9051/9074] Built Ramsey.CliqueScale.Goal (24s)
+✔ [9052/9074] Built Ramsey.CliqueScale.Volume (24s)
+✔ [9053/9074] Built Ramsey.CliqueScale.Multiply (28s)
+✔ [9054/9074] Built Ramsey.CliqueLift.Blocks (24s)
+✔ [9055/9074] Built Ramsey.CliqueCover.Count (28s)
+✔ [9056/9074] Built Negative (24s)
+✔ [9058/9074] Built Ramsey.CliqueScale.Packing (28s)
+✔ [9059/9074] Built Ramsey.CliqueScale.Threshold (32s)
+✔ [9060/9074] Built Ramsey.CliqueLift.Prediction (27s)
+✔ [9061/9074] Built Ramsey.CliqueScale.Join (27s)
+✔ [9062/9074] Built Ramsey.CliqueLift.Tags (26s)
+✔ [9063/9074] Built Ramsey.CliqueCover.Table (29s)
+✔ [9064/9074] Built Ramsey.CliqueScale.Three (26s)
+✔ [9065/9074] Built Ramsey.CliqueLift.Inside (26s)
+✔ [9066/9074] Built Ramsey.CliqueCover.Bounds (28s)
+✔ [9067/9074] Built Ramsey.CliqueLift.TwoBlocks (22s)
+✔ [9068/9074] Built Ramsey.CliqueCover.Guess (23s)
+✔ [9069/9074] Built Ramsey.CliqueCover.Result (15s)
+✔ [9070/9074] Built Ramsey.CliqueLift.Induction (17s)
+✔ [9071/9074] Built Ramsey.CliqueLift.Result (15s)
+✔ [9072/9074] Built Ramsey.CliqueScale.Result (17s)
+✔ [9073/9074] Built Ramsey (16s)
+Build completed successfully (9074 jobs).
+	Command being timed: "python3 -IBS <LEAN-LAUNCHER> lake -d <A>/formal build Ramsey Negative"
+	User time (seconds): 234.53
+	System time (seconds): 87.60
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:15.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2986168
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 59
+	Minor (reclaiming a frame) page faults: 5289193
+	Voluntary context switches: 115907
+	Involuntary context switches: 62657
+	Swaps: 0
+	File system inputs: 346648
+	File system outputs: 291864
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Thu Dec 17 04:57:29 UTC 2026
+Build completed with sources unchanged.

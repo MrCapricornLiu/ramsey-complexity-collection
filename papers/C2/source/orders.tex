@@ -1,0 +1,162 @@
+\section{Choosing lists after the graph is known}\label{sec:orders}
+
+When the vertex order is fixed in advance, it suffices to test $k$
+predetermined intervals. Once the order may depend on the sampled
+graph, however, any vertex subset of the appropriate cardinality can
+appear as an interval. We rule out the simultaneous occurrence of many
+pairwise disjoint test failures within any single interval.
+
+Write $L=\log(n+1)$ and $w=2q-2$. For a positive integer $a$, define
+\[
+             D_a=\floor{ap^w/8},\qquad t=\ceil{16L/p^w}.
+\]
+Here $a$ plays the role of either a list size or a fixed fraction of
+an interval size. Throughout this section we work under the
+assumptions
+\begin{equation}\label{eq:room}
+\begin{aligned}
+  &1\le k\le n,\quad 1\le a\le n,\quad q\ge2,\quad 0<p,\rho\le1,\\
+  &\rho ap^w\ge 256qL,\qquad 0<s,\qquad s\rho^q\le\tfrac12 .
+\end{aligned}
+\end{equation}
+In particular, these conditions imply $D_a>0$, $16L\le tp^w\le18L$,
+and $2wt\le a$. Since $\rho D_a\ge32qL-1$, it follows that
+\begin{equation}\label{eq:lost}
+     k(n+1)^w(1-\rho)^{D_a}
+      \le \exp((w+1)L-32qL+1)\le 1/(n+1).
+\end{equation}
+Having at least $D_a$ common neighbors in every test therefore yields
+$|\cC_q|\ge s$ by Theorem~\ref{thm:criterion}.
+
+\begin{lemma}[Fixed tests and disjoint tests]\label{lem:tests}
+Assume~\eqref{eq:room}. The following two events for $G(n,p)$
+each have probability at least $1-1/(n+1)$.
+\begin{enumerate}
+\item For fixed lists of size at least $a$, each list has at least
+$D_a$ common neighbors of every set of size at most $w$.
+\item For every $a$-set $U\subseteq V$ and every sequence of $t$
+pairwise disjoint sets $W_1,\ldots,W_t\subseteq V\bs U$ of size at
+most $w$, some $W_j$ has at least $D_a$ common neighbors in $U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $X$ is a sum of $M$ independent indicator random variables each
+having expectation at least $p^w$, then the Chernoff bound gives
+\[
+    \Prb[X<z]\le e^z\E e^{-X}
+        \le \exp(z-Mp^w/2).
+\]
+For the first assertion, each fixed list contains at least $a-w$
+vertices outside a given test set, supplying independent trials.
+Taking $z=D_a$ yields an exponent of at most $-ap^w/8\le-32qL$, so a
+union bound over the at most $k(n+1)^w$ tests suffices.
+
+For the second assertion, test for each $v\in U$ and each $j\in[t]$
+whether $v$ is adjacent to every vertex of $W_j$. Because the test
+sets are pairwise disjoint and avoid the target pool, these $at$ tests
+depend on disjoint edge sets and are therefore independent. If the
+assertion fails, the total number of successes is strictly less than
+$tD_a$, which occurs with probability at most
+\[
+       \exp(t(D_a-ap^w/2))\le \exp(-6aL).
+\]
+Since there are at most $(n+1)^{a+wt}$ choices for the target set and
+test sequence and $wt\le a/2$, a union bound completes the proof.
+\end{proof}
+
+To extract rich lists in an arbitrary vertex order, we start with
+twice as many intervals as needed and repeatedly delete from the
+entire graph any test set that fails in a sufficiently large interval;
+this ensures that successive failed test sets are pairwise disjoint,
+even when they intersect the intervals in which they fail.
+\begin{lemma}[Pruning]\label{lem:prune}
+Assume~\eqref{eq:room} and the second event of
+Lemma~\ref{lem:tests}. Start with
+any $V_0\subseteq V$ and $2k$ disjoint pools of $3a$ vertices each
+in $V_0$. One can delete a set $Z\subseteq V_0$ of at most $ka$
+vertices and keep $k$ of the pools so that each retained pool,
+after deletion, has at least $D_a$ common neighbors of every set
+of at most $w$ vertices of $V_0\bs Z$.
+\end{lemma}
+
+\begin{proof}
+Initialize $Z=\varnothing$ and call vertices outside the deleted set
+\emph{live}. Whenever some pool has at least $2a$ live vertices and
+some set of at most $w$ live vertices of $V_0$ has fewer than $D_a$
+common neighbors in that pool's live part, record this test set at the
+pool and add all of its vertices to $Z$. A recorded set may intersect
+its pool, and it is necessarily nonempty because $D_a\le a$.
+
+By construction, all recorded sets are pairwise disjoint. If any pool
+ever recorded a $t$-th set, then immediately after that step it would
+still have at least $2a-w\ge a$ live vertices; selecting any $a$ of
+them yields a subset disjoint from all $t$ sets recorded at that pool,
+yet each recorded set still has too few common neighbors in this
+$a$-set, contradicting the second event. Consequently,
+$|Z|\le 2ktw\le ka$, and the procedure terminates. Fewer than $k$
+pools can lose more than $a$ vertices, so we may choose $k$ pools that
+each retain at least $2a$ live vertices; by the stopping rule, these
+retained pools satisfy the assertion.
+\end{proof}
+
+\begin{lemma}[Using ordered lists]\label{lem:use}
+Fix a vertex order and a graph $H$. Suppose that
+$A_1,\ldots,A_k\subseteq V_*\subseteq V$ are in strictly increasing
+order, meaning every element of $A_i$ precedes every element of
+$A_j$ for $i<j$. Suppose each $A_i$ has at least $D_a$ common
+neighbors in $H$ of every $W\subseteq V_*$ with $|W|\le w$.
+Under~\eqref{eq:room}, every ordered refutation for $H$ satisfies
+$|\cC_q|\ge s$.
+\end{lemma}
+
+\begin{proof}
+Add every missing edge between distinct vertices that has at least one
+endpoint outside $V_*$, and call the resulting graph $H^+$. Testing a
+subset $W\subseteq V$ in the augmented graph reduces to testing
+$W\cap V_*$ for common neighbors in $A_i$, so~\eqref{eq:lost} and
+Theorem~\ref{thm:criterion} apply to the unordered list system on
+$H^+$.
+
+Now replay the given ordered refutation inside this list system. Every
+order input and every lost nonedge input contains a factor $X_{iv}$
+with $v\notin A_i$, and can therefore be derived in a single
+multiplication from that unit input. Likewise, any optional positive
+row clause can be derived by expanding it: its constant and linear
+terms yield the negated row equation, while all higher-degree terms
+are multiples of within-row conflicts. Because these derivations use
+only operands confined to a single row, they add no charged sets.
+Finally, every legal operand monomial on the lists in $H^+$ was
+already legal in the ordered system on $H$, since all of its vertices
+lie in $V_*$ and the lists are strictly increasing in the vertex
+order; the lower bound therefore transfers to the given refutation.
+\end{proof}
+
+\begin{proposition}[Finite estimates]\label{prop:finite}
+Under~\eqref{eq:room}, each of the following conclusions holds with
+failure probability at most
+\[
+                n^k p^{\binom k2}+1/(n+1).
+\]
+In each case $G\sim G(n,p)$ has no $k$-clique, and the stated
+refutations over all fields satisfy $|\cC_q|\ge s$.
+\begin{enumerate}
+\item The unordered system on any fixed lists of size at least $a$.
+For $a=n$ this includes the optional row clauses and the vertex
+system of Proposition~\ref{prop:column}.
+\item The ordered system simultaneously for every order, provided
+$6ka\le n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+A union bound over all injective choices yields the first term of the
+failure probability. For fixed lists, the first event of
+Lemma~\ref{lem:tests} completes the bound. In the ordered case, we
+work on the second event of that lemma: given any vertex order,
+partition the first $6ka$ vertices into $2k$ consecutive pools of size
+$3a$, apply Lemma~\ref{lem:prune} with $V_0=V$, and pass the surviving
+parts of the retained pools, in order, to Lemma~\ref{lem:use} with
+$V_*=V\bs Z$. Because this single event already quantifies over all
+pools, it suffices simultaneously for every vertex order.
+\end{proof}

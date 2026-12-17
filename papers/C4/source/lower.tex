@@ -1,0 +1,267 @@
+\section{A lower bound for proofs without sharing}\label{sec:lower}
+
+We now compare our upper bounds with tree-like lower bounds at low
+degree. For every fixed leading coefficient strictly below two, the
+lower bound follows directly from \cite[Theorem~4.1]{DEGR}, while the
+finite estimate and corrected endpoint lie within the moment method of
+\cite[Section~5]{DEGR} and \cite[Lemma~8.5]{DPR}. Below we spell out
+the direct reduction and then develop a finite version truncated by a
+greedy matching, pinning down the explicit constants needed for the
+endpoint calculation and the Lean formalization.
+
+\subsection{Direct reduction to block clique}
+
+More generally, allow a separate bijection between vertices and names
+at each position, interpreting collisions and adjacency on the
+underlying vertices. For every fixed $0<c<2$, with high probability
+every tree refutation (allowing overlapping premises) of degree at
+most $cm/\log m$ has at least $2^{\Omega_c(m^2)}$ leaves,
+simultaneously across all such labelings.
+
+To verify this reduction, fix $y=1$ and, prior to sampling the graph,
+assign each position its own disjoint bucket of $s=2^b$ vertices,
+where $b=\floor{\log(N/(2k))}=m-O(\log m)$. On this restricted domain
+every nonempty input line identifies a fixed missing edge between two
+buckets, so any refutation tree restricts to a semantic refutation of
+the binary block-clique instance. Whenever exact input cylinders are
+required, each nonempty leaf can be enlarged to its containing
+missing-edge cylinder, while empty leaves can either be eliminated by
+contracting their parent to the surviving premise or enlarged to any
+missing-edge cylinder (if no missing edge exists, no refutation is
+possible).
+
+Set $d=\floor{cm/\log m}$. Any common zero set on $M$ bits can be
+cut out by at most $M+1$ equations of the same degree
+\cite[Lemma~8]{AGMR}: taking $M+1$ independent uniform linear
+combinations of the defining equations leaves each outside point
+unexcluded with probability $2^{-M-1}$, so some choice eliminates all
+outside points simultaneously (for the corresponding VC dimension,
+see \cite[Corollary~6.9]{CEYZ}). To obtain a fixed family of allowed
+lines prior to revealing the graph, include all pullbacks under
+\emph{every} map from each bucket to names; we count these maps
+explicitly because relabeling can increase polynomial degree. The
+base-two logarithm of the resulting family size is at most
+\[
+    ksm+(M+1)D(M,d)\le s^{\max(1,c)+o(1)},
+\]
+since $\log D(M,d)\le d\log(\mathrm eM/d)\le(c+o(1))m$. This family
+contains all missing-edge cylinders (realized, for instance, by
+injective maps together with coordinate equations). Choosing any
+fixed $0<\varepsilon<2-\max(1,c)$ in \cite[Theorem~4.1]{DEGR}, the
+family size eventually satisfies the bound $\exp(s^{2-\varepsilon})$,
+with $k<s^{\varepsilon/61}$ and edge density $s^{-2/(2b)}=1/2$.
+Applying that theorem with parameter $2b$ yields refutation length
+$s^{\Omega(\varepsilon^2\,2b)}$, and since a full binary tree has one
+more leaf than internal nodes, the leaf bound follows.
+
+\subsection{A finite lower bound}
+
+Approaching the leading coefficient two requires tracking the
+quantitative dependence on the degree gap, which we obtain through a
+finite estimate. Throughout the remainder of this appendix, $d$
+denotes the query or line degree and $t$ is a truncation parameter.
+
+\begin{proposition}\label{prop:finite}
+Let $m,n,t,p$ be positive integers and $d\ge0$ an integer. Assume
+\begin{gather}
+  2kn\le N,\qquad t\ge8,\qquad k\le 2^t,\qquad
+      2^{10t}\le p\le 2^{-256t}n^2,\label{eq:prunea}\\
+                D(M,d)+kn(m+1)\le p .\label{eq:pruneb}
+\end{gather}
+With probability at least $1-2^{-t}$, simultaneously for every
+choice of position-dependent bijections, every degree-$d$ semantic
+tree has at least $2^{3t^2}$ leaves. Every degree-$d$ semantic DAG
+has depth at least $3t^2$, measured in edges.
+\end{proposition}
+
+\paragraph{Tests on buckets.}
+Fix disjoint buckets of size $n$ as above. For each position pair
+$e=\{i,j\}$, let $g_e(x)$ denote the adjacency sign between the
+vertices indexed by $x_i,x_j$ for $x\in[n]^k$, where edges carry sign
+$+1$. Because distinct entries consult distinct unordered vertex
+pairs, these sign tables form independent uniform random matrices.
+Write $\E_x$ for the uniform expectation over $[n]^k$, and let
+$\mathcal F$ be the fixed family of test functions obtained by taking
+all phases $(-1)^f$ of degree-at-most-$d$ polynomials on the original
+$M$ bits at $y=1$, pulling them back along arbitrary maps from
+buckets to names, and multiplying by arbitrary zero-one indicator
+masks on each bucket separately (which includes the constant function
+one). By \eqref{eq:pruneb}, we have $|\mathcal F|\le2^p$. Including
+bucket masks lets us pin down two specific endpoints without
+reconditioning the uniform measure, with each such restriction
+carrying probability mass $n^{-2}$ on the product space whenever both
+endpoints belong to their respective buckets.
+
+\begin{lemma}\label{lem:moment}
+Except with probability at most $2^{-t}$ the following holds for
+all $f\in\mathcal F$ and all disjoint sets $P,F$ of position
+pairs. If $P$ contains a matching $J$ of size $1\le j\le t$
+and every pair in $F$ meets $V(J)$, then
+\begin{equation}\label{eq:moment}
+ \left|\E_x f(x)\prod_{e\in P}g_e(x)
+                    \prod_{e\in F}(1+g_e(x))\right|\le 2^{-48tj}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First impose the preliminary codegree event that, in every bucket,
+any $a\le2t$ vertices drawn from distinct other buckets share at most
+$(1+1/k)n2^{-a}$ common neighbors. For each fixed choice, the
+common-neighbor count is binomial with mean $n2^{-a}$, so the
+multiplicative Chernoff bound and a union bound place the total
+failure probability at most
+\[
+    k(n+1)^k\exp\big(-n2^{-2t}/(3k^2)\big)\le 2^{-t-1}.
+\]
+Here the last inequality follows from $n\ge2^{133t}$ (via
+\eqref{eq:prunea}), which ensures both $\ln(n+1)\le\sqrt n$ and
+$n/(3\cdot 2^{4t})\ge 4\cdot 2^t\sqrt n$.
+
+Now fix a test together with $P,F,J$, and reveal all sign tables
+outside $J$. Conditioning on the $2j$ vertices chosen in $V(J)$---and
+writing $z$ for their tuple of values---average the integrand with
+all $J$-factors removed over the remaining positions to define a
+coefficient array $b(z)$ depending solely on the revealed signs. On
+the preliminary event,
+\[
+                         |b(z)|\le 2^{8tj}.
+\]
+Indeed, discarding factors of modulus at most one, the factors of $F$
+with both endpoints inside $V(J)$ contribute at most $2^{2tj}$.
+Grouping the remaining factors of $F$ by their outside endpoint, each
+outside position adjacent to $a$ vertices in the matching contributes
+an average equal to $2^a$ times the corresponding common-neighbor
+density, which is at most $1+1/k$; multiplying across all outside
+positions contributes at most $(1+1/k)^k<3$.
+
+Condition now on any revelation of the outside sign tables for which
+this coefficient bound holds. Because that bound depends only on the
+already-revealed signs (unlike conditioning on the full preliminary
+event), the sign tables in $J$ remain mutually independent with their
+original uniform distribution. Expanding the $2p$-th moment of
+$\E_z b(z)\prod_{e\in J}g_e(z)$, a term has nonzero expectation only
+if, for each matching edge, its $2p$ sampled matrix entries pair off
+into equal index pairs. Each fixed pairing occurs with probability
+$n^{-2p}$ over the sampled coordinates, at most $(2p)^p$ pairings
+exist per edge, and distinct matching edges are independent, so the
+moment is bounded by $2^{16tjp}(2p/n^2)^{pj}$. By Markov's
+inequality, the probability of violating \eqref{eq:moment} on this
+exposure is at most
+\[
+                  (2^{112t}\,2p/n^2)^{pj}\le 2^{-8p}.
+\]
+Since there are at most $2^{p+3k^2}\le2^{4p}$ choices of test and
+subsets, taking a union bound and adding the preliminary failure
+probability once completes the proof.
+\end{proof}
+
+\paragraph{Truncation and cancellation.}
+Fix an ordering of the position pairs and let $J(H)$ denote the
+greedy matching obtained by scanning the pairs of $H$ in order and
+accepting every pair disjoint from those already chosen. On the event
+of Lemma~\ref{lem:moment}, define the pseudo-density
+\[
+          \mu(x)=\sum_{H:\,|J(H)|\le t}\prod_{e\in H}g_e(x).
+\]
+By the greedy scanning rule, for any fixed matching $J$ the subsets
+$H$ realizing $J(H)=J$ form a Boolean interval: they must contain $J$
+and may include any additional pair blocked by an earlier incident
+pair in $J$. Summing over any nonempty subinterval therefore factors
+into the product shape of \eqref{eq:moment}, with forced pairs in $P$
+and free pairs in $F$. Since at most $k^{2j}\le 2^{2tj}$ matchings
+have size $j$ and the empty matching contributes one, summing over
+all matchings gives
+\[
+              |\E_x\mu-1|\le t2^{-46t}\le 1/2 .
+\]
+
+Truncating by greedy matching size ensures that toggling a single
+position pair cancels nearly all terms on a violating assignment,
+leaving only boundary terms whose matchings are forced to be large.
+
+Indeed, suppose $f\in\mathcal F$ vanishes outside $g_e=-1$ for some
+fixed position pair $e$, and toggle the membership of $e$ by an
+involution $\tau$. Any pair of terms $H$ and $\tau H$ that both
+survive the truncation cancel identically. Partition the surviving
+boundary terms $H$ according to $(J,J')=(J(H),J(\tau H))$, oriented
+from the retained set to the discarded one. Each nonempty fiber is
+the intersection of one Boolean interval with the bit-flipped image
+of another, hence is itself a Boolean interval whose forced set
+contains $J$ and every free pair of which meets $V(J)$. Every edge of
+$J'$ other than possibly $e$ belongs to $H$ and must therefore meet
+$V(J)$ by maximality, using distinct vertices of $V(J)$; this forces
+$t<|J'|\le 2|J|+1$ and hence $|J|\ge t/2$. By \eqref{eq:moment}, each
+fiber contributes at most $2^{-24t^2}$ in absolute expectation, while
+the total number of fibers is at most $(k^2+1)^{3t+1}\le2^{12t^2}$
+(obtained by encoding at most $t$ and $2t+1$ pairs padded with
+blanks). Summing over all fibers gives
+\begin{equation}\label{eq:killed}
+                 |\E_x\mu f|\le \delta,\qquad \delta=2^{-8t^2}.
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Expanding the product of factors $(1+(-1)^h)/2$ over the defining
+equations $h=0$ of any line expresses its restricted indicator as an
+average of restricted phases, since products of phases correspond to
+sums of polynomials and preserve the degree bound. For any leaf,
+intersecting its line with an arbitrary additional line yields a set
+that is either empty or contained in a single missing-edge cylinder;
+inserting the two bucket masks specifying that cylinder's endpoints
+before averaging over phases and applying \eqref{eq:killed} shows
+that this intersection $B$ satisfies
+$|\E_x[\mu(x)\one_B(x)]|\le\delta$.
+
+We prove by induction that for every subtree with $l$ leaves, the
+corresponding bound---still permitting intersection with an arbitrary
+extra line---is at most $l^2\delta$. Suppose the root line $C'$ is
+covered by $D\cup E$, whose subtrees have $l_1\ge l_2$ leaves,
+respectively. Applying inclusion-exclusion, we intersect the $D$
+contribution with $C'$ and the extra line, do the same for the $E$
+contribution, and intersect the overlap term additionally with $D$
+before estimating it via the $E$ subtree. Because intersections of
+lines remain lines and $l_1^2+2l_2^2\le(l_1+l_2)^2$, the induction
+step holds. At the full refutation root this yields
+$1/2\le l^2\delta$ and hence $l\ge2^{3t^2}$. Finally, unfolding any
+DAG of depth $h$ produces a tree with at most $2^h$ leaves, giving
+the depth lower bound.
+\end{proof}
+
+\subsection{The endpoint and its logarithmic correction}
+
+Put $L=\floor{\log m}$ and $w=\ceil{\log(mL)}$. Setting $z=1/(mL)$
+gives $z^d D(M,d)\le(1+z)^M$, and since $\mathrm e^3<2^5$ it follows
+that
+\[
+        \log D(M,d)\le dw+5(\floor{m/L}+1).
+\]
+Choose $n=2^{m-t}$ and $p=2^{2m-260t}$. For all sufficiently large
+$m$, hypotheses \eqref{eq:prunea}--\eqref{eq:pruneb} follow from
+\begin{equation}\label{eq:sufficient}
+  t\ge8,\quad512t\le m,\quad 6m\le2^t,\qquad
+             dw+5(\floor{m/L}+1)+261t\le2m .
+\end{equation}
+Indeed, each summand in \eqref{eq:pruneb} is bounded by $2^{2m-261t}$
+using $3mn(m+1)\le 2^{m+t}$.
+
+For any fixed integers $a\ge0$ and $b>0$ satisfying $a/b<2$, setting
+$t=\floor{m/(2048b)}$ validates these conditions across the entire
+range $bdL\le am$, because $w/L\to1$, $a/b\le2-1/b$, and
+$261/2048<1$; any fixed real coefficient below two may be rounded up
+to a rational below two.
+
+At the moving endpoint, choose
+\[
+ t=\floor{\frac{m}{512L}},\qquad
+       d\le\frac{2m}{\log m+\log\log m+4}.
+\]
+Then $d(w+3)\le2m$ because $w+3\le\log(mL)+4$, while the remaining
+terms in \eqref{eq:sufficient} satisfy
+\[
+     \big(5(\floor{m/L}+1)+261t\big)(w+3)
+           \le (5+261/512+o(1))m<6m .
+\]
+Multiplying by $w+3$ verifies \eqref{eq:sufficient} and yields at
+least $2^{3t^2}=2^{\Omega(m^2/\log^2 m)}$ leaves outside an event of
+probability at most $2^{-t}$. In both regimes, the high-probability
+event at the largest admissible integer degree simultaneously covers
+every smaller degree; note that the logarithmic correction stops this
+finite estimate just short of the uncorrected threshold $2m/\log m$.

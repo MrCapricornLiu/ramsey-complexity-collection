@@ -1,0 +1,134 @@
+\section{Two isoperimetric estimates for erasures}\label{sec:erasure}
+
+This appendix establishes the two biased-product inequalities used in
+Appendix~\ref{sec:tail}: the first governs the sharp transition in
+bit-erasure failure probability, and the second turns a median estimate into a tail
+bound for block decoding failure. Throughout, all coordinates
+are independent Bernoulli random variables with parameter $0<p<1$,
+and $\partial_i g$ denotes the difference between the value of $g$
+with bit $i$ fixed to one and its value with that bit fixed to zero.
+
+\begin{lemma}\label{lem:erasure-inf}
+Let $f$ be Boolean valued, with $I_i=\E|\partial_i f|\le b$ for
+every $i$, where $b>0$. Then
+\[
+          \sum_i I_i\ge \operatorname{Var}(f)\ln(1/b).
+\]
+\end{lemma}
+
+\begin{proof}
+This biased influence inequality (cf.~\cite[Theorem 1.1]{GJN})
+follows from the entropy method of Falik and
+Samorodnitsky~\cite[Theorem 2.2]{Falik}. Set $t=p(1-p)$ and
+$A=1-t/2$, and define the entropy functional
+$\operatorname{Ent}(Y)= \E[Y\ln Y]-(\E Y)\ln(\E Y)$ for $Y\ge0$
+(with $0\ln0=0$).
+
+We first establish a biased logarithmic Sobolev inequality: for every
+real-valued function $g$,
+\begin{equation}\label{eq:entropy}
+          \operatorname{Ent}(g^2)
+          \le A\sum_j\E[(\partial_j g)^2] .
+\end{equation}
+For a single coordinate, put $Y=g^2$ and assume $\mu=\E Y>0$ (the
+case $\mu=0$ being trivial). Bounding $\mu y\ln(y/\mu)$ by
+$y(y-\mu)$ and sharpening it to $(y^2-\mu^2)/2$ at the larger value
+of $Y$ via $\ln x\le(x-1/x)/2$ for $x\ge1$, if the endpoint with the
+larger square has probability $\alpha$ (breaking ties arbitrarily),
+we save $(1-\alpha)\operatorname{Var}(Y)/2$ in expectation. Hence
+\[
+ \mu\operatorname{Ent}(Y)\le A\operatorname{Var}(Y)
+            =At(u^2-v^2)^2\le A\mu(u-v)^2,
+\]
+where $u,v$ denote the two values of $g$; here $1-\alpha\ge t$, and
+$t(u+v)^2\le\mu$ follows from Cauchy--Schwarz. For multiple
+coordinates, apply the tensorization identity
+$\operatorname{Ent}(g^2)=\E\operatorname{Ent}_i(g^2)
++\operatorname{Ent}(\E_i g^2)$ (where the subscript averages only
+over bit $i$) and invoke the induction hypothesis on
+$\sqrt{\E_i g^2}$, using the reverse triangle inequality to bound
+each remaining squared difference by $\E_i[(\partial_j g)^2]$.
+
+We now apply this inequality to the martingale differences of $f$.
+Put $I=\sum_i I_i$ and $V=\operatorname{Var}(f)$, assuming without
+loss of generality that $V>0$. Exposing the coordinates sequentially,
+define
+$D_i=\E[f\mid X_1,\ldots,X_i]-\E[f\mid X_1,\ldots,X_{i-1}]$. Then
+$\sum_i\E D_i^2=V$ and $\E|D_i|\le 2t I_i$, because $D_i$ equals
+$X_i-p$ times the conditional expectation of $\partial_i f$ given the
+preceding bits. Moreover, for every $j$,
+$\sum_i\E[(\partial_jD_i)^2]=\E[(\partial_j f)^2]=I_j$: every term
+with $i<j$ vanishes, and upon omitting bit $j$ the remaining
+quantities decompose $\partial_j f$ into its conditional expectation
+given the first $j-1$ bits together with its subsequent orthogonal
+martingale increments. Summing \eqref{eq:entropy} over all indices
+therefore yields $\sum_i\operatorname{Ent}(D_i^2)\le AI$.
+
+In the opposite direction, applying Jensen's inequality to
+$\ln(1/|D_i|)$ under the probability measure reweighted by $D_i^2$
+yields
+\[
+ \operatorname{Ent}(D_i^2)
+ \ge (\E D_i^2)\ln\frac{\E D_i^2}{(\E|D_i|)^2}
+\]
+whenever $\E D_i^2>0$. Summing over all coordinates via the log-sum
+inequality and substituting $\sum_i(\E|D_i|)^2\le 4t^2 bI$, setting
+$x=I/V$ gives $\ln(1/b)\le Ax+\ln(4t^2x)\le x$, where the final
+inequality uses $\ln y\le y/2$ for $y>0$ together with
+$2t^2\le t/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:erasure-bdy}
+Let $p\ge1/2$ and let $f$ be the indicator of an increasing event
+of probability $0<F\le1/2$. Write $H$ for the number of bits
+whose deletion takes the point out of the event, setting $H=0$
+outside the event. If $H$ is always either zero or at least $d$,
+where $d\ge0$, then
+\[
+           \E H\ \ge\ \tfrac13\sqrt d\,F\sqrt{-\ln F}.
+\]
+\end{lemma}
+\begin{proof}
+We establish a one-sided variant of Bobkov's two-point
+inequality~\cite{Bobkov}. Define $\phi(x)=x\sqrt{1-\ln x}$ on $(0,1]$
+with $\phi(0)=0$. For any $0\le a\le b\le1$, write $u=b-a$ and
+$z=(1-p)a+pb$; we claim that
+\begin{equation}\label{eq:erasure-two}
+       \phi(z)\le(1-p)\phi(a)+p\sqrt{\phi(b)^2+u^2}.
+\end{equation}
+For $b>0$, set $B=\phi(b)$ and $s=B/b$. Multiplying both sides by
+$8B$, we compare them via three elementary estimates:
+\begin{align*}
+  8B\phi(z)&\le8bs^2z+2(b^2-z^2),\\
+  8B\phi(a)&\ge8bs^2a+4au,\\
+  8B\sqrt{B^2+u^2}&\ge 8B^2+3u^2.
+\end{align*}
+The first follows from $2s\sqrt{1-\ln z}\le2s^2+\ln(b/z)$ combined
+with $2bz\ln(b/z)\le b^2-z^2$. For the second, when $a>0$, we have
+$-\ln(a/b)\ge u/b+(u/b)^2/4$ by applying the tangent bound for the
+logarithm at one to $\sqrt{a/b}$, and since $s\ge1$ this implies
+$\sqrt{1-\ln a}\ge s+u/(2bs)$. The third inequality follows by
+squaring and noting that $u\le B$. Combining the three bounds reduces
+the claim to $2(1-p^2)\le3p$, which holds for all $p\ge1/2$, while
+the boundary cases with a zero argument are immediate.
+
+Now let $g$ be any increasing function taking values in $[0,1]$, and
+write $\Delta_i g$ for the difference between its value and its value
+with bit $i$ cleared. Induction on the dimension yields
+\[
+ \phi(\E g)\le
+       \E\sqrt{\phi(g)^2+\sum_i(\Delta_i g)^2}.
+\]
+Indeed, apply the induction hypothesis to the average of the two
+slices over the final coordinate, bound the first component of the
+resulting Euclidean norm pointwise using \eqref{eq:erasure-two}, and
+observe that every remaining component is the average of the
+corresponding differences on the two slices; the triangle inequality
+then completes the induction step, since the squared difference along
+the final coordinate appears only on the upper slice.
+
+Specializing to $g=f$, the sum of squares equals $H$, so
+$\phi(F)\le F+\E\sqrt H$. Setting $v=\sqrt{-\ln F}\ge3/4$, we have
+$\sqrt{1+v^2}\ge1+v/3$, and substituting $H\ge\sqrt d\sqrt H$ yields
+the desired bound.
+\end{proof}

@@ -1,0 +1,46 @@
+filters inputs 107 source.sha256 bae890b8ccc881641025d09bca0349f826f9437fdabc61c9a352df671a79bb4d
+Exact type checks passed for 24 theorem-goal pairs.
+Audited 103 local modules, 1487 distinct declarations, 1497 module entries.
+Closed named targets use 862 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 57 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 57), ('def', 388), ('ind', 25), ('rec', 25), ('thm', 992)]
+Thu Dec 17 01:13:19 UTC 2026
+Exporting all 1487 distinct local names and dependencies.
+Exit 0. Seconds 48.49. Max RSS 6924204 KiB.
+a36707c04ddbe9c9f6bcfc13da80fbab9fcd3acef32e4b5ce4b01c389af8f30b  <A>/complete.ndjson
+  5942104 316275532 <A>/complete.ndjson
+a36707c04ddbe9c9f6bcfc13da80fbab9fcd3acef32e4b5ce4b01c389af8f30b 5942104 rows, 42563 declared names.
+No partial or unsafe definition in the export.
+Present: all 1487 requested, 1487 local names of 1487.
+Local kinds: [('ctor', 57), ('def', 388), ('ind', 25), ('rec', 25), ('thm', 992)]
+Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Rejected dropped theorem, different kind and added axiom.
+Exit 0. Seconds 23.21. Max RSS 6714508 KiB.
+57117acfc607390c54a87e396e802fb3cefdd2fa7725f80a6d241fa110a1d4a5  <A>/negative.ndjson
+error: Challenge and solution theorem statement do not match: 'Ramsey.AdaptiveCode.strength'
+Command exited with non-zero status 1
+Exit 1. Seconds 25.89. Max RSS 570948 KiB.
+The comparator rejected the extra hypothesis.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 2092
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 2371
+[anonymous]:thmDecl _private.Mathlib.RingTheory.AdicCompletion.AsTensorProduct.0.AdicCompletion.piEquivOfFintype_comp_ofTensorProduct_eq: lean4lean took 1383
+checked 40757 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 40760 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 40760 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice
+Exit 0. Seconds 857.26. Max RSS 570900 KiB.
+Thu Dec 17 01:29:23 UTC 2026
+Completed all without modifying the sources.

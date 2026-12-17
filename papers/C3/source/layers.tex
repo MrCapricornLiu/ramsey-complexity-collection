@@ -1,0 +1,129 @@
+\section{Matching examples for the induced cost}\label{sec:layers}
+
+Fix $c>c_\eta$. Our construction specifies a collection of label pairs
+at which to test a single prescribed adjacency bit: since roughly half
+of the tested entries will become forbidden in the random graph, we can
+afford a total test density of approximately $2cm$ per position. Every
+activated test on a tuple with distinct vertex images halves its
+survival probability, so we design the tests to force every surviving
+tuple to activate many of them.
+
+For $0<\eta\le1/2$ set $a=\eta$, and for $\eta>1/2$ set $a=1$, so that
+$c_\eta=c_a$ in both regimes; then choose $0<\epsilon\le1/4$ satisfying
+$2c_a+5\epsilon\le2c$. We begin by constructing a deterministic system
+of directed tests: for each unordered pair of positions we orient at
+most one direction, assigning a test set
+$H_{ij}\subseteq X_i\times X_j$ to that direction and leaving the
+reverse test set empty. Write
+\[
+       E_S(x)=\sum_{i,j\in S} H_{ij}(x_i,x_j)
+\]
+for the number of tests activated on $S$ by a labeling.
+
+\begin{lemma}\label{lem:template}
+For all sufficiently large $n$ there are $k=O_{a,\epsilon}(m)$
+positions and tests with the following properties.
+\begin{enumerate}
+\item Each position has at most $2m$ outgoing nonempty tests. Their
+densities sum to at most $(2c-\epsilon)m$.
+\item If a labeling satisfies $E_S(x)\le |S|m+k+m$ for every $S$,
+then $E_{[k]}(x)>akm+k+m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We construct the positions in layers so that an increasing fraction of
+labels can be used only rarely by any well-behaved labeling, and then
+add a final layer that tests every label against the complement of this
+rarely used set.
+
+Call a labeling \emph{mild} if $E_S(x)\le |S|m+m^2$ for every subset
+$S$, and identify each list with $[n]$. For any $0\le d\le a$ and any
+fixed $0<\sigma\le1$, we inductively build $k$ positions with
+$2m\le k=O_{d,\sigma,\epsilon}(m)$, obeying the outgoing bounds of the
+lemma, together with a label set $B$ of size at least $dn$ such that
+every mild labeling uses labels from $B$ at most $\sigma k$ times.
+For the base case $d=0$, take $\ceil{2m}$ isolated positions and
+$B=\varnothing$.
+
+To advance from $d$ to $d'\in[d,\min(a,d+\epsilon)]$, start from the
+previous construction with tolerance $\sigma\epsilon/8$, keeping $k$
+for its number of positions, and fix an integer $R$ satisfying
+$R\sigma\epsilon\ge8$. Append $Rk$ new positions, each directing tests
+to $l=\ceil{(1+\epsilon)m}$ old positions so that every old position is
+tested exactly $Rl$ times; this is achieved by taking $R$ copies of all
+cyclic translates of a single $l$-subset of the old positions. Equip
+every new-to-old test with the rectangle $B'\times([n]\bs B)$, where
+$|B'|=\ceil{d'n}$. Each such test has density at most
+\[
+               (d+2\epsilon)(1-d)\le 2c_a+2\epsilon
+\]
+because $d(1-d)\le 2c_a$ for all $d\in[0,a]$ in both regimes of the
+threshold. Combining this with the trivial density bound of one and
+with $l\le(1+2\epsilon)m$ verifies the outgoing density bound.
+
+Every mild labeling restricts to a mild labeling on the old positions,
+so at most $z\le(\sigma\epsilon/8)k$ old positions take labels in $B$.
+If $t$ new positions choose labels in $B'$, applying the mildness
+condition to the subsystem formed by those new positions together with
+all old positions yields
+\[
+ lt-Rlz\le(k+t)m+m^2,\qquad \epsilon t\le 2k+2Rz.
+\]
+Consequently $k+t\le\sigma(1+R)k$, even if every old position is
+counted as using $B'$. After a bounded number of layers we reach
+$d=a$. (The product $d'(1-d)$ governing the density here is the same
+quantity driving the path recurrence and forcing constructions
+in~\cite[Theorem~3.1]{CN} and~\cite[Lemma~4]{GKTW}.)
+
+Finally, take the construction at $d=a$ with tolerance $\epsilon/8$ and
+append a last layer using the same cyclic-translate pattern, now with
+$R\epsilon\ge8$, $l=\ceil{(a+\epsilon)m}$, and $B'=[n]$. Each test in
+this layer has density at most $1-a$, and since $a(1-a)\le2c_a$, the
+outgoing density bound continues to hold. Set $K=(1+R)k$. Because
+$K+m\le m^2$ holds eventually, any labeling satisfying the hypothesis
+of the second assertion on $K$ positions is mild, so its total
+activated load satisfies
+\[
+ lR(k-z)\ge(a+\epsilon)Rkm-2Rm(\epsilon/8)k
+                    >aKm+m^2 .
+\]
+This establishes the lemma, including the case $a=1$, in which no
+labeling can satisfy the hypothesis at all.
+\end{proof}
+
+Now fix a single injection from each list into the ambient vertex set
+(shared across all its partners) together with one common sign, forbid
+all colliding pairs with equal images, and require the chosen sign on
+every activated test. For each directed test of density $d$, the
+fraction of entries that are activated on distinct images and display
+the opposite adjacency bit is at most $d/2+\epsilon/8$ simultaneously
+across all tests with high probability: since each unordered graph edge
+appears at most twice in a table, Hoeffding's inequality bounds the
+failure probability per table by $\exp(-\Omega_\epsilon(n^2))$. Because
+image collisions contribute at most $1/n$ per pair, charging each
+directed test to its tail yields, for every nonempty subset $S$,
+\[
+          \frac{T(S)}{|S|}\le(c-\epsilon/2)m+
+                                      2m\epsilon/8+k/n\le cm .
+\]
+
+To upper-bound the number of solutions, we control all of their
+restrictions simultaneously. For each $S\subseteq[k]$, sum over all
+labelings $y$ on $S$ with pairwise distinct images that pass every
+activated test there, and define
+\[
+                 Y=\sum_{S\subseteq[k]} n^{-|S|}
+                              \sum_{y\ \mathrm{passing}}2^{E_S(y)} .
+\]
+For any fixed labeling with distinct images, the activated tests query
+$E_S(y)$ distinct unordered edges of the random graph, so the weight
+$2^{E_S(y)}$ exactly cancels its survival probability. Hence
+$\E Y\le 2^k$, and Markov's inequality implies that $Y<n2^k$ with high
+probability. On this event, every solution contributes through its
+restriction to every subset $S$, forcing $E_S(x)\le |S|m+k+m$ for all
+subsets. Lemma~\ref{lem:template} then guarantees that each solution
+contributes strictly more than $n2^k/n^{(1-a)k}$ to the full-set term,
+whence $Z(R)<n^{(1-a)k}$. Finally, whenever $c>1/8$ we may choose
+$a=1$ throughout regardless of $\eta$, yielding $Z(R)=0$ and completing
+the proof of Theorem~\ref{thm:induced}.

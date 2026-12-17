@@ -1,0 +1,121 @@
+Thu Dec 17 04:36:08 UTC 2026
+multicolourClean inputs 81 source.sha256 79a1eafe68bae9259db7ec1ef8cca3bb0ed5e4cc7ec848cdb54a35a798f7004a
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+staged <B>/formal
+No previous local .lake/build True
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+is not definitionally equal to the right-hand side
+Rejected the incorrect statement as expected.
+✔ [9047/9126] Built Ramsey.Guards.Goal (12s)
+✔ [9048/9126] Built Ramsey.Guards.Average (12s)
+✔ [9049/9126] Built Ramsey.Guards.Algebra (12s)
+✔ [9050/9126] Built Ramsey.Guards.Count (16s)
+✔ [9051/9126] Built Ramsey.Guards.Independent (18s)
+✔ [9052/9126] Built Ramsey.Triangular.Goal (12s)
+✔ [9053/9126] Built Ramsey.Triangular.Model (12s)
+✔ [9054/9126] Built Negative (12s)
+✔ [9056/9126] Built Ramsey.Triangular.Power (12s)
+✔ [9057/9126] Built Ramsey.Triangular.LoadGoal (12s)
+✔ [9058/9126] Built Ramsey.Triangular.RankGoal (12s)
+✔ [9059/9126] Built Ramsey.Triangular.Scale (14s)
+✔ [9060/9126] Built Ramsey.ColourLoad.Tower (14s)
+✔ [9061/9126] Built Ramsey.Triangular.WitnessGoal (13s)
+✔ [9062/9126] Built Ramsey.LayerRank.Linear (15s)
+✔ [9063/9126] Built Ramsey.LayerRank.Numbers (16s)
+✔ [9064/9126] Built Ramsey.Triangular.Binomial (16s)
+✔ [9065/9126] Built Ramsey.Triangular.Limit (13s)
+✔ [9066/9126] Built Ramsey.ColourLoad.Local (14s)
+✔ [9067/9126] Built Ramsey.Exposure.Averages (13s)
+✔ [9068/9126] Built Ramsey.ColourLoad.Numbers (15s)
+✔ [9069/9126] Built Ramsey.LayerRank.Coin (14s)
+✔ [9070/9126] Built Ramsey.Triangular.Floor (13s)
+✔ [9071/9126] Built Ramsey.Exposure.Powers (12s)
+✔ [9072/9126] Built Ramsey.Triangular.Step (17s)
+✔ [9073/9126] Built Ramsey.ColourLoad.Colour (14s)
+✔ [9074/9126] Built Ramsey.LayerRank.Direction (13s)
+✔ [9075/9126] Built Ramsey.Exposure.Slots (14s)
+✔ [9076/9126] Built Ramsey.Exposure.Nullity (13s)
+✔ [9077/9126] Built Ramsey.Triangular.LongStep (15s)
+✔ [9078/9126] Built Ramsey.ColourLoad.Finish (13s)
+✔ [9079/9126] Built Ramsey.LayerRank.Cuts (13s)
+✔ [9080/9126] Built Ramsey.LayerRank.Exponential (13s)
+✔ [9081/9126] Built Ramsey.Exposure.Projection (14s)
+✔ [9082/9126] Built Ramsey.Exposure.Pairs (13s)
+✔ [9083/9126] Built Ramsey.ColourLoad.Growth (14s)
+✔ [9084/9126] Built Ramsey.Triangular.Weight (15s)
+✔ [9085/9126] Built Ramsey.LayerRank.Fold (14s)
+✔ [9086/9126] Built Ramsey.Exposure.Transfer (13s)
+✔ [9087/9126] Built Ramsey.Exposure.Symmetry (13s)
+✔ [9088/9126] Built Ramsey.ColourLoad.Lower (13s)
+✔ [9089/9126] Built Ramsey.Triangular.Local (13s)
+✔ [9090/9126] Built Ramsey.LayerRank.Estimates (14s)
+✔ [9091/9126] Built Ramsey.Exposure.Shear (14s)
+✔ [9092/9126] Built Ramsey.ColourLoad.Upper (14s)
+✔ [9093/9126] Built Ramsey.Triangular.Partial (13s)
+✔ [9094/9126] Built Ramsey.LayerRank.Pinned (15s)
+✔ [9095/9126] Built Ramsey.Exposure.OrbitCell (14s)
+✔ [9096/9126] Built Ramsey.ColourLoad.Result (13s)
+✔ [9097/9126] Built Ramsey.Triangular.Rare (14s)
+✔ [9098/9126] Built Ramsey.Exposure.OrbitVertex (13s)
+✔ [9099/9126] Built Ramsey.LayerRank.Discount (14s)
+✔ [9100/9126] Built Ramsey.Exposure.Orbit (12s)
+✔ [9101/9126] Built Ramsey.LayerRank.Layers (13s)
+✔ [9102/9126] Built Ramsey.Triangular.Multi (17s)
+✔ [9103/9126] Built Ramsey.Exposure.Scale (15s)
+✔ [9104/9126] Built Ramsey.LayerRank.Regular (14s)
+✔ [9105/9126] Built Ramsey.Triangular.Classes (14s)
+✔ [9106/9126] Built Ramsey.Exposure.Nucleus (13s)
+✔ [9107/9126] Built Ramsey.LayerRank.Result (11s)
+✔ [9108/9126] Built Ramsey.Exposure.Allowance (13s)
+✔ [9109/9126] Built Ramsey.Triangular.Caps (12s)
+✔ [9110/9126] Built Ramsey.Triangular.Fibre (13s)
+✔ [9111/9126] Built Ramsey.Exposure.Trigger (14s)
+✔ [9112/9126] Built Ramsey.Exposure.Rules (12s)
+✔ [9113/9126] Built Ramsey.Triangular.Deletion (14s)
+✔ [9114/9126] Built Ramsey.Exposure.Cover (12s)
+✔ [9115/9126] Built Ramsey.Exposure.Tail (14s)
+✔ [9116/9126] Built Ramsey.Triangular.One (13s)
+✔ [9117/9126] Built Ramsey.Exposure.Deletion (13s)
+✔ [9118/9126] Built Ramsey.Triangular.Colouring (12s)
+✔ [9119/9126] Built Ramsey.Exposure.Children (12s)
+✔ [9120/9126] Built Ramsey.Triangular.Assemble (12s)
+✔ [9121/9126] Built Ramsey.Exposure.History (13s)
+✔ [9122/9126] Built Ramsey.Exposure.Controlled (12s)
+✔ [9123/9126] Built Ramsey.Exposure.Result (12s)
+✔ [9124/9126] Built Ramsey.Triangular.Result (12s)
+✔ [9125/9126] Built Ramsey (11s)
+Build completed successfully (9126 jobs).
+	Command being timed: "python3 -IBS <LEAN-LAUNCHER> lake -d <B>/formal build Ramsey Negative"
+	User time (seconds): 929.29
+	System time (seconds): 243.83
+	Percent of CPU this job got: 246%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:56.47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3008616
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 316
+	Minor (reclaiming a frame) page faults: 16166997
+	Voluntary context switches: 236458
+	Involuntary context switches: 77606
+	Swaps: 0
+	File system inputs: 112200
+	File system outputs: 906928
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Thu Dec 17 04:44:33 UTC 2026
+Build completed with sources unchanged.

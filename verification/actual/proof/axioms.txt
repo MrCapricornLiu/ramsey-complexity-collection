@@ -1,0 +1,8 @@
+'Ramsey.Unary.actual_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.actual_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.actual_edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.ProofList.Lines.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.ProofList.Lines.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.Sequence.proves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.Pairs.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.Pairs.double_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

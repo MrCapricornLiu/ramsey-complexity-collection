@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.AdaptiveCode.strength",
+    "Ramsey.AdaptiveCode.equations",
+    "Ramsey.AdaptiveCode.sum_bound",
+    "Ramsey.AdaptiveCode.finite_sum",
+    "Ramsey.AdaptiveCode.view",
+    "Ramsey.AdaptiveCode.transfer",
+    "Ramsey.AdaptiveCode.uniform",
+    "Ramsey.AdaptiveCode.rank_patterns",
+    "Ramsey.AdaptiveCode.pattern",
+    "Ramsey.AdaptiveCode.mixed",
+    "Ramsey.AdaptiveCode.mixed_patterns_all",
+    "Ramsey.AdaptiveCode.exchange",
+    "Ramsey.AdaptiveCode.scheme",
+    "Ramsey.AdaptiveCode.budget_ok",
+    "Ramsey.AdaptiveCode.lists",
+    "Ramsey.AdaptiveCode.room",
+    "Ramsey.AdaptiveCode.sieve",
+    "Ramsey.AdaptiveCode.featureCount",
+    "Ramsey.AdaptiveCode.featureRate",
+    "Ramsey.AdaptiveCode.polynomial",
+    "Ramsey.AdaptiveCode.pcr",
+    "Ramsey.AdaptiveCode.weighted",
+    "Ramsey.AdaptiveCode.tensor_bound",
+    "Ramsey.AdaptiveCode.window"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

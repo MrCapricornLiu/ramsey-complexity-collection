@@ -1,0 +1,4 @@
+Ramsey.Unary.compile_proof	Ramsey.Unary.CompilationGoal	Ramsey.Unary.Compilation	Ramsey.Unary.CompilationGoal
+Ramsey.Unary.compile_vertex	Ramsey.Unary.VertexTransferGoal	Ramsey.Unary.Compilation	Ramsey.Unary.CompilationGoal
+Checked 2 theorem types against named closed propositions.
+Rejected 2 added premises and 2 changed targets.

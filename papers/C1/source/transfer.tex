@@ -1,0 +1,138 @@
+\section{Two tools for the lower bounds}\label{sec:transfer}
+
+Both lower-bound constructions proceed by restricting the vertex
+names to a structured subset. We develop two general ingredients
+below: a criterion that translates a stable linear subspace on the
+remaining free bits into degree and semantic affine size lower
+bounds, and an explicit coloring whose fibers uniquely determine all
+low-degree functions.
+
+\subsection{A subspace criterion on the free bits}
+
+On $M$ Boolean variables, let $V_j$ denote the space of functions on
+$\cube M$ spanned over $\F$ by squarefree monomials of degree at most
+$j$. A linear subspace $I$ of all functions on the cube is called
+\emph{stable through} $D$ if
+\[
+ f\in I\cap V_j,\quad j<D
+ \quad\Longrightarrow\quad xf\in I\quad\text{for every bit }x .
+\]
+The affine size bound of~\cite[Theorem~5.1]{Ramsey}, phrased in the
+falsifying-set convention of Section~\ref{sec:models}, takes the
+following form.
+
+\begin{theorem}[Affine size bound, \cite{Ramsey}]\label{thm:affine}
+Suppose a CNF on $M$ bits has width at most a positive integer $t$.
+Over $\F_2$ suppose $I$ contains every clause falsity indicator,
+excludes $1$ and is stable through $3t+2$.
+For $0<z\le 1/4$ with $8zM\le t$, every binary semantic affine
+refutation with $P$ nodes satisfies $2P\ge\exp(zt/2)$.
+\end{theorem}
+
+In both lower bounds, we restrict each position's block to a subcube
+of $b$ free bits by fixing all remaining coordinates, allowing the
+fixed values to vary with the position. Under such a restriction,
+each original clause falsity indicator either vanishes identically or
+becomes a genuine two-block exclusion on the free bits. If a subspace
+$I$ contains every surviving indicator, excludes $1$, and is stable
+through $\Delta-1$ for a positive integer $\Delta$, then no
+polynomial calculus refutation of the original formula can have
+degree below $\Delta$. Indeed, after substitution the Boolean axioms
+vanish identically as functions, and linear combinations preserve
+membership in $I$. Whenever a proof below degree $\Delta$ multiplies
+a nonzero formal polynomial by a variable, the formal total degree
+increases by one prior to substitution, so the antecedent line has
+formal degree at most $\Delta-2$; substitution cannot increase degree
+and turns the multiplier into either a free bit or a constant, so
+stability maintains the invariant (while multiplying the zero
+polynomial requires no degree bound).
+
+For binary semantic affine proofs, pulling every node back along the
+inclusion of the subcube yields affine flats while preserving all
+union containments. Any source whose original input clause is
+satisfied by the restriction pulls back to the empty set and may be
+reassigned to an arbitrary surviving clause, which is guaranteed to
+exist whenever the restricted formula remains unsatisfiable. We may
+therefore apply Theorem~\ref{thm:affine} directly on the restricted
+formula with $M=kb$ and clause width $2b$ without increasing the node
+count. Working on $kb$ rather than $km$ bits is crucial when $b$ is
+small, because the constraint $8zM\le t$ directly caps the exponent
+in the resulting size bound.
+
+\begin{corollary}\label{cor:linear}
+Suppose that under a subcube restriction leaving $b\ge1$ free bits per
+position, there exists a linear subspace $I$ over $\F_2$ containing
+every surviving clause indicator, excluding $1$, and stable through
+$\Delta-1$, where $\alpha mb\le\Delta\le mb$ for a fixed $\alpha>0$.
+For sufficiently large $m$, the original binary semantic affine log
+size is $\Omega_\alpha(mb)$, uniformly in $b\ge1$.
+\end{corollary}
+\begin{proof}
+Setting $t=\floor{\Delta/8}$ and $z=t/(8kb)$, the inequalities
+$2b\le t$, $3t+2<\Delta$, and $0<z\le1/4$ hold in the asymptotic
+regime. The resulting exponent $zt/2=t^2/(16kb)$ has order $mb$ up
+to multiplicative constants depending only on $\alpha$.
+\end{proof}
+
+\subsection{A coloring with determining fibers}
+
+We next construct a map from $b$ bits to $a$ bits with the property
+that every low-degree function on the full cube is uniquely
+determined by its restriction to \emph{any single} fiber.
+Gl\"aser~\cite[Proposition~5.14]{Glaeser} applies nearest-codeword
+decoding to ensure surjectivity after fixing a bounded number of
+coordinates, a property also studied in~\cite[Definition~3.5]{AR}. In
+our setting, however, injectivity of the restriction map is
+essential: parity, for instance, remains surjective even when all but
+one bit are fixed, yet over $\F_2$ a nonzero affine function vanishes
+on either fixed parity class.
+
+\begin{lemma}\label{lem:code}
+For $b\ge2a$ and $\ell=\floor{b/32}$, there is a map
+$\sigma_{b,a}:\cube b\to\cube a$ computable in time polynomial
+in $b+2^a$ such that every fiber determines $V_\ell$ on $b$ bits
+over every field.
+\end{lemma}
+\begin{proof}
+We construct $2^a$ centers greedily in sequence. To determine the
+next center, we select its bits from first to last, assigning each
+previously chosen center weight $32^u$, where $u$ is the number of
+coordinates on which it agrees with the prefix selected so far, and
+choosing the bit that minimizes the updated total weight (breaking
+ties in favor of zero). Because the two choices yield total weights
+summing to $33$ times the current sum, each step multiplies
+the total weight by at most $33/2$. The final total is at most
+\[
+ (2^a-1)(33/2)^b < 32^{b-2\ell}.
+\]
+The strict inequality follows from $33^{20}<2\cdot 32^{20}$ together
+with $20a+b+200\ell\le20b$, implying that every two distinct centers
+lie at Hamming distance strictly greater than $2\ell$. Since every
+intermediate weight sum has $O(a+b+1)$ bits, the greedy construction
+runs in the stated time.
+
+Given an input string, we output the index of a nearest center
+(starting from zero, breaking ties by least index, and writing the
+index least-significant bit first). By the separation bound, each
+fiber contains the Hamming ball of radius $\ell$ centered at its
+codeword. Because complementing coordinates preserves $V_\ell$, it
+suffices to check injectivity on the ball around the all-zero string.
+On strings of Hamming weight at most $\ell$, the evaluation matrix of
+squarefree monomials is the subset-incidence matrix on sets of size
+at most $\ell$, which is triangular with ones on the diagonal when
+ordered by cardinality.
+\end{proof}
+
+\paragraph{Realizing a coloring.}
+Let $b\le m-d$. To realize an arbitrary coloring
+$\tau:\cube b\to\cube d$ via a small-support involution, for each
+suffix $v\in\cube b$ we swap the pair of names
+\begin{equation}\label{eq:swap}
+              (0,0,v)\qquad\text{and}\qquad(\tau(v),0,v)
+\end{equation}
+partitioned into fields of lengths $d,m-d-b,b$, leaving coincident
+pairs and all other names fixed. The nontrivial transpositions are
+pairwise disjoint and move at most $2^{b+1}$ names in total.
+Restricting to names of the first form in~\eqref{eq:swap} recovers
+the coloring $\tau$, and the same mechanism applies when a position
+address is packed into the suffix.

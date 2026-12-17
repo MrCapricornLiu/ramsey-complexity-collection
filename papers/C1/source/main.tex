@@ -1,0 +1,91 @@
+% Use pdfLaTeX and BibTeX. Repeat pdfLaTeX until the references stabilize.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Many Vertex Names Must Move to Make Binary Clique Hard?},
+            pdfauthor={Chenghao Liu},
+            bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bs}{\setminus}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cube}[1]{\{0,1\}^{#1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Rp}{\mathrm{Res}(\oplus)}
+
+\title{How Many Vertex Names Must Move\\to Make Binary Clique Hard?}
+\author{Chenghao Liu\thanks{Peking University,
+  \href{mailto:chliu@stu.pku.edu.cn}{\texttt{chliu@stu.pku.edu.cn}}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study how much renaming vertices can change the refutation
+complexity of a binary clique formula. Let $c$ be the largest power
+of two at most $m/8$. In a balanced complete $c$-partite graph on
+$2^m$ vertices, a prefix of each name initially determines its part.
+For $0\le L\le2^m$, we maximize the minimum cost of refuting the
+existence of a clique of size $3m$ over all permutations that move
+at most $L$ names. Every position uses the same permutation.
+
+For regular resolution trees, the logarithm of the worst-case size
+is $\Theta(m+\min\{L,c\}\log m)$ for $L\le2c^2$ and
+$\Theta(m\log L)$ for $L\ge2c^2$. In the latter regime, a single
+explicit involution for each budget simultaneously forces polynomial
+calculus degree $\Omega(m\log L)$ over every field and refutation
+size $2^{\Omega(m\log L)}$ in resolution over parities, even when
+arbitrary sound two-premise affine inferences are allowed.
+Matching upper bounds hold for every admissible permutation.
+
+At $L=c$ the worst-case regular tree size already
+reaches $2^{\Theta(m\log m)}$, whereas polynomial calculus degree and
+the logarithms of both affine proof sizes remain linear in $m$
+through $L=3m-c$ and beyond. Once $c^{1+\delta}\le L<2c^2$ for any
+fixed $0<\delta\le1$, a sparse pigeonhole restriction yields matching
+bounds of order $m\log m$ for all three measures, while their
+asymptotic order at intermediate budgets such as $L=6m$ remains open.
+\end{abstract}
+
+\input{introduction}
+\input{models}
+\input{trees}
+\input{transfer}
+\input{colors}
+\input{board}
+\input{sparse}
+\input{parity}
+\input{capacity}
+\input{recursion}
+\input{closing}
+\input{contributions}
+
+\bibliographystyle{plain}
+\pdfbookmark[1]{References}{references}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{explicit}
+\input{verification}
+\end{document}

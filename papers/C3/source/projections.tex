@@ -1,0 +1,153 @@
+\section{Controlling the projections}\label{sec:post}
+
+Summing the upper bound~\eqref{eq:dom} along the forward sampling order
+would directly control marginals on initial segments, but our Janson
+estimate requires bounds on every subset $S$ of heavy positions. We
+therefore place the prescribed subset at the front and sum out the
+remaining positions in a tailored order. Because reordering alters the
+number of marks preceding each position, we cap the resulting products,
+bound their expectations uniformly, and then select a summation order
+that minimizes the excess above the cap.
+
+\subsection{Capped products}
+
+For any $j\notin U\subseteq H$ and threshold $b_*\ge0$, define
+\[
+       Z_{j,U}(b_*)=
+       \sum_v\pi_j^0(v)\min\left\{2^{b_*},
+                          \prod_{i\in U}V_{ij}(x_i,v)\right\}.
+\]
+Notice that this sum averages against the initial measure at $j$ even
+when its label has already been drawn, so it depends solely on the
+labels realized on $U$. Let $U_j^0$ denote the set of positions
+preceding $j$ in the actual sampling order.
+
+\begin{lemma}\label{lem:caps}
+Outside mass $o(1)$ on successful paths, the following hold
+simultaneously.
+\begin{align}
+ Z_{j,U_j^0\cup S}((1-3\sigma)m)&\le(1+n^{-\sigma/16})^h
+                &&(|S|\le\tau m,\ j\notin S),\label{eq:capshort}\\
+ Z_{j,U}(m)&\le 2^{1+r_*} n^{4\lambda}(1+n^{-\lambda/16})^h
+                &&(j\notin U).\label{eq:caplong}
+\end{align}
+Here $r_*$ is a fixed integer greater than $2A_0/\lambda$.
+\end{lemma}
+
+\begin{proof}
+In either regime, reveal the factors indexed by $U$ dynamically in the
+order in which those positions are sampled. Set $\delta=\sigma$ in the
+first case and $\delta=\lambda$ in the second, put $k_0=n^{-2\delta}$,
+and take $R_*=1$ and $R_*=2n^{4\lambda}$, respectively; in both cases
+we have $2\max_v\pi_j^0(v)2^{b_*}\le R_* k_0$.
+
+At each exposure step, every term in the running sum is multiplied by
+at most the newly revealed factor, since that factor is either zero or
+at least one. Whenever the current sum lies below $R_*/2$, the updated
+sum cannot exceed $R_*$. Otherwise, normalizing the summands produces a
+probability vector whose atoms are bounded by $k_0$; hence
+by~\eqref{eq:cut}, the multiplicative growth factor is at most
+$1+n^{-\delta/16}$ for all but at most $2n^\delta$ exceptional choices
+of the newly drawn label. Along any active history,~\eqref{eq:atom}
+bounds the conditional probability of drawing an exceptional label by
+$2n^{-\delta}$, and even when an exception occurs the running sum at
+most doubles.
+
+In the first regime, there are at most $hn^{\sigma/4}$ pairs to test,
+so a union bound across all steps rules out every exception outside
+mass $o(1)$. In the second regime, summing over all choices of
+exception times shows that any individual test encounters $r_*+1$ or
+more exceptions with probability at most $(2hn^{-\lambda})^{r_*+1}$,
+which easily survives a union bound over all $h2^h$ tests. In both
+arguments, path rejections can only decrease the failure mass.
+\end{proof}
+
+\subsection{The cost of reordering}
+
+For a given tuple and subset $S$, consider an ordering of $H\bs S$
+treating $S$ as already fixed; denote by $U_j$ the union of $S$ with
+the earlier positions in this ordering, and let $l'_j$ be the number of
+marks at $j$ coming from $U_j$.
+
+\begin{lemma}\label{lem:orders}
+For each tuple satisfying~\eqref{eq:realized} there is such an order
+with
+\[
+        e_F(S)+e_{B(x)}(S)+\sum_{j\notin S}\cl{l'_j-m}
+              \le z|S|+2\beta m^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Set $B=B(x)$. We first peel off all positions that can be placed with
+zero excess: repeatedly place last any position outside $S$ whose
+$B$-degree to the remaining positions (including $S$) is at most $m$.
+On the surviving subset $U$ outside $S$, compare an arbitrary ordering
+with its reverse. For every $j\in U$, the two preceding loads $l,l'$
+satisfy $l+l'\ge m$ by termination of the peeling step, and therefore
+\[
+             \cl{l-m}+\cl{l'-m}\le l+l'-m .
+\]
+Averaging over the two orderings shows that at least one of them incurs
+total excess at most $e_B(S\cup U)-e_B(S)-m|U|/2$. Adding the costs
+internal to $S$ yields an upper bound of
+\[
+       e_P(S)+e_P(S\cup U)-m|U|/2+2\beta m^2
+                        \le z|S|+2\beta m^2
+\]
+by~\eqref{eq:realized} and~\eqref{eq:capacity}.
+\end{proof}
+
+Call a heavy path \emph{good} if it succeeds and satisfies
+\eqref{eq:realized},~\eqref{eq:capshort}, and~\eqref{eq:caplong}; by
+the preceding lemmas, the total mass of good paths is at least
+$7/8-o(1)$.
+
+\begin{lemma}\label{lem:projectionlaw}
+Any subprobability dominated by the law on good paths and having
+mass at least $1/2$ satisfies~\eqref{eq:short} and~\eqref{eq:long}
+after normalization, with $K_0=3$ and $\gamma=a\tau/2$.
+\end{lemma}
+
+\begin{proof}
+Fix a partial tuple $x_S$. Relative to an ordering as above, the factor
+in~\eqref{eq:dom} at each position $j\notin S$ equals
+$\pi_j^0(x_j)\prod_{i\in U_j} V_{ij}(x_i,x_j)$; on every counted path
+the product of the $V_{ij}$ is positive and hence equals $2^{l'_j}$,
+which we factor
+into its capped value and the excess factor $2^{\cl{l'_j-b_*}}$. The
+remaining factors, internal to $S$, contribute
+\[
+                    2^{e_{B(x)}(S)}\prod_{i\in S}\pi_i^0(x_i).
+\]
+For any fixed ordering, the capped factors can be summed backward from
+the last position to the first using our upper bounds on $Z_{j,U_j}$:
+prefixes admitting no valid continuation contribute zero, while for any
+prefix with a valid continuation the cap bound holds on that
+continuation and depends only on the prefix, thereby bounding the sum
+over all surviving choices of $x_j$.
+
+When $s=|S|\le\tau m$, we keep the original sampling order on the
+remaining positions. Every preceding mark count is then at most
+$L_*+s\le (1-3\sigma)m$, so no excess arises above the short cap and
+the capped factors contribute at most
+$(1+n^{-\sigma/16})^{h^2}=1+o(1)$. Combining
+$e_{B(x)}(S)\le\binom s2$ with the initial atom bound $2/l_i$ and the
+overall prefactor $2(1+2\rho)^{h^2}=2+o(1)$ (which accounts for
+normalizing a subprobability of mass at least one half)
+establishes~\eqref{eq:short}.
+
+When $s>\tau m$, we instead use the cap $m$. Because the ordering
+supplied by Lemma~\ref{lem:orders} may depend on the full tuple, we
+select one such ordering per path and partition the paths into at most
+$h!$ classes according to their chosen order. Within any single class,
+the excess factors, the internal mark factor on $S$, and $2^{e_F(S)}$
+multiply to at most $2^{zs+2\beta m^2}$. Using $\pi_i^0(x_i)\le n^{-1+2\lambda}$ for every $i\in S$ and
+invoking~\eqref{eq:caplong} at each remaining position, we find that
+the base-two logarithm of the bound summed over all classes is at most
+\[
+        -ams+(6A_0\lambda+2\beta)m^2+O(m\log m)
+                                      \le -a\tau m^2/2
+\]
+by~\eqref{eq:small}, which proves~\eqref{eq:long}.
+\end{proof}

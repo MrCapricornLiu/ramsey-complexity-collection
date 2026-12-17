@@ -1,0 +1,268 @@
+\section{A lower bound on the number of inputs}\label{sec:mass}
+
+Converting the additive bound of Theorem~\ref{thm:main} into a
+relative guarantee requires only that $u=\Omega(m^2N^2)$. We establish
+this bound directly, allowing the clauses of a subformula to
+concentrate arbitrarily across position pairs.
+
+\begin{proposition}\label{prop:mass}
+For $m\ge2^{16}$, except with probability at most $4/N$,
+simultaneously in every labeling, $\Psi_G$ is unsatisfiable and
+every collection of at most $m^2N^2/2^{32}$ of its clauses has
+a satisfying assignment for each prescribed value of the selector.
+\end{proposition}
+
+Because every homogeneous ordered tuple must be injective, the first
+assertion follows immediately from the first-moment bound
+\begin{equation}\label{eq:first}
+ \Prb[\Psi_G\text{ satisfiable}]\le
+  2N^k2^{-\binom k2}\le 1/N \qquad(m\ge2).
+\end{equation}
+For the second assertion, fix the selector value. Finding a satisfying
+assignment amounts to choosing one vertex at each position while
+avoiding a prescribed collection of forbidden pairs across
+positions---an independent transversal problem. Because the clause
+budget permits even the average degree within a part to reach order
+$kN$, the setting lies well outside the per-part regime of Glock and
+Sudakov \cite[Theorem~1.2]{GS}. Instead, we exploit the fact that
+between \emph{every} pair of parts a copy of the same random graph
+relation remains completely allowed.
+
+Our approach assigns each allowed pair a weight between one and two so
+that, on average over rows, weighted row sums closely match the
+uniform distribution against every fixed column test; selecting
+vertices sequentially then preserves the total weight available at
+future positions. The main obstacle is that successive updates can
+concentrate this weight onto a small subset of labels. To prevent
+collapse, we cap the weights and control the mass lost to clipping
+through a second-moment potential, ordering the positions so that this
+second moment depends only on the global density of forbidden pairs.
+
+\subsection{A pseudorandomness test on the graph}
+
+Throughout this appendix suppose $m\ge 2^{16}$. Let $x,z$ range over
+vertices of the graph, with all expectations in these variables
+uniform unless specified otherwise. Identifying relations with their
+indicator functions, write $\langle f,g\rangle=\E_{x,z} f(x,z)g(x,z)$
+and $b_+=\max(b,0)$. For a fixed color $c$, let $H(x,z)$ indicate the
+event that $x\ne z$ and the adjacency bit equals $c$, and set the
+local parameters
+\[
+ K=2^{\floor{m/128}},\quad B=K^2,\quad
+ \delta=K^{-12},\quad T=4K^{24},\quad L=m/4096.
+\]
+Define a \emph{test} to be a function $v(x,z)=\sigma(x)\one_Y(z)$
+where $\sigma$ takes values in $\{-1,1\}$ and $Y$ is an arbitrary
+subset of vertices. We impose the condition that for every sequence
+of $T$ tests,
+\begin{equation}\label{eq:pseudo}
+ \langle 2H-1,P_+\rangle\ge-\delta T/4,
+ \qquad P=\sum_{\ell=1}^T v_\ell .
+\end{equation}
+
+\begin{lemma}\label{lem:rectangle}
+For $m\ge 2^{16}$ and each fixed color, \eqref{eq:pseudo} fails
+with probability at most $1/N$.
+\end{lemma}
+\begin{proof}
+Fix a sequence of tests and multiply the inner product by $N^2$. The
+diagonal entries contribute at least $-NT$, while the off-diagonal
+terms form a sum $X$ of independent uniform signs weighted by
+$P_+(x,z)+P_+(z,x)$ across unordered pairs. Consequently
+$\E\exp(-\lambda X)\le\exp(2\lambda^2T^2N^2)$ via
+$\cosh r\le\exp(r^2/2)$. Since $\delta N\ge8$, violating the bound
+forces $X<-\delta TN^2/8$. Setting $\lambda=\delta/(32T)$ and taking
+a union bound over all sequences of tests gives failure probability
+at most
+\[
+                2^{2NT}\exp(-\delta^2 N^2/512)\le 2^{-m}.
+\]
+Here the final inequality holds because $N\ge8192K^{48}$ implies
+$\delta^2N^2/512\ge16NK^{24}$, whereas $2NT=8NK^{24}$. Moreover, the
+family of tests is invariant under permuting the vertices.
+\end{proof}
+
+\subsection{Completing a table of allowed pairs}
+
+The construction below follows the dense-model strategy of matching
+distinguishers with a bounded model \cite[Theorem~1.1]{RTTV} via the
+projected updates of boosting \cite[Section~IV]{TTV}, adapted to
+allow the admissible interval to collapse to a singleton at forbidden
+pairs; we derive the quantitative bound directly from
+\eqref{eq:pseudo}.
+
+\begin{lemma}\label{lem:completion}
+Assume \eqref{eq:pseudo}. For any indicator $D\le 1-H$ there is a
+table $W=1-D+R$ with $0\le R\le 1-D$ such that for $0\le f\le b$,
+\begin{equation}\label{eq:cut}
+         \E_x\big|\E_z f(z)(W(x,z)-1)\big|\le b\delta .
+\end{equation}
+In particular $\E R\le\E D+\delta$.
+\end{lemma}
+\begin{proof}
+It suffices to produce a feasible table satisfying
+$\langle v,D-R\rangle\le\delta$ for every test: choosing row signs to
+realize the absolute values for $D-R$ and retaining only the columns
+with positive signed means, setting their multipliers to $b$ and all
+others to zero can only increase the expectation.
+
+We construct such a table iteratively, initializing $R=0$ and
+correcting one violated test at a time. Whenever a test $v$ fails the
+inequality, add $\delta v$ to $R$ and project every entry back onto
+its admissible interval $[0,1-D]$. For any fixed feasible table $R_*$,
+the mean square distance to $R_*$ changes by at most
+\[
+             -\delta^2+2\delta\langle v,D-R_*\rangle ,
+\]
+as follows from expanding the square before projection and noting
+that $\langle v,v\rangle\le1$ while projection onto a convex set is
+nonexpansive. Suppose the iteration persisted for $T$ steps with sum
+$P$, and set $R_*=(1-D)\one_{\{P\ge0\}}$. The pointwise bound
+$P(D-R_*)\le -(2H-1)P_+$ holds everywhere, because $D$ and $H$ have
+disjoint supports. Since the initial squared distance is at most one,
+\eqref{eq:pseudo} would force the squared distance after those steps
+to be at most $1-T\delta^2/2<0$, a contradiction. Thus the procedure
+terminates with a valid table, and setting $f=1$ yields the final
+claim.
+\end{proof}
+
+\subsection{Sequential vertex selection}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mass}]
+Fix a color and assume \eqref{eq:pseudo}. Let $D_{ij}(x,z)$ indicate
+whether a chosen clause forbids the ordered pair of vertices at
+positions $i,j$ for this color, symmetrized by setting
+$D_{ji}(z,x)=D_{ij}(x,z)$ and $D_{ii}=0$. Every table is disjoint
+from $H$, and together they satisfy
+\[
+                \sum_{i,j}\E D_{ij}\le m^2/2^{31}.
+\]
+Apply Lemma~\ref{lem:completion} separately to each table to obtain
+$W_{ij},R_{ij}$ (no symmetry between transposed tables is needed),
+and define
+\[
+          r_{ij}(z)=\E_x R_{ij}(x,z),\qquad
+          b_j(z)=\sum_i r_{ij}(z).
+\]
+We make use of the parameter bounds $K\ge 16k$, $K\ge192$, and
+$\exp(4L)\le K$, which follow from $2^n\ge8192(n+1)$ for all $n\ge20$
+(by induction) together with $\ln 2\ge1/2$. Summing the expectation
+bounds from the lemma gives
+\[
+     \sum_j\E b_j\le m^2/2^{31}+k^2\delta\le L^2/4.
+\]
+
+\paragraph{Priority ordering and admissible lists.}
+Place all positions with $\E b_j>L/4$ first; there are at most $L$
+such \emph{heavy} positions, and we allow all vertex labels at each
+of them. At every remaining (\emph{light}) position, retain only the
+labels satisfying $b_j(z)\le L$, which by Markov's inequality comprise
+at least three-quarters of all vertices. Write $i\preceq j$ whenever
+$i$ is heavy or $j$ is light. For every label in the list at $j$,
+\begin{equation}\label{eq:lists}
+              \sum_{i\preceq j} r_{ij}(z)\le L .
+\end{equation}
+Indeed, for a heavy $j$ this bound follows from $r_{ij}\le1$, while
+for a light $j$ it follows directly from the definition of the
+admissible list.
+
+\paragraph{Weights and potential function.}
+Let $S$ denote the set of unassigned positions, and maintain for each
+position $j$ a label weight function $0\le w_j\le B$, initialized to
+the indicator of its admissible list. Whenever we select a vertex $x$
+at a position $i\in S$, set $S'=S\bs\{i\}$, update
+\begin{equation}\label{eq:cap}
+          w'_j(z)=\min\{B,w_j(z)W_{ij}(x,z)\}\qquad (j\in S').
+\end{equation}
+All other weights remain unchanged. Because a zero weight can never
+become positive again, selecting only labels of positive weight at
+each step guarantees that all chosen clauses are satisfied.
+
+For every label $z$ on the list at $j$, define
+\[
+    U_j^S(z)=\exp\Big(4\sum_{i\in S,\ i\preceq j}r_{ij}(z)\Big),
+\]
+and set this factor to one off the list; by \eqref{eq:lists},
+$1\le U_j^S\le K$ everywhere. Introduce the mass deficits and
+compensation excesses
+\[
+ d_j=(3/4-\E w_j)_+,\quad
+ e_{ij}(z)=\big(\E_x w_i(x)R_{ij}(x,z)-r_{ij}(z)\big)_+,\quad
+ E_*=\sum_{i,j}\E_z e_{ij}(z).
+\]
+Here $E_*$ sums over all position pairs (including already assigned
+positions). Intuitively, $d_j$ monitors total weight loss, the second
+moment of $w_j$ controls concentration, and the excess terms track how
+the expected compensation shifts when the next label is sampled
+proportionally to its current weight. Combine these quantities into
+the potential
+\[
+ \Phi=\sum_{j\in S}\big(Bd_j+\E_z w_j(z)^2 U_j^S(z)\big)
+                      +4B^2K|S|E_* .
+\]
+At initialization all deficits and excesses vanish, giving
+$\Phi\le kK$. Whenever $\Phi<B/4$, every unassigned position retains
+average weight $\E w_j>1/2$.
+
+\paragraph{Potential evolution in one step.}
+Choose a position $i$ of highest priority in $S$, so that $i\preceq j$
+for all $j\in S'$, and sample $x$ according to the density
+$p(x)=w_i(x)/\E w_i$ with respect to the uniform measure, noting that
+$p\le 2w_i\le 2B$. For any function $0\le f\le b$ independent of this
+draw, \eqref{eq:cut} implies
+\begin{equation}\label{eq:avcut}
+   \E_{x\sim p}\big|\E_z f(z)(W_{ij}(x,z)-1)\big|
+                        \le 2Bb\delta .
+\end{equation}
+Applying this bound to each excess $e_{j\ell}(v)$ with $j\in S'$ using
+$f(z)=w_j(z)R_{j\ell}(z,v)$ and $b=B$---and observing that clipping can
+only decrease this nonnegative average while the positive part rises
+by at most the pre-clipping absolute change---yields
+\begin{equation}\label{eq:excess}
+                   \E_{x\sim p} E_*'\le E_*+2k^2 B^2\delta .
+\end{equation}
+
+Now fix $j\in S'$, abbreviate $w=w_j$, $W=W_{ij}$, $R=R_{ij}$, and
+$U=U_j^{S'}$, and write $\widetilde w(z)=w(z)W(x,z)$. Clipping
+$\widetilde w$ down to $w'_j$ raises the deficit term by at most
+$B\E_z(\widetilde w-w'_j)$, whereas it lowers the quadratic term by
+at least as much because $\widetilde w^2-B^2\ge B(\widetilde w-B)$
+and $U\ge1$ wherever clipping occurs; we may therefore analyze the
+sum of these two terms prior to clipping.
+
+Before clipping, the expected increase in the linear deficit term is
+at most $2B^3\delta$, by \eqref{eq:avcut} with $f=w$. For the
+quadratic term, the pointwise inequality $W^2\le W+2R$ together with
+$\E_{x\sim p}R(x,z)\le 2(r_{ij}(z)+e_{ij}(z))$ and \eqref{eq:avcut}
+applied to $f=w^2 U$ yields
+\begin{align*}
+ \E_{x\sim p}\E_z \widetilde w^2 U
+ &\le \E_z w^2U(1+4r_{ij})+2B^3K\delta+4B^2K\E_z e_{ij}\\
+ &\le \E_z w^2 U_j^S+2B^3K\delta+4B^2K\E_z e_{ij}.
+\end{align*}
+Here the second line uses $1+4r_{ij}\le\exp(4r_{ij})$, matching
+precisely the factor removed from $U_j^S$ at every label with $w>0$.
+
+Summing these two-term bounds over all remaining positions adds at
+most $4kB^3K\delta+4B^2K E_*$ above the previous sum. The second
+summand is absorbed by the unit decrease in $|S|$ inside the final
+term of $\Phi$, so combining with \eqref{eq:excess} gives
+\[
+            \E_{x\sim p}\Phi'
+             \le \Phi+4kB^3K\delta+8k^3B^4K\delta .
+\]
+Hence there exists a label $x$ of positive weight achieving at most
+this expectation. Across all $k$ steps, the potential divided by $B$
+remains bounded by
+\[
+                   k/K+4k^2/K^7+8k^4/K^5<1/4 .
+\]
+This validates every step of the selection and produces a satisfying
+assignment for the prescribed selector value.
+
+Applying Lemma~\ref{lem:rectangle} to both colors together with
+\eqref{eq:first} yields a combined failure probability of at most
+$3/N$, within the stated bound, and because the entire construction is
+deterministic given these graph properties, the conclusion holds
+simultaneously for all clause subfamilies and all vertex labelings.
+\end{proof}

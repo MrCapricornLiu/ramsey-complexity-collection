@@ -1,0 +1,67 @@
+% Use pdfLaTeX and BibTeX. Repeat pdfLaTeX until the references stabilize.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Multicolor Ramsey Lower Bounds for Cliques of Orders Four and Six},
+            pdfauthor={Chenghao Liu},
+            bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bs}{\setminus}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+
+\title{Multicolor Ramsey Lower Bounds\\for Cliques of Orders Four and Six}
+\author{Chenghao Liu\thanks{Peking University,
+  \href{mailto:chliu@stu.pku.edu.cn}{\texttt{chliu@stu.pku.edu.cn}}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $R_k(t)$ denote the diagonal $k$-color Ramsey number for $K_t$.
+We prove that for an absolute constant $c>0$ and all sufficiently
+large $k$,
+\[
+ R_k(4)\ge \left(\frac{c k^{4/9}}{(\log k)^{4/3}}\right)^k,
+ \qquad
+ R_k(6)\ge \left(\frac{c k^{19/27}}{(\log k)^{19/9}}\right)^k .
+\]
+Taking lexicographic powers of the known coloring without monochromatic
+triangles yields leading exponents $1/3$ and $2/3$ in place of $4/9$
+and $19/27$. We improve both exponents by maintaining a color-specific
+vertex partition at each stage. Whenever a monochromatic clique spans
+two blocks, a single vertex in one block determines the unique part of
+the partition containing all vertices of the clique in the other block,
+limiting that block's contribution. Each stage also produces new
+partitions suitable for the next iteration.
+\end{abstract}
+
+\input{introduction}
+\input{lift}
+\input{bounds}
+\input{contributions}
+
+\bibliographystyle{plain}
+\pdfbookmark[1]{References}{references}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{verification}
+\end{document}

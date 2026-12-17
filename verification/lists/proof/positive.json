@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.Transversal.small_families",
+    "Ramsey.Transversal.total",
+    "Ramsey.Transversal.dense",
+    "Ramsey.Transversal.upper",
+    "Ramsey.Transversal.ambient_dense",
+    "Ramsey.Transversal.ambient_upper",
+    "Ramsey.Transversal.sampling",
+    "Ramsey.Transversal.one_step",
+    "Ramsey.Transversal.reserve_bound",
+    "Ramsey.Transversal.score_count",
+    "Ramsey.Transversal.order",
+    "Ramsey.Transversal.fill",
+    "Ramsey.Transversal.reservoir_bound",
+    "Ramsey.Transversal.asymptotic",
+    "Ramsey.Transversal.template",
+    "Ramsey.Transversal.moment",
+    "Ramsey.Transversal.cost",
+    "Ramsey.Transversal.ambient_moment",
+    "Ramsey.Transversal.ambient_cost",
+    "Ramsey.Transversal.peel",
+    "Ramsey.Transversal.round_lists",
+    "Ramsey.Transversal.scales"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

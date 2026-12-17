@@ -1,0 +1,4 @@
+Ramsey.CliqueScale.result	Ramsey.CliqueScale.Goal
+Ramsey.CliqueLift.result	Ramsey.CliqueLift.LiftGoal
+Ramsey.CliqueCover.result	Ramsey.CliqueCover.Goal
+Ramsey.CliqueScale.packing	Ramsey.CliqueScale.PackingGoal

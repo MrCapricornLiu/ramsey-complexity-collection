@@ -1,0 +1,150 @@
+Thu Dec 17 05:07:35 UTC 2026
+cellTree inputs 110 source.sha256 d160b0f1c7bec9ca25090ccb9b86abab48766c1574c3afa07d0261fbd7e74d39
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+staged <B>/formal
+No previous local .lake/build True
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+is not definitionally equal to the right-hand side
+Rejected the incorrect statement as expected.
+✔ [9047/9155] Built Ramsey.Definitions (16s)
+✔ [9048/9155] Built Ramsey.Model (16s)
+✔ [9049/9155] Built Ramsey.CountBlocks (17s)
+✔ [9050/9155] Built Ramsey.CodeBounds (27s)
+✔ [9051/9155] Built Ramsey.Packing (28s)
+✔ [9052/9155] Built Ramsey.Interpolate (19s)
+✔ [9053/9155] Built Ramsey.Rank (23s)
+✔ [9054/9155] Built Ramsey.Sampling (24s)
+✔ [9055/9155] Built Ramsey.Polynomial (26s)
+✔ [9056/9155] Built Ramsey.Parity (17s)
+✔ [9057/9155] Built Ramsey.Coordinate (20s)
+✔ [9058/9155] Built Ramsey.Challenge (22s)
+✔ [9059/9155] Built Ramsey.Bounds (15s)
+✔ [9060/9155] Built Ramsey.Adaptive (17s)
+✔ [9061/9155] Built Ramsey.Expose (16s)
+✔ [9062/9155] Built Ramsey.Partition (29s)
+✔ [9063/9155] Built Ramsey.Transport (30s)
+✔ [9064/9155] Built Ramsey.GraphModel (18s)
+✔ [9065/9155] Built Ramsey.Tail (19s)
+✔ [9066/9155] Built Ramsey.Pairing (19s)
+✔ [9067/9155] Built Ramsey.Descent (29s)
+✔ [9068/9155] Built Ramsey.Asymptotic (25s)
+✔ [9069/9155] Built Ramsey.Union (23s)
+✔ [9070/9155] Built Ramsey.Numerics (20s)
+✔ [9071/9155] Built Ramsey.Embedding (17s)
+✔ [9072/9155] Built Ramsey.Disjoint (20s)
+✔ [9073/9155] Built Ramsey.Gate (20s)
+✔ [9074/9155] Built Ramsey.FirstMoment (24s)
+✔ [9075/9155] Built Ramsey.Calculus (21s)
+✔ [9076/9155] Built Ramsey.Glue (23s)
+✔ [9077/9155] Built Ramsey.SimpleModel (21s)
+✔ [9078/9155] Built Ramsey.Substitution (21s)
+✔ [9079/9155] Built Ramsey.Retention (24s)
+✔ [9080/9155] Built Ramsey.RamseyFormula (18s)
+✔ [9081/9155] Built Ramsey.Evaluate (18s)
+✔ [9082/9155] Built Ramsey.Semantics (19s)
+✔ [9083/9155] Built Ramsey.RowRank (19s)
+✔ [9084/9155] Built Ramsey.Grading (23s)
+✔ [9085/9155] Built Ramsey.EquationPack (23s)
+✔ [9086/9155] Built Ramsey.Detection (22s)
+✔ [9087/9155] Built Ramsey.Leaf (15s)
+✔ [9088/9155] Built Ramsey.Flat (18s)
+✔ [9089/9155] Built Ramsey.Drop (16s)
+✔ [9090/9155] Built Ramsey.Clique (14s)
+✔ [9091/9155] Built Ramsey.Weighted (18s)
+✔ [9092/9155] Built Ramsey.RamseyPC (19s)
+✔ [9093/9155] Built Ramsey.Common (18s)
+✔ [9094/9155] Built Ramsey.Simulation (15s)
+✔ [9095/9155] Built Ramsey.Lift (20s)
+✔ [9096/9155] Built Ramsey.DepthFour (23s)
+✔ [9097/9155] Built Ramsey.Products (18s)
+✔ [9098/9155] Built Ramsey.MainBound (26s)
+✔ [9099/9155] Built Ramsey.CubeBasis (26s)
+✔ [9100/9155] Built Ramsey.ProductCover (19s)
+✔ [9101/9155] Built Ramsey.RobustNumbers (25s)
+✔ [9102/9155] Built Ramsey.Bridge (28s)
+✔ [9103/9155] Built Ramsey.Amplification (25s)
+✔ [9104/9155] Built Ramsey.FieldLayer (18s)
+✔ [9105/9155] Built Ramsey.LargeWidth (24s)
+✔ [9106/9155] Built Ramsey.Solution (16s)
+✔ [9107/9155] Built Ramsey.FieldRank (23s)
+✔ [9108/9155] Built Ramsey.Robust (19s)
+✔ [9109/9155] Built Ramsey.FieldMultiplier (20s)
+✔ [9110/9155] Built Ramsey.FieldSemantic (15s)
+✔ [9111/9155] Built Ramsey.ResPC (14s)
+✔ [9112/9155] Built Ramsey.NormEquation (18s)
+✔ [9113/9155] Built Ramsey.EquationShort (29s)
+✔ [9114/9155] Built Ramsey.SingleZero (27s)
+✔ [9115/9155] Built Ramsey.EquationRamsey (19s)
+✔ [9116/9155] Built Ramsey.Local.Model (12s)
+✔ [9117/9155] Built Ramsey.Local.Convert (16s)
+✔ [9118/9155] Built Ramsey.Local.Tail (22s)
+✔ [9119/9155] Built Ramsey.Local.Short (32s)
+✔ [9120/9155] Built Ramsey.Local.Dual (22s)
+✔ [9121/9155] Built Ramsey.Local.Weight (20s)
+✔ [9122/9155] Built Ramsey.Local.Color (22s)
+✔ [9123/9155] Built Ramsey.Local.Dag (19s)
+✔ [9124/9155] Built Ramsey.Local.Tree (15s)
+✔ [9125/9155] Built Ramsey.Local.Risk (19s)
+✔ [9126/9155] Built Ramsey.Local.Simulate (24s)
+✔ [9127/9155] Built Ramsey.CellTree.CellGoal (24s)
+✔ [9128/9155] Built Ramsey.Local.Screen (26s)
+✔ [9129/9155] Built Ramsey.Local.Result (24s)
+✔ [9130/9155] Built Ramsey.CellBasis.Dual (24s)
+✔ [9131/9155] Built Ramsey.CellBasis.Ball (24s)
+✔ [9132/9155] Built Ramsey.CellRate.Half (13s)
+✔ [9133/9155] Built Ramsey.CellBasis.Rank (27s)
+✔ [9134/9155] Built Ramsey.CellBasis.Literal (14s)
+✔ [9135/9155] Built Ramsey.Local.Batch (34s)
+✔ [9136/9155] Built Ramsey.CellRate.Ratio (18s)
+✔ [9137/9155] Built Ramsey.CellBasis.Trim (21s)
+✔ [9138/9155] Built Ramsey.CellRate.Tail (21s)
+✔ [9139/9155] Built Ramsey.CellBasis.Hall (24s)
+✔ [9140/9155] Built Ramsey.Local.Search (40s)
+✔ [9141/9155] Built Ramsey.CellRate.Pieces (17s)
+✔ [9142/9155] Built Ramsey.CellBasis.Evaluations (16s)
+✔ [9143/9155] Built Ramsey.CellTree.Goal (16s)
+✔ [9144/9155] Built Ramsey.CellRate.Result (19s)
+✔ [9145/9155] Built Ramsey.CellBasis.Optimal (19s)
+✔ [9146/9155] Built Negative (17s)
+✔ [9148/9155] Built Ramsey.CellTree.Refine (16s)
+✔ [9149/9155] Built Ramsey.CellBasis.Result (16s)
+✔ [9150/9155] Built Ramsey.CellTree.Labels (18s)
+✔ [9151/9155] Built Ramsey.CellTree.Inside (14s)
+✔ [9152/9155] Built Ramsey.CellTree.Assemble (14s)
+✔ [9153/9155] Built Ramsey.CellTree.Result (12s)
+✔ [9154/9155] Built Ramsey (13s)
+Build completed successfully (9155 jobs).
+	Command being timed: "python3 -IBS <LEAN-LAUNCHER> lake -d <B>/formal build Ramsey Negative"
+	User time (seconds): 1409.82
+	System time (seconds): 385.31
+	Percent of CPU this job got: 179%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:41.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3010856
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 67
+	Minor (reclaiming a frame) page faults: 21979460
+	Voluntary context switches: 228322
+	Involuntary context switches: 172985
+	Swaps: 0
+	File system inputs: 182056
+	File system outputs: 1240320
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Thu Dec 17 05:24:50 UTC 2026
+Build completed with sources unchanged.

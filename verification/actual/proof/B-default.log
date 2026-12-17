@@ -1,0 +1,17 @@
+actual inputs 39 source.sha256 1dd781e1f15d9dd98052fb968c6e4063e44f567472ebc4408ad4a5d10b7bae02
+Exact type checks passed for 3 theorem-goal pairs.
+Audited 35 local modules, 653 distinct declarations, 656 module entries.
+Closed named targets use 267 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 8 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 36), ('def', 203), ('ind', 12), ('rec', 12), ('thm', 390)]
+Thu Dec 17 04:55:05 UTC 2026
+Local copy of the pinned dependencies ready.
+Resolving dependencies
+Building and exporting
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice
+Exit 0. Seconds 20799.53. Max RSS 10396452 KiB.
+Thu Dec 17 10:47:12 UTC 2026
+Completed default without modifying the sources.

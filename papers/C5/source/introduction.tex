@@ -1,0 +1,144 @@
+\section{Introduction}
+
+In a semantic proof system, an initial line may be either an input
+equation itself or a semantic consequence of a single input. Under
+line-count complexity, this distinction is immaterial: replacing
+each weakened initial line by its underlying input preserves the
+validity of every subsequent inference without adding proof nodes.
+When complexity is measured instead by the number of distinct
+polynomial products used to display the lines, however, the two
+conventions diverge: a weakened initial line can reuse products
+already paid for elsewhere in the proof, whereas representing the
+input equation itself may force additional products.
+
+We study this phenomenon in the product-count model of
+Alekseev et al.~\cite[Section~2]{AIR}. Let $\Omega=\{0,1\}^M$, and
+let $\cA$ be a finite family of polynomials over the binary field
+whose equations $p=0$ ($p\in\cA$) have no common solution in
+$\Omega$. Identifying polynomials over $\B$ with their induced
+functions on $\Omega$, we measure degree by the unique multilinear
+representative. A \emph{line} is an equation $h=0$ presented by
+expressing $h$ as a sum of products whose factors have degree at
+most $a$, where $a$ is a nonnegative integer; a product may have
+any number of factors (possibly zero), with the empty product equal
+to $1$ and the empty sum equal to $0$. A \emph{proof} is a sequence
+of lines ending with $1$ in which every line is either initial or
+inferred from two (not necessarily distinct) earlier lines $f,g$ by
+the semantic rule
+\[
+          \supp(h)\subseteq\supp(f)\cup\supp(g),
+          \qquad \supp(f)=\{x:f(x)\ne0\}.
+\]
+Lines may be reused arbitrarily often. The cost of a proof is the
+number of distinct nonzero product functions occurring in the
+chosen displays of \emph{all} lines, including the initial lines
+and the final line, so that the same product appearing in multiple
+displays is charged only once.
+
+We write $S_a$ for the minimum cost when every initial line is
+\emph{strict}, meaning $h\in\cA$ (with any valid display of that
+function permitted), and $W_a$ for the minimum cost under
+\emph{weakened} initial lines, where each initial line need only
+satisfy $\supp(h)\subseteq\supp(p)$ for some $p\in\cA$, paralleling
+the abstract DAG model of~\cite[Section~2.1]{GGKS}; by convention,
+the minimum over an empty set of proofs is $+\infty$. Let $u$
+denote the minimum cardinality of a subfamily with no common zero;
+when the inputs are clause falsity indicators, $u$ is the minimum
+size of an unsatisfiable subformula.
+
+\begin{theorem}\label{thm:general}
+Suppose $\cA$ has no common zero and $a$ is at least the largest
+input degree. Then
+\[
+         W_a=u,\qquad u\le S_a\le u+\floor{M/2}.
+\]
+A weakened proof attains $u$ products and $2u-1$ lines
+simultaneously. The strict upper bound can be attained with
+clause inputs for every positive $M$.
+\end{theorem}
+
+When the factor-degree bound covers the input degrees,
+Section~\ref{sec:price} gives an exact formula for $S_a$. We
+minimize over families of inputs whose supports cover the cube.
+Each family costs the dimension of its span plus half the minimum
+number of tests from that span needed to cover the cube, rounded
+down. This minimum test count is the
+covering dimension of the corresponding binary linear
+code~\cite{Britz}, or equivalently the critical exponent of the
+represented binary matroid~\cite[p.~612]{Kung}. The minimum runs over \emph{all} covers.
+Appendix~\ref{app:extra} shows that even a unique inclusion-minimal
+cover can be far from optimal.
+
+\paragraph{Binary Ramsey formulas.}
+Let $N=2^m$ and $k=3m$. Following the binary encoding of Lauria,
+Pudl\'ak, R\"odl, and Thapen~\cite{LPRT}, we associate a system of
+Boolean equations to a simple graph $G$ on $N$ vertices as follows.
+Each of $k$ positions uses $m$ bits to name a vertex via a common
+vertex bijection, while one additional bit selects between a clique
+and an independent set. For every pair of distinct positions, there
+is one input forbidding each vertex collision (independently of the
+branch bit) and, for each ordered pair of distinct vertices, one
+input forbidding that pair in the branch inconsistent with its
+adjacency; each input polynomial is the indicator of the specified
+bit assignment. Thus $M=3m^2+1$, the maximum input degree is
+$2m+1$, and the formula is unsatisfiable precisely when $G$ has no
+homogeneous set of size $3m$.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large integer $m$ there is a graph on
+$2^m$ vertices with no homogeneous set of size $3m$ such that
+under every common vertex labeling, for every factor bound $a$, and
+every strict proof of cost $S$,
+\[
+                    S-u>2^{-56}m^2 .
+\]
+Consequently, for every $a\ge2m+1$ the worst value of $S_a-W_a$
+on unsatisfiable binary Ramsey formulas is $\Theta(m^2)$,
+with absolute constants.
+\end{theorem}
+
+Although this separation is additive---and an increase linear in
+the number of variables can be small relative to the minimum cover
+size---it attains the maximum order permitted by the general upper
+bound. Whereas earlier work on random binary Ramsey formulas
+establishes lower bounds on polynomial calculus degree and on the
+number of nodes in resolution over parities~\cite{Ramsey}, our
+construction tailors the host graph directly to the strictness
+penalty; whether the same additive separation holds with high
+probability for $G(N,1/2)$ remains open.
+
+\paragraph{From a proof to a detection problem.}
+From any strict refutation we extract a covering list of linear
+combinations of its input polynomials, consisting of at most one
+test for the final contradiction together with at most two tests
+for each product charged beyond the input rank. Restricting to the
+clique branch and stacking these test values into a single binary
+vector produces a vector-valued table on pairs of positions in
+which each violated pair contributes one vector. Since the list
+covers every assignment, the vector sum must be nonzero even when
+several pairs are violated.
+
+We first isolate this cancellation-avoidance problem on a random
+multipartite graph with $r$ parts on each side. While reserving one
+coordinate per pair of opposite parts trivially suffices,
+Theorem~\ref{thm:detect} proves that all $r^2$ bits are necessary
+with high probability, even when the test is chosen adaptively
+after observing the graph. The proof rests on a matching estimate
+uniform over arbitrary bounded weights on the remaining pairs
+(Sections~\ref{sec:matching} and~\ref{sec:patterns}).
+
+\paragraph{Embedding the detection problem.}
+Transferring this lower bound to a binary Ramsey formula requires
+extending every data transversal with a missing cross edge to a
+full assignment on all remaining positions without introducing new
+violations. The central obstacle is that equipping the host graph
+with all such extensions risks creating a forbidden large clique
+that draws multiple vertices from the same part. We resolve this
+tension via a randomly labeled variant of the ordered graph
+construction of Brada\v{c}~\cite[Section~3]{Bradac}: its maximum
+cliques interpolate arbitrary linear maps to supply the required
+extensions, and the extra vertices chosen from occupied parts impose
+linear constraints that collectively reduce the dimension
+available to a common auxiliary clique. Sections~\ref{sec:guard}
+and~\ref{sec:assembly} construct these auxiliary gadgets and
+balance the two competing constraints.

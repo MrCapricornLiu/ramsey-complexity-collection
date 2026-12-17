@@ -1,0 +1,16 @@
+compiler inputs 14 source.sha256 84306ccfc7a3b2f48bf20de4eaa846e10f03ad18ed4071e42c00cf78b7f42828
+Inspect <VERIFY>/Types.lean at Thu Dec 17 03:49:28 UTC 2026
+be35dee74c9474d56f8e2e8f4d83cf06b301a7b988420884415d8f41b7c5f42f  <B>/types.txt
+Inspect <B>/Audit.lean at Thu Dec 17 03:49:45 UTC 2026
+9e6a6e5df355c300c6e1c854100a433431cf3fdd0ec4c38a39a023dd61c063cc  <B>/axioms.txt
+Inspect <VERIFY>/Inventory.lean at Thu Dec 17 03:50:01 UTC 2026
+c17ef3e4a29597c7376ae011ee142100f0528045134a32f324e0bfd5518fd141  <B>/inventory.tsv
+Inspect <VERIFY>/Signatures.lean at Thu Dec 17 03:50:17 UTC 2026
+0a7043a9e82d60e97e418566a50799db1fbf3dc838875a4b0063ccea398c91f3  <B>/signatures.jsonl
+Exact type checks passed for 2 theorem-goal pairs.
+Audited 10 local modules, 276 distinct declarations, 276 module entries.
+Closed named targets use 72 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 8 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 28), ('def', 88), ('ind', 8), ('rec', 8), ('thm', 144)]
+Thu Dec 17 03:50:31 UTC 2026

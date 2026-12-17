@@ -1,0 +1,138 @@
+\section{Comparing patterns}\label{sec:patterns}
+
+\begin{proof}[Proof of Theorem~\ref{thm:detect}]
+Assign sign $+1$ to each edge between distinct parts and sign $-1$
+to each nonedge. We first establish two quasirandom properties of
+the graph that hold with high probability before any test is
+chosen.
+
+First, Lemma~\ref{lem:match} applies simultaneously to the sign
+matrices along every nonempty matching between left and right
+parts, as there are at most $r^{2s}$ matchings of size $s$.
+Second, within any single part, the number of vertices having
+prescribed signs to any $q$ vertices chosen from $q$ other distinct
+parts is
+\[
+                         (1\pm n^{-1/8}) n2^{-q}
+                    \qquad(0\le q\le2r-1)
+\]
+simultaneously for all choices. For each fixed requirement this
+count is binomial with mean at least $n2^{-2r}$, so the
+multiplicative Chernoff bound gives failure probability at most
+$2\exp(-n^{3/4}2^{-2r}/3)$, which suffices for a union bound over
+the $\exp(O((\ln n)^2))$ requirements.
+
+Fix a graph enjoying both properties. For any subsystem
+$\cB=(A,B)$, write $P_{\cB,E}$ for the probability of observing
+pattern $E$ under independent uniform vertex choices. Selecting
+vertices successively and prescribing all signs to earlier choices
+multiplies the degree estimates across the $|A|+|B|\le2r$ parts,
+yielding uniformly
+\begin{equation}\label{eq:pattern}
+         P_{\cB,E}=(1+o(1))2^{-\binom{|A|+|B|}{2}},
+          \qquad P_{\cB}=P_{\cB,\varnothing}.
+\end{equation}
+In particular, every pattern is nonempty. Moreover, any detecting
+test restricts to a detecting test on every subsystem: any tuple
+forming cliques within the two sides can be extended one vertex at
+a time by choosing each remaining vertex adjacent to all previous
+choices, introducing no additional missing cross pairs.
+
+We now compare an arbitrary pattern $E$ with the all-edge pattern.
+To control linear dependencies among the vectors on $E$, fix a
+detecting test and choose a uniform character $\lambda\in\B^d$. For
+each cross position $e=(i,j)$, write $v_e=T_{ij}(x_i,y_j)$, let
+$A_e$ be the edge indicator, and set
+\[
+ R_e=2A_e-1,\qquad
+ \sigma_e=(-1)^{\langle\lambda,v_e\rangle},\qquad
+ U_e=\sigma_e-R_e .
+\]
+Note that $U_e$ vanishes on edges and takes values in $\{0,2\}$ on
+nonedges. Letting $I$ be the indicator of the two internal cliques,
+define
+\[
+ Z_{\cB,E}=\E_{\lambda,x,y}
+       I\prod_{e\notin E} A_e \prod_{e\in E}U_e ,
+\]
+where the products range over the subsystem's cross positions.
+Character orthogonality together with detection on the subsystem
+gives
+\begin{equation}\label{eq:orthogonal}
+       P_{\cB}=\E_{\lambda,x,y}
+          I\prod_{e\notin E} A_e \prod_{e\in E}\sigma_e .
+\end{equation}
+Indeed, the factors outside $E$ enforce edges on those cross
+positions, while the character average tests whether the remaining
+vector sum vanishes.
+
+We claim that uniformly over all subsystems and patterns,
+\begin{equation}\label{eq:z}
+                          Z_{\cB,E}=(1+o(1))P_{\cB}.
+\end{equation}
+To prove this, substitute $\sigma_e=U_e+R_e$
+into~\eqref{eq:orthogonal} and expand the product. The term with no
+factor $R_e$ is precisely $Z_{\cB,E}$. Consider any nonempty subset
+$H\subseteq E$ of positions at which $R_e$ is chosen, fix a maximum
+matching of $H$ of size $s$, and delete the parts incident to this
+matching to form the reduced subsystem and pattern $\cB',E'$. By
+maximality, no position of $H$ remains between undeleted parts.
+
+Condition on $\lambda$ and on the tuple chosen on the undeleted
+parts. All factors supported entirely on these undeleted parts
+combine to form the nonnegative integrand of $Z_{\cB',E'}$.
+Meanwhile, the remaining internal clique conditions define one
+bounded function on each side of the matching, and every cross
+factor involving only one matched part can be absorbed into that
+side's function. Between the matched parts, the matching edges supply
+the sign matrices covered by the first quasirandom property,
+and the other cross positions supply bounded tables. Normalizing each cross
+factor costs at most a factor of two, and at most $2bs$ cross
+factors touch the matching, where $b=\max(|A|,|B|)$.
+Applying~\eqref{eq:match} to the average over the matched vertices
+and then averaging over the outside tuple and $\lambda$ bounds the
+absolute contribution of this term by
+\begin{equation}\label{eq:deletion}
+                n^{-s/160}2^{2bs}Z_{\cB',E'} .
+\end{equation}
+Retaining the factor $Z_{\cB',E'}$ is essential: keeping the
+undeleted integrand intact throughout the estimate preserves the
+small probability of the residual pattern, yielding a relative
+error even when the original pattern is exponentially rare.
+
+We now prove $Z_{\cB,E}\le2P_{\cB}$ by induction on the number of
+parts. When one side is empty, $Z$ and $P$ agree identically. In
+the inductive step, \eqref{eq:pattern} gives
+$P_{\cB'}/P_{\cB}\le 2\cdot 2^{4bs}$, and there are at most
+$\binom bs^2 2^{2bs}$ subsets $H$ with maximum matching size $s$:
+specifying the two sets of matching endpoints and then choosing any
+subset of cross positions meeting them accounts for all such graphs
+without fixing a particular pairing. Combining~\eqref{eq:deletion}
+with the induction hypothesis yields
+\[
+   \frac{|P_{\cB}-Z_{\cB,E}|}{P_{\cB}}
+   \le 4\sum_{s=1}^b\binom bs^2
+              \big(n^{-1/160}2^{8b}\big)^s=o(1).
+\]
+Indeed, $b^2 n^{-1/160+8/4096}=o(1)$ uniformly in the stated range,
+which closes the induction and proves~\eqref{eq:z} with a uniform
+relative error.
+
+Finally, on a fixed pattern $E$, let $\rho$ denote the linear rank
+of the vectors on the missing cross pairs. Only tuples realizing
+this pattern contribute to $Z_{\cB,E}$, and for any such tuple the
+proportion of characters on which every $U_e$ along $E$ equals two
+is $2^{-\rho}$. Consequently,
+\[
+  Z_{\cB,E}=P_{\cB,E}\,
+          \E[2^{|E|-\rho}\mid\text{pattern }E].
+\]
+By~\eqref{eq:pattern} and~\eqref{eq:z}, this conditional
+expectation is $1+o(1)$. Since this random variable is always at
+least one and is at least two whenever the vectors are linearly
+dependent, the uniform fraction bound follows. Taking all $r^2$
+cross positions to be missing then produces an independent
+realization and forces $d\ge r^2$. Conversely, assigning to each
+missing cross pair the standard basis vector of its pair of parts
+in $\B^{r^2}$ defines a detecting test of this dimension.
+\end{proof}

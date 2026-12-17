@@ -1,0 +1,80 @@
+\section{Formal statements and scope}\label{app:verification}
+
+The formal development is written in Lean~4.35.0 under the
+namespace \texttt{Ramsey} and is organized into two verification
+profiles: \texttt{extended} covers the static cost formula and
+related bounds, while \texttt{charge} covers the random-graph
+estimates and the Ramsey separation. Below we distinguish
+declarations checked against separately stated specification goals
+(\emph{paired statements}) from auxiliary declarations used to
+connect those goals to the formulations in the paper.
+
+\paragraph{The model and the static objective.}
+In \texttt{Parity.ProductProof}, each proof line is the sum over
+$\B$ of its displayed products, and \texttt{used} takes the union
+of the displayed product sets across all lines while discarding
+zero. Although the formal definition requires only that the
+constant $1$ appear somewhere in the sequence, truncating at its
+first occurrence can only reduce the cost. In
+\texttt{Critical.Raw}, equality of nonzero supports coincides with
+equality of binary functions. Within the \texttt{extended} profile,
+\texttt{Critical.price} proves Theorem~\ref{thm:price} with the
+minimization ranging over all finite covering test sets; minimizing
+cardinality for each fixed cover yields the stated formula. For
+Theorem~\ref{thm:general}, \texttt{Critical.short} establishes the
+clause upper bound when every clause has at most $a$ literals, and
+\texttt{Critical.sharp} formalizes the sharpness example, whereas
+the strict upper bound for arbitrary input functions and the
+general weakened construction are proved in the text. The Ramsey
+specializations are recorded in the paired theorem
+\texttt{Critical.ramsey} and the auxiliary declaration
+\texttt{Core.ramsey\_joint}, while the two parts of
+Appendix~\ref{app:extra} correspond to
+\texttt{Redundant.unit\_cost} and \texttt{Redundant.binary\_cost}.
+
+\paragraph{Random graphs.}
+All paired results in this part reside in the \texttt{charge}
+profile. In \texttt{Signed.graph}, only one independent edge bit is
+read per unordered vertex pair; within-part edges are immaterial to
+the tests, and unused coordinates average to one in pattern
+probabilities. In \texttt{Excess.pattern}, the subsets of left and
+right parts need not have equal size, and a single error tolerance
+bounds both the exceptional probability and the dependent fraction
+in Theorem~\ref{thm:detect}, with a threshold on $n$ uniform in $r$
+for each fixed positive tolerance. The formal proof also provides a
+full-rank realization for every pattern, and the minimization
+ranges over all detecting tests, including those chosen after the
+graph. The paired statement \texttt{Signed.exact\_dimension} gives
+the dimension lower bound, while the auxiliary declaration
+\texttt{Signed.minimum\_exact} identifies the minimum in the
+multipartite sampling space.
+
+The declaration \texttt{Matching.result} establishes the matching
+estimate with right-hand side $2^{-32s\floor{(\log_2 n)/4096}}$,
+which is eventually at most $n^{-s/160}$. Whereas the Lean proof
+combines sampling with rounding, two bounds on conditional atoms,
+and a moment estimate on a reversible kernel,
+Section~\ref{sec:matching} uses entropy and a trace expansion; the
+two arguments provide separate proofs of the needed estimate.
+
+\paragraph{The separation.}
+For Lemma~\ref{lem:guard}, \texttt{Guards.guard} supplies the
+labeled graph for every admissible $q$, and the clique count
+follows from \texttt{Guards.Device.realize} and
+\texttt{Guards.Device.unique}; the paired statement
+\texttt{Guards.many} gives the existence of a graph achieving the
+claimed count at $q=\floor{h/8}$ without exposing the labels, while
+the formal second-moment calculation incorporates the labels
+directly into the count. Theorem~\ref{thm:main} is formalized as
+\texttt{Excess.result}, whose conclusion includes the existence of
+a minimum unsatisfiable subformula size, the strictness lower bound
+at every factor degree, and both upper bounds for $a\ge2m+1$; the
+lower bound uses natural-number subtraction, justified by the basis
+bound $S\ge u$, and reindexing by a permutation expresses the
+choice of common vertex labeling. The formal assembly invokes the
+weaker sufficient bound $4d\ge r^2$ from \texttt{Signed.tests},
+while an intermediate asymptotic lower bound
+$d\ge r^2\log_2(4/3)-o(1)$ is recorded as \texttt{Signed.sharp};
+both are subsumed here by Theorem~\ref{thm:detect}. Literature
+comparisons and the alternative intermediate proofs in the text lie
+outside the paired statements.

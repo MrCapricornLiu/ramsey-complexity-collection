@@ -1,0 +1,94 @@
+% Use pdfLaTeX and BibTeX. Repeat pdfLaTeX until the references stabilize.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp Thresholds for Transversals with Random Allowed Pairs},
+            pdfauthor={Chenghao Liu},
+            bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bs}{\setminus}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cut}[1]{\left\lVert #1\right\rVert_{\square}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\cl}[1]{\left[#1\right]_+}
+
+\title{Sharp Thresholds for Transversals\\with Random Allowed Pairs}
+\author{Chenghao Liu\thanks{Peking University,
+  \href{mailto:chliu@stu.pku.edu.cn}{\texttt{chliu@stu.pku.edu.cn}}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many pairs of labels must we forbid to leave fewer than
+$n^{(1-\eta)k}$ ways to select one label from each of $k$ lists of
+size $n$? A common random graph $G\sim G(n,1/2)$ specifies pairs that
+must remain allowed. For each pair of lists, choose bijections from
+both lists onto the vertices of $G$ and choose either $G$ or its
+complement. Every pair of labels mapped to an edge of the chosen
+graph must remain allowed. All choices may depend on $G$.
+
+For fixed $0<\eta\le1$, we show that with high probability the minimum
+number of forbidden pairs over all finite positive $k$ is
+$(\eta^2+o(1))n^2\log_2^2 n$. In every system attaining this minimum
+up to a $1+o(1)$ factor, almost all prohibitions lie on a set of
+$(2\eta+o(1))\log_2 n$ positions and cover almost every eligible pair
+among them. For $\eta<1$, this set also contains all but $o(k)$
+positions. In
+particular, every minimum unsatisfiable subformula of the binary Ramsey
+formula with $n=2^m$ and $3m$ positions contains a $4/9+o(1)$ fraction
+of the clauses.
+
+If instead every subset of positions is restricted to a budget
+proportional to its size, the sharp coefficient of $n^2\log_2 n$ per
+position is $u(1-u)/2$, where $u=\min(\eta,1/2)$; below this
+threshold, the counting guarantee holds for $k\le n^b$, with $b>0$
+depending on $\eta$ and the gap below the threshold. To establish the
+total-cost bound uniformly over choices made after observing the graph,
+we reserve a collection of position pairs for a final graph test and
+pass to a short description of the remaining constraints.
+\end{abstract}
+
+\input{introduction}
+\input{repair}
+\input{induced}
+\input{layers}
+\input{plan}
+\input{records}
+\input{partition}
+\input{draws}
+\input{projections}
+\input{extension}
+\input{structure}
+\input{counting}
+\input{ramsey}
+\input{closing}
+\input{contributions}
+
+\bibliographystyle{plain}
+\pdfbookmark[1]{References}{references}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{verification}
+\end{document}

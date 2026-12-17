@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.Triangular.result",
+    "Ramsey.LayerRank.result",
+    "Ramsey.ColourLoad.result",
+    "Ramsey.Exposure.result"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

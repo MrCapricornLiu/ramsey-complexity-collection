@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.Excess.result",
+    "Ramsey.Excess.pattern",
+    "Ramsey.Guards.guard",
+    "Ramsey.Guards.many",
+    "Ramsey.Signed.tests",
+    "Ramsey.Signed.sharp",
+    "Ramsey.Signed.exact_dimension",
+    "Ramsey.Matching.result"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,15 @@
+\section{Further questions}
+
+First, how far can the parameter
+range of Theorem~\ref{thm:order} be extended for the ordered encoding?
+Our proof tests vertex sets of size $O(k)$ against intervals of size
+$\Theta(n/k)$, and comparing these two scales leads to the restriction
+$k\le n^{1/2-\xi}$, whereas with lists fixed in advance the range
+approaches linear in the list size. It would be interesting to know
+whether testing only sets that form partial cliques allows one to
+surpass this square-root barrier.
+
+Second, does a size lower bound of the same order hold for polynomial
+calculus with resolution (PCR), even for disjoint lists? The main
+difficulty is to control operands built from negated variables, which
+can exclude many vertices without specifying a positive choice.

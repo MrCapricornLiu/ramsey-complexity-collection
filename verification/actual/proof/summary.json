@@ -1,0 +1,35 @@
+{
+  "default": "B",
+  "kernels": [
+    "Lean paranoid",
+    "lean4lean",
+    "nanoda",
+    "con-leche",
+    "con-ron",
+    "Lean default"
+  ],
+  "matched": {
+    "Audit.lean": "cc9e66b4e6d2b90881dd563f208a00ef6d9bb34f64839d731e2a26118dafaede",
+    "axioms.txt": "0a810d7866d2686d115250382d1646a563090eed94c7d8c6e2f3c401c89ffe59",
+    "complete.ndjson": "be08259a188e034321594cb53a88b9c157d8c905328fbe1f4a2fdb4f812dab99",
+    "export-check.txt": "a669bb515b20dce008eb91a2af7948dcff0c2f2cf349a62b070949faf22da7fb",
+    "formal/source.sha256": "1dd781e1f15d9dd98052fb968c6e4063e44f567472ebc4408ad4a5d10b7bae02",
+    "inspection.txt": "27e28d0d7b00a683cd93df4ead978b5c32c03ed44a3e44617a2dfade443325f3",
+    "inventory.tsv": "c8bae62bb300d6cfe54b978cd6e158680602d4122a1b521f78da9fa00c2181b3",
+    "negative.json": "e791f838541d87093a854cc5bc328d0af3215b46544902269848a12943ba8638",
+    "pairs.tsv": "b394deaf5d657574a8e15883e3d28f2c6c861ed92a7a801a61a2448c8fb97452",
+    "positive.json": "5ea37e3855902ce29b692adc6e3a3e5ff55b3349ae2fc5bdb3e4ea83f6fc7759",
+    "signatures.jsonl": "480db9db71e3ac66da57c1e9eda580dd1dad77bf3d0ce5d7aa17d94e84a4aaaa",
+    "types.txt": "ba8d2ea849c066fa4120bea92e20077313e8ba9e192450140bfe9256d75b9225"
+  },
+  "negative_control": {
+    "A": "c9ea4ac4ef41829a5ad0cf9eda564634786445dbaf9741856a6d98e7e47987df",
+    "B": "c9ea4ac4ef41829a5ad0cf9eda564634786445dbaf9741856a6d98e7e47987df"
+  },
+  "profile": "actual",
+  "resumed": {
+    "A": false,
+    "B": false
+  },
+  "target_count": 3
+}

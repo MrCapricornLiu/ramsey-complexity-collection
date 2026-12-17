@@ -1,0 +1,6 @@
+83f41f9a788dfb6e0166305829e71c773dd1513f649d49542064bb22d7d63073 7329928 rows, 50925 declared names.
+No partial or unsafe definition in the export.
+Present: all 2174 requested, 2174 local names of 2174.
+Local kinds: [('ctor', 47), ('def', 547), ('ind', 29), ('rec', 29), ('thm', 1522)]
+Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Rejected dropped theorem, different kind and added axiom.

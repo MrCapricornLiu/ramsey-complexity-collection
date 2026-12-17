@@ -1,0 +1,216 @@
+\section{Introduction}\label{sec:intro}
+
+With high probability a graph sampled from $G(N,1/2)$ contains
+neither a clique nor an independent set of size $3\log N$. Once the graph is fixed, how many
+inferences are required to certify this fact? For the binary-encoded
+Ramsey formula, ordinary resolution requires $N^{\Theta(\log N)}$
+nodes \cite{LPRT}, and allowing affine subspaces as the falsifying
+sets of proof lines yields the same asymptotic exponent simultaneously
+for all vertex labelings of a typical graph \cite[Theorem~1.1]{Ramsey}.
+In this paper we study proofs whose lines are defined by polynomial
+equations of higher degree. At degree $2m+1$, one can test an entire
+input clause in a single query and thereby attain the minimum possible
+node count; we ask how far the degree can be lowered while keeping the
+node count nearly optimal.
+
+We show that a degree slightly below half the input clause width
+suffices, even though this threshold already falls below the minimum
+degree needed for any polynomial on a single pair of vertex names to
+witness a single violation without also accepting a legal pair. Our
+construction overcomes this local barrier by exploiting two freedoms
+of the proof system: earlier comparisons restrict the domain on which
+subsequent tests need be accurate, and distinct branches can share
+previously derived lines.
+
+\subsection{The inputs and the proof rule}
+
+Throughout the paper, all logarithms are taken to base two except for
+$\ln$. Set
+\[
+ N=2^m,\quad X=\cube m,\quad k=3m,\quad M=km+1,\quad
+ C=\binom{k}{2}N^2 .
+\]
+A vertex labeling identifies the vertices of a simple graph $G$ with
+$X$, using the same bijection at every position. A Boolean assignment
+consists of $x_1,\ldots,x_k\in X$ together with a selector bit
+$y\in\{0,1\}$. Writing $G(v,w)$ for the adjacency bit of two vertices,
+define for each $c\in\{0,1\}$ the set of violating pairs
+\[
+ B_c=\{(v,w)\in X^2:v=w\text{ or }G(v,w)\ne c\}.
+\]
+The binary Ramsey formula $\Psi_G$ of Lauria, Pudl\'ak, R\"odl, and
+Thapen \cite[Section~1.2]{LPRT} contains one input clause for each
+position pair $i<j$ and each ordered pair $z=(v,w)\in X^2$, falsified
+precisely on the cylinder
+\[
+       Q_{ij,z}=\{(x,y):(x_i,x_j)=z,\ z\in B_y\}.
+\]
+When $v=w$, the clause omits the selector, whereas for $v\ne w$ the
+restriction $(x_i,x_j)=(v,w)$ violates the clause at the unique
+selector value $y=1-G(v,w)$. Altogether there are $C$ clauses of
+width $2m$ or $2m+1$, and a satisfying assignment exhibits either a
+clique (when $y=1$) or an independent set (when $y=0$). Whenever these
+cylinders cover the cube, let $u=u(G)$ denote the minimum size of a
+cover; equivalently, $u$ is the number of clauses in a smallest
+unsatisfiable subformula, and relabeling the vertices merely permutes
+this covering problem.
+
+We work directly with the falsifying sets of lines in semantic $\res$
+\cite{Natural,AIR}. A \emph{line} of degree $a$ is any common zero set
+of polynomials of degree at most $a$ over $\F_2$ on the full $M$-bit
+cube; equations $p=0$ cutting out such a set correspond to disjuncts
+$1+p=0$ in the standard clause convention, and multilinear reduction
+preserves all evaluations without increasing degree. In this
+representation, a refutation is a sequence of lines obeying three
+rules:
+\begin{itemize}
+\item every input line is contained in a single cylinder $Q_{ij,z}$;
+\item every derived line $S$ follows from two earlier premises $D,E$
+      satisfying $S\subseteq D\cup E$;
+\item some line equals the entire cube.
+\end{itemize}
+The size of a refutation is its total number of nodes, including input
+lines, with no charge for the number or length of the defining
+equations at each node and with unrestricted reuse of previously
+derived lines as premises. Equivalently, such a refutation is a search
+DAG in the sense of \cite[Definition~2.2]{DEGJRlong} over the family
+of allowed sets above. Let $S_a$ denote the minimum refutation size
+(infinite if no refutation exists). For $a\ge1$, one may require every
+input line to equal an exact cylinder without increasing $S_a$, simply
+by enlarging each initial set to its containing cylinder.
+
+In a \emph{tree} refutation, each premise occurrence is derived by its
+own disjoint subtree, and in a \emph{partitioning tree} the two
+premises must additionally partition their conclusion. Any polynomial
+decision tree that makes single degree-$a$ queries and outputs a
+violated clause yields a partitioning tree whose lines are the sets of
+assignments reaching its nodes. Throughout, a stated degree bound
+always means degree \emph{at most} that bound. Unreachable branches
+can be pruned and unary nodes contracted, though enlarging leaf sets
+in a partitioning tree may violate the partition property.
+
+\begin{proposition}\label{prop:baseline}
+For any unsatisfiable instance, $S_a\ge 2u-1$ for every $a$.
+At degree $2m+1$ even a decision tree achieves this node count.
+\end{proposition}
+\begin{proof}
+Retain only the final line together with its ancestors. By the
+inference rule, the $l$ surviving input lines must cover the entire
+cube, forcing $l\ge u$. If there are $b$ derived nodes, then
+connectivity of the graph yields $b+l-1\le2b$, which implies the
+claimed lower bound on the total node count. Conversely, to match this
+bound, query the indicators of the cylinders in a minimum cover in a
+fixed order and stop at the first hit; the final outcome is forced,
+and each indicator is a product of at most $2m+1$ literals. Pruning
+unreachable branches leaves at most $u$ leaves and hence at most $2u-1$
+nodes.
+\end{proof}
+
+This linear scan is the standard upper bound for semantic resolution
+at the input clause width \cite[p.~3]{AGPRST}. At lower degrees, a
+sharp distinction emerges between representing an input and testing
+it: each input cylinder is a common zero set of affine functions and
+therefore constitutes a valid line already at degree one, whereas
+querying its indicator in a single step can require degree $2m+1$.
+
+\subsection{Results}
+
+\begin{theorem}[Shared lines]\label{thm:main}
+Let $r=\floor{\sqrt m}$ and $A=m-\floor{r/10}$.
+For all sufficiently large $m$, with probability at least $1-10/N$
+over $G\sim G(N,1/2)$, simultaneously for every labeling,
+$\Psi_G$ is unsatisfiable and
+\[
+ m^2N^2<2^{32}u,\qquad
+      2u-1\le S_A\le 2u-1+8mrN^2 .
+\]
+Consequently $S_A/(2u-1)\le1+2^{35}/\sqrt m$ on this event.
+\end{theorem}
+
+Both the vertex labeling and the refutation may depend on the sampled
+graph; as usual in semantic proof complexity, the bound measures proof
+size rather than the computational cost of finding a minimum cover or
+verifying individual semantic inferences.
+
+To calibrate this degree bound against local testing, fix the selector
+at $c$. For a prescribed violating pair $z\in B_c$, let $d_c(z)$ be
+the minimum degree of a polynomial in the $2m$ bits of a pair of names
+that takes value one at $z$ and vanishes outside $B_c$; this is the
+least degree needed for a single equation to certify the violation at
+that pair. Set $L=\floor{\log m}$.
+
+\begin{theorem}[One comparison]\label{thm:window}
+For all sufficiently large $m$, with probability at least $1-3/N$,
+the following hold together.
+\begin{enumerate}
+\item For every labeling, $c$ and $z\in B_c$,
+\[
+             m-L-1\le d_c(z)\le m+L+2.
+\]
+For every labeling there is a degree-$(m+L+2)$ decision tree
+with at most $C$ leaves.
+\item One labeling simultaneously has, for each $c$, off-diagonal
+$z,w\in B_c$ with $d_c(z)\le m-L+4$ and $d_c(w)\ge m+L-4$.
+\end{enumerate}
+\end{theorem}
+
+Because $A<m-L-1$ eventually and Theorems~\ref{thm:main}
+and~\ref{thm:window} hold simultaneously outside an event of
+probability at most $13/N$, the degree in Theorem~\ref{thm:main}
+strictly undercuts the local certificate threshold at \emph{every}
+violating pair for both selector values.
+
+Section~\ref{sec:trees} establishes two complementary bounds without
+line sharing. First, every unsatisfiable instance admits a decision
+tree of size $2^{O(m+t^2)}$ at degree $m-t$ for all
+$0\le t\le\floor{m/2}-2$. Second, for a typical graph, degree $m+t$
+with $t/\sqrt m\to\infty$ suffices to achieve $(1+o(1))(2u-1)$ nodes
+even in partitioning trees. Thus the first construction achieves
+polynomial size in $N$ throughout the regime $t=O(\sqrt m)$, whereas
+the second recovers the sharp leading constant above the local window.
+
+At the low-degree end of the spectrum, combining the tree-like lower
+bound of de Rezende, Engstr\"om, Ghannane, and Risse
+\cite[Theorem~4.1]{DEGR} with known bounds on the number of common
+zero sets \cite{CEYZ,AGMR} already yields a lower bound of
+$2^{\Omega_c(m^2)}$ leaves for every fixed $0<c<2$ at degree at most
+$cm/\log m$. Appendix~\ref{sec:lower} spells out this substitution,
+develops a finite version by the same moment method, and derives the
+logarithmic correction at leading coefficient two. Unfolding a shared
+refutation converts these leaf bounds into depth lower bounds for
+DAGs, though the exponential blowup in unfolding precludes a direct
+DAG size bound.
+
+\subsection{Overview of the construction}
+
+Because a minimum cover may select arbitrary subsets of the violating
+pairs, we begin by storing its clauses together with all comparisons
+incident to $r$ distinguished positions. On each position pair, this
+enlarged collection can be partitioned into at most three reusable
+lines of degree $A$ such that all partial unions \emph{within} a group
+remain valid lines. Constructing these stored groups takes at most
+$2u+6mrN^2$ nodes, reducing our task to deriving the full cube from
+them with fewer than $N^2$ additional nodes.
+
+Once the name at a distinguished position is fixed and all comparisons
+involving it have passed, every remaining name is confined to a single
+neighborhood. To carry out both stages at low degree, we build sets of
+names that support interpolation at two scales: before the
+neighborhood constraint is enforced and again after intersecting with
+that neighborhood. Combining the rank bounds of Section~\ref{sec:rank}
+with the random-graph estimates of Section~\ref{sec:rows} yields a
+family of such sets covering every name with high multiplicity, from
+which a short list of Cartesian rectangles suffices to cover each
+segment of positions. Because many membership patterns fall inside the
+same rectangle, they can all invoke a single precomputed continuation
+of the proof, keeping the overhead below $N^2$.
+
+A few exceptional names may have neighborhoods of low rank.
+The two bounds in Section~\ref{sec:rows} support a three-way
+branching rule for selecting the distinguished centers,
+which we assemble and budget in Section~\ref{sec:dag}. Two supporting
+ingredients are deferred to the appendices: Appendix~\ref{sec:mass}
+shows that any unsatisfiable subformula uses a constant fraction of
+all input clauses, while Appendix~\ref{sec:tail} proves the erasure
+estimate underlying both Theorem~\ref{thm:window} and our control of
+individual neighborhoods on a smaller cube.

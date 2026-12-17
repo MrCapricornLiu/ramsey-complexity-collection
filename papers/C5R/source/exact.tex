@@ -1,0 +1,103 @@
+\section{Single-layer counts and deletion}\label{sec:delete}
+
+We first compute the lower bound obtained by reserving only a single
+color for the remaining pairs and deleting one vertex from each
+monochromatic clique in that color, using the growth-and-stall
+enumeration of Brada\v{c}~\cite[Lemma~3.1]{Bradac}. Write $P_h(k)$
+for the probability that a $k$-tuple is free in one layer. Since
+the terminal row rank is at most $h$, the exact transition
+probabilities derived in the proof of Lemma~\ref{lem:patterns}
+yield
+\begin{equation}\label{eq:single}
+      P_h(k)=\sum_{j=1}^{\min(k,h)}
+       \binom{k-1}{j-1}
+       \frac{\prod_{i=1}^{j-1}(2^{h-i}-1)}
+             {(2^h-1)^{k-1}} .
+\end{equation}
+Indeed, the first vertex establishes rank one, after which the
+$j-1$ growth steps can occupy any $j-1$ of the remaining slots and
+their successive probabilities depend only on how many growth steps
+have already occurred.
+
+Set $h=t-1$ and $k=t+a$ with $a\ge0$, and define
+$B_0=hk-\binom{h+1}2=\binom k2-\binom{a+1}2$. Bounding the
+numerator factors by powers of two and substituting $d=h-j$ gives
+\[
+ P_h(k)\le (1-2^{-h})^{1-k}2^{-B_0}
+       \sum_{d=0}^{h-1}\binom{k-1}{a+1+d}2^{-\binom{d+1}2}.
+\]
+Applying $\binom{k-1}{a+1+d}\le\binom{k-1}{a+1}k^d$ and completing
+the square shows that for $a=o(t)$,
+\[
+       P_h(k)\le 2^{-B_0+\log\binom{k-1}{a+1}+O(\log^2 k)}
+                 =2^{-B_0+o(t)}.
+\]
+Conversely, the $d=0$ summand in the exact formula already gives the
+matching lower bound $2^{-B_0}\binom{k-1}{a+1}\prod_{i\ge1}(1-2^{-i})$.
+
+Now overlay $s$ independent layers on $N$ vertices and assign all
+remaining pairs one final color. The expected number of last-color
+copies of $K_k$ is $\binom Nk P_h(k)^s$, so deleting one vertex
+from each and setting
+\[
+          N=\floor{\big((k-1)!/P_h(k)^s\big)^{1/(k-1)}}
+\]
+leaves at least $N(1-1/k)$ vertices in some realization.
+Specializing to $k=t$ and $s=\ell-1$ yields
+\[
+ R_\ell(t)\ge\frac te\,2^{(\ell-1)t/2-O(\ell\log^2 t/t)} .
+\]
+Relative to direct deletion, Theorem~\ref{thm:main} therefore gains
+an additional $(\ell-1)/2$ in the exponent.
+
+In the single-layer case $s=1$, write $R(t,k)$ for the two-color
+Ramsey number with clique sizes $t$ and $k$. By Stirling's formula,
+for $a=o(t)$ we obtain
+\[
+ R(t,k)\ge(1-o(1))\frac ke\,
+      2^{k/2-a(a+1)/(2(k-1))}.
+\]
+For fixed $a$, the ratio of this main term to the local lemma bound
+in~\cite[Eq.~(5)]{Bradac} tends to $2^{a/4-1/2}$, which exceeds one
+starting at $a=3$. In this off-diagonal regime, the gain arises
+solely from the ordered construction and vertex deletion.
+
+\section{Formal statements and scope}\label{app:verification}
+
+The accompanying Lean~4.35.0 development formalizes
+Theorem~\ref{thm:main} with the threshold on $t$ chosen
+independently of the number of colors. Within the namespace
+\texttt{Ramsey}, the declaration \texttt{Triangular.result}
+establishes \texttt{Triangular.Goal}: there exists a fixed $A>0$
+such that for all sufficiently large $t$ and every $\ell\ge3$,
+there exist an integer $N$ at least the real bound of the theorem
+and an $\ell$-coloring on $N$ vertices (modeled as a function on
+finite subsets, evaluated on two-element subsets) such that for
+every $t$-set and every color there is a pair of a different color.
+
+The formal proof combines three main modules:
+\texttt{LayerRank.result} establishes the uniform bounds on
+weighted counts, irregular sets, and conditional extension
+probabilities; \texttt{Exposure.result} constructs the
+vertex-deletion and pair-exposure rule for two or more layers; and
+\texttt{ColourLoad.result} produces the two-color completion for
+any rule satisfying the local load hypotheses. These ingredients
+are joined by \texttt{Triangular.assemble}, which verifies the
+hypotheses via \texttt{Scale.single\_valid} in the single-layer
+case and \texttt{shieldPlan\_valid} in the multilayer case,
+converts the completion into an edge coloring, and absorbs the
+deletion and rounding losses. Intermediate estimates in the
+formalization use $\ceil{\log_2 t}$, with a separate absolute
+constant appearing in the final bound.
+
+Two minor implementation choices in the multilayer formalization
+differ from the exposition above without affecting the completion
+criterion or the final theorem: \texttt{Exposure.L} sums over all
+injections into the $t$ slots (upper-bounding the maximum over
+increasing placements used in the text), and
+\texttt{Exposure.discard} deletes the entire union of all
+forbidden sets rather than only the first vertex of each. The
+verification files for the four main results reside under
+\texttt{multicolourClean}; the deletion calculation in
+Appendix~\ref{sec:delete} and the comparisons with other
+constructions are given only in the text.

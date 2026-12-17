@@ -1,0 +1,220 @@
+\section{Saving capacity by recursive partition}\label{sec:recursion}
+
+The full name space contains $W_0=c+e$ slots. Whenever $W_0<k$, the
+basic bound of Lemma~\ref{lem:slots} already suffices; otherwise, we
+must save at least $W_0-k+1$ slots. Realizing each saving
+individually would incur a cost proportional to $p$ per saved slot,
+which is too expensive.
+
+Instead, we partition the domain recursively. Because child
+capacities add whereas only the larger child cost enters the parent
+degree bound (together with the classification overhead), a balanced
+split that retains roughly a quarter of the monochromatic pairs on
+each side compounds the savings exponentially: after $R$ levels,
+saving on the order of $c/4^R$ pairs at each of the $2^R$ leaves
+accumulates to a total saving of order $c/2^R$ at the root, while
+paying the leaf pair cost only once.
+
+\subsection{A recursion with integer quotas}
+
+Fix a nonnegative integer $R$ satisfying $2^{18}4^R\le d$, which
+implies in particular that $4R+10\le d$, and define
+\begin{align*}
+ \lambda&=2^{d-2R}, & H_*&=2^{d-2R-10},\\
+ s_j&=2^{d-j-R}, & r_j&=3\cdot 2^{d-2j}+2^{d-3j}-s_j
+ \quad(0\le j\le R).
+\end{align*}
+Here $s_j$ is the target slot saving and $r_j$ is the required quota
+of disjoint same-color pairs of exceptions, satisfying
+\begin{equation}\label{eq:quota}
+ s_j\le 2^{d-2j},\qquad
+ 2\cdot 2^{d-2j}\le r_j\le4\cdot 2^{d-2j}.
+\end{equation}
+We say that a \emph{key} is available for a collection of slots if
+every slot determines a binary string readable on all of its names
+from a fixed list of input coordinates common to the collection; in
+practice, we use either the nominal prefix or, once ordinary slots
+have been removed, the entire vertex name.
+
+\begin{lemma}\label{lem:recursion}
+For $0\le j\le R$ with parameters $\lambda,H_*,s_j,r_j$ as defined
+above, suppose a domain consists of $W\le49c$ slots containing at least
+$r_j$ disjoint same-color pairs of exceptions, and admits a key with at
+most $H_*$ slots per value. Then the domain has capacity $W-s_j$ at
+cost
+\begin{equation}\label{eq:cost}
+        K_j(W)=3m+p+3\lambda p+100(j+10)W.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the leaf level $j=R$, selecting $\lambda=s_R$ pairs and invoking
+Lemma~\ref{lem:slots} establishes the claim. For $j<R$, select
+$r=r_j$ disjoint pairs, orient each pair arbitrarily, and set
+\[
+                        H=2^{d-4j-10}+H_* .
+\]
+Beginning with all active slots, repeatedly split any group
+containing more than $H$ slots along a nonconstant key bit (which
+exists by the key-multiplicity bound) until no further splits are
+possible, and call the resulting groups \emph{atoms}. Designate the
+smaller child as charged at each split (breaking ties arbitrarily),
+so that every charged edge at least halves the group size. Since
+$W\le49c\le2^{4j+16}H$, this bit decision tree decides membership in
+any union of atoms with at most $4j+16$ charged edges along any
+root-to-leaf path.
+
+Assign independent uniform random signs to the atoms, and for each
+slot $x$ denote its atom's sign by $Z_x$. Let $A$ be the sum of the
+signs over all slots, $B_1,B_2$ the sums over the first and second
+endpoints of the selected pairs, and $D'$ the sum of $Z_xZ_y$ over
+all pairs whose endpoints lie in distinct atoms. Evaluating second
+moments over the real numbers (independently of the underlying
+coefficient field) gives
+\[
+ \E A^2\le WH,\qquad
+ \E B_1^2,\E B_2^2\le rH,\qquad
+ \E (D')^2\le2rH .
+\]
+The first three bounds follow by counting pairs of slots in the same
+atom. For the fourth, fix a pair in $D'$; because its endpoints
+reside in different atoms, flipping the sign of the first endpoint's
+atom shows that another pair has nonzero cross-expectation only if
+it intersects that atom, and disjointness limits the number of such
+pairs to at most $2H$. Averaging over signs therefore produces a
+deterministic signing satisfying
+\[
+     rA^2+W(B_1^2+B_2^2+(D')^2)\le 5WrH .
+\]
+
+Next, consider the pair-count slack
+\[
+  \Delta_j=r_j-4r_{j+1}=2^{d-3j-1}+2^{d-j-R}.
+\]
+From~\eqref{eq:quota} and disjointness we have $45H\le r\le W$, and
+moreover $45rH\le\Delta_j^2$: squaring the two summands of
+$\Delta_j$ reproduces the corresponding summands of $H$ multiplied
+by $2^{d-2j}$ and by $256,1024$, respectively, both factors strictly
+exceeding $45\cdot4$. Consequently, the chosen signing satisfies
+$3|A|\le W$ and $3|B_1|,3|B_2|,3|D'|\le\Delta_j$.
+
+For each sign $z\in\{-1,1\}$, the corresponding side contains
+$(W+zA)/2\le2W/3$ slots, while four times the number of selected
+pairs lying entirely inside that side satisfies
+\[
+ \sum_{(x,y)}(1+zZ_x)(1+zZ_y)
+                  \ge r+zB_1+zB_2+D'\ge4r_{j+1}.
+\]
+Here the first inequality reflects that pairs whose endpoints share
+an atom contribute product one. Invoking the induction hypothesis
+with $r_{j+1}$ pairs on each side, and noting that $2s_{j+1}=s_j$,
+gives combined capacity $W-s_j$. By Lemma~\ref{lem:combine}(3),
+classifying at most $W-s_j+1\le W$ positions combines the two sides,
+and for either child slot count $w$,
+\[
+ K_{j+1}(w)+W(4j+16)\le K_j(W)
+\]
+follows directly from $3w\le2W$ and~\eqref{eq:cost}. Note that using
+the atom decision tree allows us to classify positions cleanly even
+when the chosen union of atoms admits no simple low-degree
+membership polynomial.
+\end{proof}
+
+\subsection{Controlling heavy nominal prefixes}
+
+Although the nominal prefix provides a valid key for every slot, an
+individual prefix may host too many exceptional names to satisfy the
+key-multiplicity hypothesis. We overcome this by isolating all heavy
+prefixes inside a small affine-defined subset on which we can afford
+to remove the ordinary slots and switch to full vertex names as keys.
+
+\begin{lemma}\label{lem:root}
+If $20c\le W_0\le49c$ and $2^{18}4^R\le d$, the whole name
+space has capacity $W_0-2^{d-R}$ at cost
+\begin{equation}\label{eq:root}
+              3m+p+3\lambda p+49056c .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Call a nominal prefix \emph{heavy} if it contains more than $H_*$
+slots; by counting total slots, the number $a$ of heavy prefixes
+satisfies
+\[
+              a\le49\cdot1024\cdot4^R\le d/4 .
+\]
+Form the matrix over $\F$ whose rows are the heavy prefixes, pick at
+most $a$ columns spanning its column space, and express every column
+as a linear combination of the chosen ones. Let $P_0$ be the set of
+all Boolean prefixes satisfying the resulting linear equations
+(including the degenerate case of an empty matrix). This set
+contains every heavy prefix and has cardinality at most $2^a$,
+because projection onto the chosen columns is injective on it. Every
+prefix outside $P_0$ violates at least one defining equation,
+yielding a cost-one local test that vanishes throughout $P_0$ and is
+nonzero at that prefix. Moreover,
+\[
+             |P_0|p\le 2^a(3d+2)\le6c ,
+\]
+since $4a\le d$ and $d-a+1\le2^{d-a}$.
+
+Partition the slots according to whether their nominal prefix
+belongs to $P_0$. At least one side contains at least $10c$ slots
+and therefore at least $9c$ exceptional names; greedily pairing
+these exceptions by actual color leaves at most $c$ unpaired,
+producing at least $4c\ge r_0$ disjoint same-color pairs. If this
+heavy side lies outside $P_0$, we apply Lemma~\ref{lem:recursion}
+directly using the nominal prefix as key. If instead it lies inside
+$P_0$, we first remove all of its ordinary slots, apply the
+recursion lemma to the remaining exceptions using full vertex names
+as keys (which have multiplicity one), and restore the ordinary
+slots via Lemma~\ref{lem:combine}(2) using the isolating tests of
+Section~\ref{sec:capacity}; each restored slot adds one to the
+capacity at a total additional cost of at most $6c$. In either case,
+the side achieves a capacity saving of $s_0=2^{d-R}$.
+
+On the complementary side, Lemma~\ref{lem:slots} yields capacity
+equal to its slot count at cost at most $K_0(49c)$. Combining the
+two sides via Lemma~\ref{lem:combine}(1) with the complement of
+$P_0$ taken first---using the cost-one linear tests above---adds at
+most $49c+1$ to the degree, so $K_0(49c)+56c$ suffices and
+gives~\eqref{eq:root}.
+\end{proof}
+
+\subsection{Choice of depth}
+
+\begin{proof}[Degree upper bound in Theorem~\ref{thm:small}]
+Set $s=(L+c-k+1)_+$, and observe that $d+1\le c$ always holds. If
+either $d<2^{18}$ or $s\ge c$, the coarse capacity bound $2c<k$ with
+cost $3m+2cp$ already establishes the claim: in the first case
+$p\le3\cdot2^{18}$ and $8c\le m$, while in the second the minimum in
+$Q$ equals $c$.
+
+Suppose now that $d\ge2^{18}$ and $s<c$. Then $W_0+1\le k+s$, so
+$W_0\le49c$. When $W_0<k$, the basic bound of Lemma~\ref{lem:slots}
+suffices at cost at most $10m$. Otherwise $W_0\ge k\ge24c$ and
+$s\ge1$, and we choose the largest nonnegative integer $R$
+satisfying
+\[
+                2^{18}4^R\le d,\qquad s2^R\le c .
+\]
+Applying Lemma~\ref{lem:root} produces a capacity of at most
+$W_0-s<k$. By maximality, $R+1$ violates one of the two constraints,
+so either $d+1\le2^{20}4^R$ or $c<s2^{R+1}$. Writing
+$\lambda=c/4^R$, the first alternative implies
+$\lambda(d+1)\le2^{20}c$ while the second implies
+$\lambda c\le4s^2$, and combining both yields
+\[
+ \lambda(d+1)\le2^{20}c+
+       4\bigl(\floor{s^2/c}+1\bigr)(d+1).
+\]
+Since $3\lambda p\le9\lambda(d+1)$, $p\le3c$, and $d+1\le c$, the
+degree cost in~\eqref{eq:root} is bounded by
+\[
+ 3m+(49095+9\cdot2^{20})c+
+                   36\floor{s^2/c}(d+1)\le 2^{21}Q .
+\]
+Here $\floor{s^2/c}<c$ and $8c\le m$, and invoking
+Definition~\ref{def:cap} with unit multiplier completes the
+refutation. Because the argument uses only $e\le L$, replacing the
+support budget by $L=e$ yields the sharper per-labeling bound in
+terms of color changes.
+\end{proof}

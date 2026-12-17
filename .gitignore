@@ -1,0 +1,34 @@
+# Lean builds and local replay outputs
+/.cache/
+/formal/.lake/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+
+# Local LaTeX builds
+/overleaf.aux
+/overleaf.bbl
+/overleaf.blg
+/overleaf.fdb_latexmk
+/overleaf.fls
+/overleaf.log
+/overleaf.out
+/overleaf.pdf
+/overleaf.synctex.gz
+/overleaf.toc
+/papers/*/source/*.aux
+/papers/*/source/*.bbl
+/papers/*/source/*.blg
+/papers/*/source/*.fdb_latexmk
+/papers/*/source/*.fls
+/papers/*/source/*.log
+/papers/*/source/*.out
+/papers/*/source/*.pdf
+/papers/*/source/*.synctex.gz
+/papers/*/source/*.toc
+
+# Editors
+.DS_Store
+*.swp
+*~

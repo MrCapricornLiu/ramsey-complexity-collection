@@ -1,0 +1,88 @@
+% Use pdfLaTeX and BibTeX. Repeat pdfLaTeX until the references stabilize.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Short Semantic Refutations of Random Ramsey Formulas Below the Local Degree Bound},
+            pdfauthor={Chenghao Liu},
+            bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bs}{\setminus}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\cube}[1]{\{0,1\}^{#1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\res}{\mathrm{Res}(\mathrm{PC}_a/\F_2)}
+
+\title{Short Semantic Refutations of Random Ramsey Formulas\\
+Below the Local Degree Bound}
+\author{Chenghao Liu\thanks{Peking University,
+  \href{mailto:chliu@stu.pku.edu.cn}{\texttt{chliu@stu.pku.edu.cn}}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The binary Ramsey formula for a graph on $N=2^m$ vertices asserts that
+some $3m$ vertices form a clique or an independent set. If a smallest
+unsatisfiable subformula contains $u$ clauses, then every refutation
+with one clause per input and two premises per inference requires
+at least $2u-1$ nodes. We determine how closely
+semantic resolution over polynomial equations over $\F_2$ can approach
+this lower bound at low degree.
+
+For a random graph $G\sim G(N,1/2)$, with high probability
+simultaneously across all vertex labelings, there exists a refutation
+with shared lines of size at most $(1+O(m^{-1/2}))(2u-1)$ at degree
+$m-\floor{\sqrt m/10}$. On the same event, no nonzero polynomial
+function of at most this degree on a pair of vertex names is supported
+on the violating pairs for either selector value. The
+minimum degree of a local certificate for a prescribed violation lies
+between $m-\floor{\log_2 m}-1$ and $m+\floor{\log_2 m}+2$, and a
+single labeling attains both extremes up to additive constants.
+
+Our construction groups input clauses into reusable lines and applies
+rank bounds for punctured Reed--Muller codes to cover the remaining
+assignments by rectangles on which those stored lines admit low-degree
+tests, enabling many branches to share the same continuation. Without
+line sharing, we also construct decision trees of size polynomial in
+$N$ at degree $m-O(\sqrt m)$ for every unsatisfiable instance.
+\end{abstract}
+
+\input{introduction}
+\input{rank}
+\input{rows}
+\input{construction}
+\input{trees}
+\input{closing}
+\input{contributions}
+
+\bibliographystyle{plain}
+\pdfbookmark[1]{References}{references}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{mass}
+\input{window}
+\input{erasure}
+\input{lower}
+\input{verification}
+\end{document}

@@ -1,0 +1,219 @@
+\section{Detection on a fixed grid}\label{sec:detection}
+
+We first develop the cancellation argument of~\cite[Section~3]{Ramsey}
+for a single linear code over a fixed field; Section~\ref{sec:uniform}
+will then upgrade the resulting probabilistic guarantee to hold
+simultaneously over all fields and row spaces.
+
+\subsection{Local consequences}
+
+Let $X$ be a finite nonempty label set, $F$ a field, and $U\le F^X$ a
+linear code containing the constant function $1$. Consider a $k$-partite
+graph whose parts are indexed by copies of $X$, with some vertices
+possibly marked inactive. Let $\cK_S\subseteq X^k$ consist of all full
+assignments that form an active clique on the coordinates in $S$, with
+the remaining coordinates unconstrained. Within the function algebra
+$F^{X^k}$, define
+\[
+ \begin{aligned}
+ B_S&=\{f:f|_{\cK_S}=0\},\\
+ L_i&=\{f:\text{every section in coordinate $i$ belongs to }U\},\\
+ L(J)&=\sum_{j\in J}L_j,\qquad
+ \cM(S,J)=B_S+L(J),\qquad
+ W(S)=\bigcap_{j\notin S}L_j .
+ \end{aligned}
+\]
+Here a section is obtained by fixing the remaining $k-1$ coordinates,
+and we call a function in $L_i$ \emph{low at $i$}. By convention, an
+empty sum is zero and an empty intersection is the whole algebra, so in
+particular $B_\varnothing=0$.
+
+We say that the graph is \emph{regular through $R$} for $U$ if, for
+every subset $S$ of size at most $R$, every $i\in S$, and every
+$J\subseteq S\bs\{i\}$,
+\begin{equation}\label{eq:detect}
+       L_i\cap\cM(S,J)\subseteq\cM(S\bs\{i\},J).
+\end{equation}
+When $J=\varnothing$, this condition states that clique extensions
+detect low sections at the pivot row $i$; for general $J$, detection
+must still hold modulo sums of functions that are low at rows in $J$. To
+see why this stronger requirement is genuine, consider two parts with
+labels $0,1$, join equal labels, and let $U$ consist of the constant
+functions. Although every vertex extends to an edge, the difference
+$x_1-x_2$ vanishes on all edges without either summand doing so:
+specifically, $x_2$ is low at row $1$ and agrees on every edge with
+$x_1$, which is low at row $2$, yet the agreement fails on the full grid
+and $x_2$ is not low at row $2$.
+
+Define
+\[
+ \cW_j=\sum_{|S|\le j}W(S),\qquad
+ \cI_j=\sum_{|S|\le j}\bigl(B_S\cap W(S)\bigr).
+\]
+Each summand of $\cW_j$ may behave arbitrarily on at most $j$ rows while
+remaining low elsewhere, and in $\cI_j$ each summand must additionally
+vanish on active cliques on those exceptional rows. Multiplying by a
+one-row function sends $\cI_j$ into $\cI_{j+1}$ by adjoining that row to
+each index set; the next lemma returns the product to $\cI_j$ whenever
+cancellation brings it back into $\cW_j$.
+
+\begin{lemma}[Descent, cf.~\cite{Ramsey}]\label{lem:descent}
+Under regularity through $R$, for $1\le j\le R$,
+\[
+    \cI_j\cap\cW_{j-1}=\cI_{j-1}.
+\]
+Consequently $\cI_R\cap W(\varnothing)=0$.
+\end{lemma}
+
+\begin{proof}
+Fix a linear projection onto the code, and let $\pi_i$ apply it
+uniformly to every $i$-section so as to project each section onto $U$.
+Because this operator takes fixed linear combinations of sections along
+other coordinates, it preserves $L_j$ for all $j\ne i$; likewise, it
+preserves $B_T$ for all $i\notin T$ by the locality of $\cK_T$.
+
+For any $K\subseteq S$ with $|S|\le R$, we first establish
+\[
+       B_S\cap L(K)=\sum_{i\in K}(B_{S\bs\{i\}}\cap L_i).
+\]
+The reverse inclusion follows immediately from the heredity of cliques.
+For the forward inclusion we induct on $|K|$, the empty case being
+immediate. Writing $K=J\cup\{i\}$ with $i\notin J$, express an element
+of the left-hand side as $p+v$ with $p\in L_i$ and $v\in L(J)$. By
+\eqref{eq:detect}, we can write $p=g+u$ for some $g\in B_{S\bs\{i\}}$
+and $u\in L(J)$. Applying $\pi_i$ to this decomposition gives
+$p=\pi_i g+\pi_i u$, since $p$ is low at $i$. The first term lies
+in $B_{S\bs\{i\}}\cap L_i$. Subtracting it from $p+v$ leaves
+$v+\pi_i u\in B_S\cap L(J)$, completing the induction.
+
+Now express any $f\in\cI_j\cap\cW_{j-1}$ as a sum of one term from
+$B_T\cap W(T)$ for each subset $|T|\le j$. For a fixed subset with
+$|S|=j$, all remaining terms belong to $L(S)$, as does $\cW_{j-1}$, so
+the $S$-term lies in $B_S\cap L(S)$. Split this term via the identity
+just proved, then apply the projections for all coordinates outside $S$:
+these projections fix the $S$-term and send its $i$-summand into
+$B_{S\bs\{i\}}\cap W(S\bs\{i\})$. Doing so for every maximum-size subset
+shows that $f\in\cI_{j-1}$, while the opposite inclusion is direct.
+Iterating down to $\cI_0=0$ yields the last assertion.
+\end{proof}
+
+\subsection{A probability estimate for one code}
+
+We next record the fixed-field probability estimate from the development
+accompanying~\cite{Ramsey}. Let $A=|X|^k$ denote the dimension of the
+ambient algebra, and write $\rho(Y,Z)=\dim Y-\dim(Y\cap Z)$ for the rank
+of a subspace $Y$ modulo a subspace $Z$.
+
+\begin{lemma}[Fixed field and code]\label{lem:fixed}
+Suppose $\dim U\le L$, and every nonzero word of $U$ is nonzero on at
+least $D$ labels, where $D$ is an integer, $1\le D\le |X|$ and
+$L\ge1$. Take independent fair cross-edges and all vertices active.
+For an integer $R\ge1$, the probability of failure of regularity
+through $R$ is at most
+\begin{equation}\label{eq:error}
+     4^k k(1-\gamma)^D(2D3^R A)^R,\qquad
+     \gamma=(12^R L)^{-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+More generally, allow vertices to be activated independently of the
+edges and of one another, with activation probability $p_j$ in part $j$.
+For a fixed test on a set $S$ of size $s\le R$, we bound its failure
+probability by
+\[
+     \eta_s=(1-\gamma)^D(2D3^R A)^s
+       \qquad\text{when all $p_j\ge4^{s-R}$ on $S$.}
+\]
+We proceed by induction on $s$, the case $s=0$ being vacuous. Set
+$S'=S\bs\{i\}$ and expose only the edges and vertex activations on $S'$;
+denote this exposed data by $H$ and put $Z_H=\cM^H(S',J)$. We will
+inspect the pivot labels one by one, and to measure the progress gained
+from each new label we first compare ranks relative to $H$ with ranks on
+the neighborhood of a fresh active label.
+
+\paragraph{Thinning.}
+Form $H'$ by retaining each active vertex in the parts of $S'$
+independently with probability $1/2$. There is a random variable
+$a(H)\ge0$ such that, simultaneously for every subspace $Y$,
+\begin{align}
+ \rho(Y,Z_H)&\le3^{s-1}\E[\rho(Y,Z_{H'})\mid H]+a(H),
+     \label{eq:retain}\\
+ \E a(H)&\le 3^{s-1}A\eta_{s-1}. \nonumber
+\end{align}
+Consider first a one-part thinning step at a coordinate $j\in S'$.
+Assign the labels in part $j$ independently and uniformly to four
+groups, and form three thinnings by retaining the active vertices in
+group zero together with those in one of the other three groups; each
+thinning has the half-sample law.
+
+We claim that the three resulting spaces $Z$ intersect precisely in
+$Z_H$ provided a single detection test holds on the common group in the
+case $j\in J$. Indeed, if $j\notin J$, a decomposition in $B_{S'}+L(J)$
+can be chosen separately for each $j$-label from a thinning containing
+that label, and reassembling across labels is valid because multiplying
+by point indicators at $j$ preserves $L(J)$. When $j\in J$, write the
+decomposition on each thinning as $p_b+v_b$ with $p_b\in L_j$ and $v_b$
+in the corresponding space $\cM(S',J\bs\{j\})$. Each difference
+$p_b-p_1$ is low at $j$ and belongs to this latter mixed space on the
+common group. Provided \eqref{eq:detect} holds there with pivot $j$,
+every difference belongs to $\cM(S'\bs\{j\},J\bs\{j\})$, a space
+independent of the thinning and contained in the mixed space of each
+thinning on $S'$. We may therefore use $p_1$ throughout and apply the
+previous reassembly argument to the remainders, while the reverse
+inclusion is immediate from thinning.
+
+Because rank modulo an intersection is at most the sum of the ranks
+modulo its intersecting spaces, averaging over the four-group
+partition---and charging the trivial bound $A$ whenever the common-group
+test fails---yields a factor of three together with an additive error
+independent of $Y$. Iterating across all $s-1$ parts, previously
+thinned parts retain half their activation probability while the current
+common group retains one quarter, so every activation probability
+entering the common-group test is at least $4^{s-1-R}$. By induction,
+each one-step error has expectation at most $A\eta_{s-1}$, and summing
+with successive factors of three gives \eqref{eq:retain} (for
+$S'=\varnothing$, the error is zero).
+
+\paragraph{Reading pivot labels.}
+For each $v\in X$, let $T_v$ set coordinate $i$ to $v$ while keeping the
+result as a function on the full grid. The still unexposed data for each
+pivot label are its activation status and its edges to $S'$, which are
+independent across $v$. When $v$ is active, let $H_v$ retain only its
+active neighbors in $S'$ and define the constraint space
+$C_v=T_v^{-1}Z_{H_v}$; when inactive, put $C_v=F^{X^k}$. Every $C_v$
+contains $Z_H$, since fixing coordinate $i$ preserves $Z_H$, and every
+$C_v$ likewise contains $\cM(S,J)$ for the completed graph by clique
+extension together with $i\notin J$.
+
+Initialize $Y=L_i$ and successively intersect it with $C_v$ as pivot
+labels are read, tracking the residual rank $x=\rho(Y,Z_H)$. As long as
+fewer than $D$ labels have been read, evaluation on the remaining labels
+separates $U$, so we may pick at most $L$ unread labels spanning $U^*$.
+From the corresponding slices $T_v f$, any $f\in Y$ can be reconstructed
+by linear combinations whose coefficients depend solely on coordinate
+$i$. Since such coefficients preserve $Z_H$, we obtain
+$\sum_v\rho(T_v Y,Z_H)\ge x$ over the chosen labels, allowing us to
+select an unread label $v$ with $\rho(T_vY,Z_H)\ge x/L$ based solely on
+the history.
+
+The resulting drop in $x$ equals $\rho(Y,C_v)$, since $Z_H\subseteq C_v$.
+Conditional on the history, revealing an active $v$ produces the fresh
+thinning of \eqref{eq:retain}, because the choice of $v$ depends only on
+$H$ and previously read labels, leaving the activity and incident edges
+of $v$ independent of that choice. Thus the conditional expected drop is
+at least
+\[
+       \frac{p_i}{3^{s-1}}\bigl(x/L-a(H)\bigr)
+         \ \ge\ \gamma x-a(H).
+\]
+After $D$ steps, the expected residual rank given $H$ is at most
+$(1-\gamma)^D A+D a(H)$. Because a failed test leaves rank at least
+one---as $Y$ still contains $L_i\cap\cM(S,J)$---averaging over $H$
+yields the bound
+\[
+   (1-\gamma)^D A+D3^{s-1}A\eta_{s-1}\le\eta_s .
+\]
+This completes the induction. Setting all $p_j=1$ and taking a union
+bound over at most $4^k k$ tests establishes the lemma.
+\end{proof}

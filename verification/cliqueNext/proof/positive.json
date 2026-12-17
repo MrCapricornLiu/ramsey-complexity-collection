@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.Unary.half",
+    "Ramsey.Unary.fixed",
+    "Ramsey.Unary.plain",
+    "Ramsey.Unary.sorted",
+    "Ramsey.Unary.plain_range",
+    "Ramsey.Unary.ordered_range",
+    "Ramsey.Unary.link_theorem",
+    "Ramsey.Unary.hitting",
+    "Ramsey.Unary.counting",
+    "Ramsey.Unary.Small.upper",
+    "Ramsey.Unary.Pairs.covers",
+    "Ramsey.Unary.Pairs.moment",
+    "Ramsey.Unary.Pairs.robust",
+    "Ramsey.Unary.robust_range",
+    "Ramsey.Unary.sharp",
+    "Ramsey.Unary.blocks",
+    "Ramsey.Unary.any_size",
+    "Ramsey.Unary.Pairs.level",
+    "Ramsey.Unary.Pairs.small_characteristic",
+    "Ramsey.Unary.OrderRate.ordered_half",
+    "Ramsey.Unary.vertex_iff",
+    "Ramsey.Unary.ceiling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

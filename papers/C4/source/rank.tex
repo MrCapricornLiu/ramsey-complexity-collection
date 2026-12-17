@@ -1,0 +1,162 @@
+\section{Interpolation on subsets of the cube}\label{sec:rank}
+
+Because a comparison inside a refutation need only be accurate on the
+names that remain feasible when it is performed, we study how
+efficiently the Boolean cube can be covered by subsets on which
+\emph{every} Boolean function admits a low-degree polynomial
+extension.
+
+Let $\cV_d(n)$ denote the space of degree-at-most-$d$ functions on
+$\cube n$ over $\F_2$, and set
+\[
+       D(n,d)=\sum_{j=0}^d\binom nj,\qquad
+       \rho_d(T)=\dim\big(\cV_d(n)|_T\big)
+       \quad(T\subseteq\cube n).
+\]
+Evaluating squarefree monomials in order of increasing Hamming weight
+shows that they form a basis at full degree. Consequently
+$\dim\cV_d(n)=D(n,d)$, and for every $0\le d<n$,
+\begin{equation}\label{eq:dual}
+                 \cV_d(n)^\perp=\cV_{n-d-1}(n).
+\end{equation}
+Indeed, every product of monomials from the two spaces omits at least
+one variable and therefore sums to zero over $\F_2$, while the two
+dimensions add to $2^n$. Moreover, every nonzero word in $\cV_d(n)$
+has Hamming weight at least $2^{n-d}$: picking a monomial of maximum
+degree $j$ and fixing all variables outside its support leaves that
+monomial with coefficient one, so each of the $2^{n-j}$ resulting
+restrictions takes a nonzero value.
+
+We call $T$ an \emph{interpolation set at degree $d$} if
+$\rho_d(T)=|T|$, which is equivalent to the linear independence of its
+point-evaluation functionals on $\cV_d(n)$. By \eqref{eq:dual}, when
+$d<n$ the failure of interpolation is equivalent to the existence of a
+nonzero word of the dual code supported on $T$.
+
+The first inequality below can also be deduced from the exact minimum
+Hilbert function of Golovnev et al.~\cite[Corollary~1.4]{GGHNY} by
+setting $q=2$ and $k=|T|>0$: after padding or trimming leading zeros,
+the first $k\le 2^s$ binary strings in lexicographic order form a
+downward-closed family in the $s$-cube, in which the fraction of
+strings of weight at most $d$ is at least $D(s,d)/2^s$ by the layer
+averaging argument at the end of the proof below. For completeness, we
+give a self-contained proof of both inequalities.
+
+\begin{lemma}[Restriction ranks]\label{lem:rank}
+For $T\subseteq\cube n$ and integers $s,d,e\ge0$,
+\begin{align}
+ |T|\le 2^s&\quad\Longrightarrow\quad
+       D(s,d)|T|\le 2^s\rho_d(T),\label{eq:rank}\\
+ d\le e&\quad\Longrightarrow\quad
+       D(n,d)\rho_e(T)\le D(n,e)\rho_d(T).\label{eq:ratio}
+\end{align}
+\end{lemma}
+\begin{proof}
+Following \cite[Section~3.2]{MR} and \cite[Lemma~2.16]{GGHNY}, we
+construct a downward-closed monomial basis for the functions on $T$.
+Order all squarefree monomials by increasing degree, breaking ties by
+the colexicographic order on their supports, and retain each monomial
+that enlarges the linear span on $T$. The resulting family $\mathcal A$
+of retained supports is downward closed: if $U\subset S$ was omitted,
+multiplying its linear dependence relation by the monomial supported on
+$S\bs U$ expresses the monomial for $S$ as a linear combination of
+strictly earlier monomials, because any term overlapping $S\bs U$
+drops in degree upon multilinear reduction while disjoint terms
+preserve the degree-colexicographic order; hence $S$ is omitted as
+well. By construction,
+\[
+             |\mathcal A|=|T|,\qquad
+             |\mathcal A_{\le d}|=\rho_d(T).
+\]
+
+Let $F_d$ be the piecewise-linear function interpolating $(0,0)$ and
+$(2^j,D(j,d))$ for $j=0,1,\ldots$. Its initial slope is one, and its
+slope on $[2^j,2^{j+1}]$ equals $2^{-j}D(j,d-1)$ (interpreted as zero
+when $d=0$); by Pascal's identity these slopes are nonincreasing, so
+the function is concave. Moreover, for every $d\ge1$ and every integer
+$b\ge1$, Pascal's identity at powers of two and linearity on each
+dyadic interval give
+\[
+        F_d(2b)=F_d(b)+F_{d-1}(b),
+\]
+an identity that remains valid at zero as well. By concavity and the
+preceding identity, for all integers $a\ge b\ge0$ it follows that
+\[
+        F_d(a+b)-F_d(a)\le F_{d-1}(b).
+\]
+Now split a lower family along one coordinate into its deletion and
+its link, of sizes $a\ge b$ respectively. Since each set containing
+the chosen coordinate uses one unit of degree there and leaves degree
+$d-1$ for its link, induction on $n$ yields
+$|\mathcal A_{\le d}|\ge F_d(a)+F_{d-1}(b)\ge F_d(a+b)$ whenever
+$d\ge1$. The remaining base cases are immediate: when $d=0$ the empty
+set belongs to every nonempty lower family, and $n=0$ is trivial.
+Applying concavity on the interval from zero to $2^s$ then establishes
+\eqref{eq:rank}.
+
+For \eqref{eq:ratio}, expose the prefixes of a uniformly random
+permutation of the coordinates; because the family is downward closed,
+the fraction of chosen sets on each layer is nonincreasing with the
+layer index. Consequently, the binomially weighted average of these
+layer fractions up to $\min(d,n)$ is at least their weighted average
+up to $\min(e,n)$, which rearranges to the desired inequality.
+\end{proof}
+
+We say that a subset $S\subseteq\cube n$ has \emph{rank density at
+least $q$} at degree $d$ if $\rho_d(T)\ge q|T|$ for every
+$T\subseteq S$. Imposing this bound across all subsets is precisely
+what enables covers by interpolation sets of prescribed multiplicity.
+
+\begin{lemma}[Interpolation covers]\label{lem:cover}
+Let $0\le t\le b$ be integers with $b>0$. If $S$ has rank
+density at least $t/b$ at degree $d$, it has a family of $b$
+interpolation sets at this degree, each point occurring exactly
+$t$ times. In particular the whole $n$-cube can be partitioned
+into precisely $\ceil{2^n/D(n,d)}$ nonempty interpolation sets,
+the smallest possible number.
+\end{lemma}
+\begin{proof}
+The first claim is an instance of Edmonds's linear matroid partition
+theorem \cite{Edmonds} applied to $t$ copies of each point evaluation;
+we include the short proof in this setting. Offer each copy its
+corresponding evaluation functional in every one of $b$ summands of a
+direct sum of dual spaces. Any set of copies projecting onto a subset
+$T$ has size at most $t|T|$, while its available offers span a
+subspace of dimension $b\rho_d(T)\ge t|T|$.
+
+Keep an inclusion-minimal family of offers such that, for
+every set of copies, the rank of its remaining offers is at least
+the number of copies in the set. Suppose for contradiction that
+some copy $x$ retains at least two offers. Deleting either offer
+violates the rank condition on some respective sets $U,W$, both
+containing $x$, so the two reduced offer families on $U,W$ have
+combined rank at most $|U|+|W|-2$. On the other hand, their union
+contains all retained offers on $U\cup W$ and their intersection
+contains all retained offers on $(U\cap W)\bs\{x\}$, so submodularity
+of linear rank forces the sum of their ranks to be at least
+$|U|+|W|-1$, a contradiction. Consequently each copy retains a single
+offer, and these chosen functionals are linearly independent. In
+particular, copies of the same point must lie in distinct summands,
+and grouping by summand yields the desired cover. For the second
+assertion, apply the first with $s=n$ in \eqref{eq:rank}, $t=1$, and
+$b=\ceil{2^n/D(n,d)}$; optimality is immediate because no
+interpolation set can exceed $D(n,d)$ points.
+\end{proof}
+
+\begin{lemma}[Separation]\label{lem:closed}
+Every subset $U$ of an interpolation set at degree $d$ is a common
+zero set at degree $d+1$.
+\end{lemma}
+\begin{proof}
+Fix any outside point $v\notin U$. Interpolate on $U$ the point
+indicator of each $u\in U$ and multiply it by a literal that equals
+one at $u$ and zero at $v$. The sum of these products equals one
+throughout $U$ and vanishes at $v$. Equating this sum to one for every
+outside point defines $U$ exactly, including when $U$ is empty.
+\end{proof}
+
+In a refutation at degree $A$, we refer to sets expressible as proof
+lines as \emph{closed}; intersections of closed sets are evidently
+closed. Lemma~\ref{lem:closed} explains why our construction reserves
+one unit of degree whenever it needs to specify an arbitrary subset
+of a name space.

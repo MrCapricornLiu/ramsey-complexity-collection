@@ -1,0 +1,8 @@
+Ramsey.Prune.result	Ramsey.Prune.Goal	Ramsey.Prune.Result	Ramsey.Prune.Goal
+Ramsey.Prune.finite_result	Ramsey.Prune.FiniteGoal	Ramsey.Prune.Result	Ramsey.Prune.Goal
+Ramsey.Prune.endpoint	Ramsey.Prune.EndpointGoal	Ramsey.Prune.Result	Ramsey.Prune.EndpointGoal
+Ramsey.Prune.consequences	Ramsey.Prune.ConsequencesGoal	Ramsey.Prune.Result	Ramsey.Prune.EndpointGoal
+Ramsey.PruneWeight.result	Ramsey.Prune.WeightGoal	Ramsey.PruneWeight.Result	Ramsey.Prune.Weights
+Ramsey.PruneRandom.result	Ramsey.Prune.UniformGoal	Ramsey.PruneRandom.Result	Ramsey.Prune.Random
+Checked 6 theorem types against named closed propositions.
+Rejected 6 added premises and 6 changed targets.

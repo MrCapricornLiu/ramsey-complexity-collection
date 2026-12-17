@@ -1,0 +1,153 @@
+\section{Neighborhoods with sufficient interpolation}\label{sec:rows}
+
+Once a name is fixed and all comparisons with it have passed,
+the remaining names must lie in its neighborhood. Our construction can accommodate a
+limited number of neighborhoods with poor interpolation, provided
+their centers can be enumerated cheaply; to balance this enumeration
+against rectangle-cover costs, we require bounds at two distinct rank
+densities.
+
+Retaining $r,A$ from Theorem~\ref{thm:main}, set
+\[
+ d=\floor{A/2},\qquad n=\ceil{m/2}+1,\qquad
+ d'=n+\floor{\log n}+1 .
+\]
+For a name $v$ and color $c$, denote the corresponding neighborhood by
+$S_c(v)=\{w:w\ne v,\ G(v,w)=c\}$. We call $v$ \emph{exceptional} at
+level $q$ for color $c$ if $S_c(v)$ fails to have rank density at
+least $q$ at degree $d$. Every vertex that is exceptional at $.65$ is
+automatically exceptional at $.81$, and our branching strategy relies
+on a tighter upper bound for the smaller exceptional set.
+
+\begin{lemma}\label{lem:rows}
+For all sufficiently large $m$, with probability at least $1-6/N$,
+simultaneously for all labelings and both colors, the following
+bounds hold.
+\begin{enumerate}
+\item The common neighborhood of any $r$ distinct vertices has
+      size at most $2^{m-r+2}$.
+\item For each row of the table the number of exceptional vertices
+      at level $q$ is at most $2^p$.
+\[
+\begin{array}{c|c|c}
+ q&s&p\\ \hline
+ .81 & m-r+2 & 2r+\floor{r/100}\\
+ .65 & m-\floor{r/2}+2 & r+\floor{r/100}
+\end{array}
+\]
+\end{enumerate}
+In either row every set of at most $2^s$ names has rank density
+at least $q$ at degree $d$.
+\end{lemma}
+
+\subsection{Numerical margins}
+
+The final assertion above follows immediately from \eqref{eq:rank}
+together with $D(s,d)/2^s\ge q$. Here and throughout the next section
+we rely on five eventual binomial inequalities, where $s_1,s_2$ denote
+the two values of $s$ in the table:
+\begin{align}
+ \frac{D(s_1,d)}{2^{s_1}}&\ge .81,&
+ \frac{D(s_2,d)}{2^{s_2}}&\ge .65,&
+ \frac{D(m,d)}{D(m,d')}&\ge .91,\label{eq:bands}\\
+ \frac{D(m,A-1)}{2^m}&\ge .99,&
+ \frac{D(2m,A-2)}{2^{2m}}&\ge 1/3.&&\label{eq:bandsb}
+\end{align}
+By the central limit theorem for independent fair bits, the three
+quantities in the first row converge in order to
+$\Phi(.9),\Phi(.4),2\Phi(-.1)$, where $\Phi$ denotes the standard
+normal distribution function; for example,
+$(2d-s_1)/\sqrt{s_1}\to .9$ and $(2d'-m)/\sqrt m\to0$. Likewise, the
+two quantities in the second row converge to $1$ and
+$\Phi(-\sqrt2/10)$. All five inequalities are strict in the limit. For
+the tightest margin, $\Phi(.9)\ge 1/2+(.9-.9^3/6)/\sqrt{2\pi}>.81$,
+obtained by integrating $e^{-x^2/2}\ge1-x^2/2$; the same bound at
+$.4$ verifies the second inequality, while the remaining negative
+arguments follow from $\Phi(-x)\ge1/2-x/\sqrt{2\pi}$ for $x\ge0$.
+
+\subsection{Expected rank loss in a single neighborhood}
+
+We begin by bounding the interpolation rank lost when a random
+neighborhood is viewed as a subset of the Boolean cube. Our argument
+uses a fixed-labeling erasure estimate, established independently in
+Appendix~\ref{sec:tail}, which also yields the local degree bound
+after a union bound over all labelings.
+
+\begin{lemma}[Both colors]\label{lem:rich}
+For all sufficiently large integers $b$, let $H$ be a random graph
+on $\cube b$ with independent fair edge bits. Except with probability
+at most $2^{-b2^b-b}$, every nonzero word of
+$\cV_{b-\floor{\log b}-2}(2b)$ is one on an off-diagonal edge
+and on an off-diagonal nonedge.
+\end{lemma}
+
+For any $T\subseteq X$, define its rank loss by
+$b(T)=|T|-\rho_{d'}(T)$; adjoining a single point increases $b(T)$ by
+either zero or one. If $Z$ is an independent random half-sample of
+$X$, then
+\begin{equation}\label{eq:loss}
+                          \E b(Z)\le 1 .
+\end{equation}
+To verify this bound, embed the $m$ coordinates into the $2n$ bits of
+an ordered pair of names by fixing the leading bits of the two names
+to zero and one, respectively, and fixing any remaining unused bits;
+because the leading bits differ, distinct points map to distinct
+unordered pairs. Now generate $Z$ as the set of points whose image
+pairs have color one in a random graph on $\cube n$. On the event of
+Lemma~\ref{lem:rich} with $b=n$, the ordered pairs of that color form
+an interpolation set at degree $d'$, since otherwise \eqref{eq:dual}
+would yield a nonzero polynomial of degree at most
+$2n-d'-1=n-\floor{\log n}-2$ supported entirely on them. Because
+restricting to the embedded image cannot increase polynomial degree,
+we have $b(Z)=0$ on this event, and since $b(Z)\le 2^m$ always holds,
+taking expectations proves \eqref{eq:loss}. Finally, each neighborhood
+$S_c(v)$ has the distribution of such a random half-sample with $v$
+deleted, so its expected rank loss is likewise at most one.
+
+\subsection{Simultaneous control}
+
+\begin{proof}[Proof of Lemma~\ref{lem:rows}]
+Fix a labeling, a color, and a row $(q,s,p)$ of the table. Any
+exceptional vertex $v$ admits a witness subset $T\subseteq S_c(v)$
+with $\rho_d(T)<q|T|$, which necessarily satisfies $|T|>2^s$.
+Combining \eqref{eq:ratio} with \eqref{eq:bands} yields
+$.91\rho_{d'}(T)\le\rho_d(T)$, and therefore
+\[
+        b(S_c(v))\ge b(T)>(1-q/.91)|T|>2^s/10 .
+\]
+Because a tail bound for a single vertex is too weak to survive a
+union bound over all labelings, we instead control the aggregate loss
+across any fixed set of $h=2^p$ distinct vertices. The sum $Y$ of
+their rank losses has expectation at most $h$ and depends on at most
+$hN$ independent unordered edge bits; flipping any single edge alters
+at most two neighborhoods, each by one vertex, and thus changes the
+sum by at most two (regardless of dependencies across neighborhoods).
+Exposing these edge bits sequentially yields the Azuma--Hoeffding
+tail bound
+\[
+           \Prb[Y-\E Y\ge z]\le \exp(-z^2/(8hN)).
+\]
+Indeed, conditioned on all previously revealed bits, the two possible
+conditional expectations differ by at most two, so each centered
+martingale increment has exponential moment at most
+$\cosh(\lambda)\le e^{\lambda^2/2}$; multiplying across steps and
+optimizing even yields the tighter denominator $2hN$.
+
+If all $h$ vertices are exceptional, applying this bound with
+$z=h2^s/20$ bounds the failure probability by
+$\exp(-h2^{2s}/(3200N))$. In both rows of the table we have
+$p+2s\ge 2m+\floor{r/100}$, so for all sufficiently large $m$ this
+probability is at most $2^{-N-mN-m}$. Taking a union bound over at
+most $2^N$ vertex subsets, all $N!\le2^{mN}$ labelings, and the four
+combinations of color and row incurs total probability at most $4/N$.
+
+Finally, for any $r$ distinct vertices and a fixed color, the common
+neighborhood size follows the $\operatorname{Bin}(N-r,2^{-r})$
+distribution, since all relevant edges join the chosen vertices to
+their complement. Setting $\Delta=2^{m-r}$, its moment generating
+function at parameter one is at most $\exp((\mathrm e-1)\Delta)$,
+whence the probability of exceeding $4\Delta$ is at most
+$e^{-2\Delta}$. A union bound over at most $2N^r$ choices of vertices
+and color contributes at most $2/N$ eventually, and this condition is
+invariant under relabeling.
+\end{proof}

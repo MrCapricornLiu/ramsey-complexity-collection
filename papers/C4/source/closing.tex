@@ -1,0 +1,24 @@
+\section{Further questions}
+
+First, does degree $(1-\varepsilon)m$ suffice for a refutation of size
+polynomial in $N$ for some fixed constant $\varepsilon>0$, either with
+or without line sharing? In the tree-like setting, a substantial gap
+remains between the lower bound near $2m/\log m$ and our upper bound
+at degree $m-O(\sqrt m)$.
+
+Second, at degree $A$ itself, can a partitioning tree achieve
+$(1+o(1))(2u-1)$ nodes? Theorem~\ref{thm:window} rules out any direct
+scan based on single-comparison polynomial tests supported on
+violating pairs, whereas Theorem~\ref{thm:main} bypasses this barrier
+by restricting the remaining names and sharing continuations across
+branches---an economy unavailable to trees, which must pay separately
+for each use of a continuation.
+
+Finally, it remains open whether comparable upper bounds hold in more
+restrictive proof systems. In particular,
+\cite[Open Problem~1.5]{DEGJRlong} asks about cutting planes and
+bounded-depth resolution over parities, whereas our refutations rely
+on semantic inferences, growing degree, and unrestricted depth;
+determining whether these constructions can be simulated within
+syntactic polynomial resolution systems such as those studied
+in~\cite{Pang} is a natural next step.

@@ -1,0 +1,195 @@
+\section{Equations, products and binary names}\label{sec:binary}
+
+A single common-zero atom can represent either the falsifying set of a
+disjunction of polynomial equations or the support indicator of a
+product. We first carry out both reductions in the general feature-grid
+setting, and then specialize them to binary clique and Ramsey formulas
+with independent vertex labelings across rows.
+
+\subsection{Semantic resolution over feature equations}
+
+Itsykson and Riazanov~\cite[p.~3:10]{Natural} introduced two-premise
+semantic resolution over degree-bounded polynomial equations on Boolean
+variables over $\F_2$ (see also~\cite[Section~2.2]{AIR}). We use the
+following generalization on a feature grid.
+
+In the first system, a line is a disjunction of arbitrarily many
+equations $p=0$ in which each polynomial has formal degree at most $a$
+in the feature variables; its falsifying set consists of all grid
+assignments at which every constituent polynomial is nonzero, with the
+empty disjunction being everywhere false. Proofs follow the initial and
+two-premise semantic rules of Section~\ref{sec:statements} applied to
+these falsifying sets, with an everywhere false line as the goal, and
+size counts one node per line (including inputs).
+
+In the second system, a term is the support indicator of a product of
+polynomials of degree at most $a$, evaluating on the grid to
+\[
+                    \left(\prod_j p_j(x)\right)^{q-1}.
+\]
+Lines are arbitrary linear combinations of such terms subject to the
+support rules of Section~\ref{sec:statements}, with the empty product
+equal to $1$; size counts the distinct nonzero term functions appearing
+in the chosen representations across the proof.
+
+\begin{corollary}\label{cor:equations}
+Fix $0<\eps\le1$, $C>0$ and integers $a\ge1$, $Q\ge2$.
+With probability at least $1-2/N$ for all large $m$, $G$ is
+$k$-clique-free and both systems require cost
+$2^{\Omega_{\eps,C,a,Q}(m^2)}$ simultaneously for all admissible
+edits, optional orders, fields of order at most $Q$ and at most
+$Cm$ arbitrary scalar features per row.
+\end{corollary}
+\begin{proof}
+Equip each row with the feature filtration of
+Corollary~\ref{cor:degree}, so that every polynomial of total degree at
+most $a$ evaluates into $\cP_a$ by factoring its monomials over rows.
+Over a field $F$ of order $q$, a disjunction node is falsified precisely
+at the common zeros of the functions $1-p^{q-1}$ associated with its
+equations; since these functions belong to $\cP_{(q-1)a}$, taking their
+linear span yields a single atom representing the node. Likewise, a
+product support indicator coincides with the exact same atom formed from
+its factors---the finite-field zero test of~\cite[Remark~6.19]{AIR}.
+Because this translation preserves all falsifying sets and all term
+evaluations in the two systems, setting the uniform test-degree cap
+$w=Qa$ and choosing $\delta>0$ via \eqref{eq:featurecount} yields the
+claimed lower bounds from Theorem~\ref{thm:sums}.
+\end{proof}
+
+Over $\F_2$, a product support indicator reduces simply to the product
+of its factors, and conversely $Q_A=\prod_j(1+u_j)$ for any basis
+$(u_j)$ of $A$. Expanding each row factor shows that every element of
+$\cP_a$ is represented in feature coordinates by a polynomial of total
+degree at most $a$; thus test degree $a$ and bottom fan-in $a$ in
+semantic $\Sigma\Pi\Sigma\Pi^{[a]}$-PC over $\F_2$ coincide under our
+input convention, with repeated terms and zero functions incurring no
+additional charge. In particular, a disjunction of affine equations over
+$\F_2$ is a parity clause.
+
+Any inference that is sound over all feature tuples remains sound upon
+evaluating the features at actual vertices, provided that initial
+supports pull back to permitted local supports. Conversely, the grid
+carries no information about tuples outside the image of the vertex
+encoding, and noninjective features may leave some inputs inexpressible;
+our lower bounds require neither injectivity nor completeness of the
+feature system.
+
+\subsection{Independent binary labels and a selector}
+
+Let $\eta_i:\cube m\to V$ be an arbitrary bijection for each row. For a
+pair of rows $i<j$ and binary names $u,v$, let $B$ denote the clause
+consisting of the disjunction of all literal mismatches between the two
+rows and the names $u,v$. The clique CNF includes $B$ precisely when
+$\eta_i(u),\eta_j(v)$ are nonadjacent (including equality), whereas the
+Ramsey CNF includes $B$ for equal vertices, $y\vee B$ for each edge, and
+$\neg y\vee B$ for each distinct nonadjacent pair, so that the selector
+bit $y=1$ requests a clique and $y=0$ requests an independent set.
+Because the labelings are independent across rows, equal binary names
+need not correspond to equal vertices.
+
+For PC we take clause falsity polynomials together with Boolean axioms,
+while for semantic proofs we permit as an input any line whose
+falsifying set is contained in the falsifying set of a single input
+clause. Once the selector bit is fixed, every surviving clause depends
+on at most two rows, so every initial support satisfies our local input
+rule.
+
+\begin{corollary}[Binary encodings]\label{cor:binary}
+Fix $0<\eps\le1$, a degree $a\ge1$ and an integer $Q\ge2$.
+With high probability $G$ has neither a $k$-clique nor an
+independent set of size $k$. Simultaneously for every admissible
+edit $H$ and every tuple of bijections, the following hold for
+the clique and Ramsey formulas whenever the respective formula
+is unsatisfiable.
+\begin{enumerate}
+\item Minimum PC degree is $\Theta_\eps(m^2)$ over every field.
+\item Minimum node count in two-premise semantic resolution
+over degree-$a$ equations is $2^{\Theta_{\eps,a,Q}(m^2)}$ over
+every finite field of order at most $Q$.
+\item Minimum distinct nonzero product count in two-premise
+semantic depth-four PC over $\F_2$ with bottom fan-in at most
+$a$ is $2^{\Theta_{\eps,a}(m^2)}$.
+\end{enumerate}
+The two clique branches on $G$ and its complement satisfy these
+bounds simultaneously. For an edited independent-set branch, the deletion budget
+applies to the complement, so it bounds additions to $G$.
+The Ramsey formula itself needs only the deletion budget on $G$.
+\end{corollary}
+
+\begin{proof}
+Use the coordinate bits of $\eta_i^{-1}$ as the row features, and for
+the Ramsey formula additionally pin $y=1$. Under this restriction, every
+PC axiom evaluates to a permitted local input or to zero; multiplication
+by the pinned selector variable has no effect, and the degree of every
+other multiplication operand cannot increase. In both semantic systems,
+taking preimages of supports under the same restriction cannot increase
+degrees, may merge or annihilate term functions, and sends every initial
+support into a forbidden pair or the empty set. Thus
+Corollaries~\ref{cor:degree} and~\ref{cor:equations} establish the lower
+bounds. For the independent-set branch, apply the same random-graph
+event to the complement graph (which has the same uniform distribution,
+with edge additions to $G$ now counted against the deletion budget),
+noting that the Ramsey lower bound itself uses only the clique branch
+$y=1$; a union bound costs at most $4/N$ in total failure probability.
+
+For the matching upper bounds, let $n=km$ or $km+1$ be the number of
+Boolean variables, as applicable, and assign to each Boolean point an
+input clause falsified there. In PC, multiplying each chosen clause
+falsity polynomial by the remaining literal indicators of its
+point---implementing multiplication by $1-x$ via multiplication by $x$
+followed by subtraction---produces every point indicator in degree at
+most $n$, and summing them yields the formal identity $1$. For semantic
+resolution over equations, derive one clause excluding each individual
+point from its assigned input clause and merge sibling subcubes up a
+binary tree using disjunctions of affine equations, taking $2^{n+1}-1$
+nodes in total. In the product system, take the point indicators
+directly as initial lines and sum them, using at most $2^n$ products of
+affine factors.
+\end{proof}
+
+\paragraph{Comparison with the Boolean rank criterion.}
+For the ordinary binary encoding there is also a direct route from a
+regular \emph{bit subcube} to the product lower bound; we record the
+parameter comparison to isolate what is specific to the general grid.
+Suppose a restriction leaves $b=\Theta(m)$ free bits in each of the $k$
+rows such that the induced graph is regular through $r_0=\floor{b/8}$
+for the row code of multilinear polynomials of degree $\le\floor{b/32}$,
+and assume that the surviving inputs are forbidden pairs in this graph
+(this is the form of restriction constructed in~\cite{Ramsey} for a
+common labeling). Setting $n=kb$, take the quotient on the free bits by
+$\cI_{r_0-1}$ through degree $B_0$, where
+\[
+       2b\le B_0<r_0(\floor{b/32}+1).
+\]
+This quotient defines a pseudo-reduction in the sense
+of~\cite[Definition~4.1]{AIR}: it annihilates all input functions, and
+whenever multiplying a kernel element by a variable stays within degree
+$B_0$, the product lies in $\cI_{r_0}\cap\cW_{r_0-1}$ and hence returns
+to the kernel by descent (here and below, degrees on the Boolean cube
+refer to multilinear representatives).
+
+Choose $j=\floor{\alpha n}$ for a sufficiently small constant $\alpha>0$
+and set $l=\floor{j/a}$. For fixed $a$ and sufficiently large $m$, the
+choice $B_0=3(j+\max\{2b,la\})\le6j\le n$ falls in the stated range with
+$j\ge2a$. A uniformly random $j$-subset of the bits exceeds the row
+degree bound in some row with probability at most
+$k2^b\alpha^{\floor{b/32}+1}=o(1)$ once $\alpha<2^{-64}$. All remaining
+corresponding monomials belong to $W(\varnothing)$; since they are
+linearly independent by uniqueness of multilinear representation, they
+remain independent in the quotient by Lemma~\ref{lem:descent}, so the
+quotient rank through degree $j$ is at least $\tfrac12\binom nj$.
+By~\cite[Corollary~4.6]{AIR} with multiplier degree $j$ and $l$ factors,
+the distinct product count $s$ satisfies
+\[
+          s+\binom{k}{2}N^2\ge
+          \tfrac14\exp\left(\frac l4
+                      \left(\frac j{2n}\right)^a\right).
+\]
+Here the additive term allows the original input polynomials to be
+inserted as products of literal indicators---one per clause---before
+taking initial weakenings, while trivial zero restrictions can be
+discarded since they contribute no support. Because the right-hand side
+is exponential in $m^2$, this additive cost is absorbed. On the general
+adapted grid of Theorem~\ref{thm:uniform}, however, coordinates need not
+form a bit subcube, and inequality~\eqref{eq:loss} replaces the direct
+count of independent monomials available on the cube.

@@ -1,0 +1,6 @@
+Ramsey.CliqueScale.result	Ramsey.CliqueScale.Goal	Ramsey.CliqueScale.Result	Ramsey.CliqueScale.Goal
+Ramsey.CliqueLift.result	Ramsey.CliqueLift.LiftGoal	Ramsey.CliqueLift.Result	Ramsey.CliqueLift.Goal
+Ramsey.CliqueCover.result	Ramsey.CliqueCover.Goal	Ramsey.CliqueCover.Result	Ramsey.CliqueCover.Goal
+Ramsey.CliqueScale.packing	Ramsey.CliqueScale.PackingGoal	Ramsey.CliqueScale.Packing	Ramsey.CliqueScale.PackingGoal
+Checked 4 theorem types against named closed propositions.
+Rejected 4 added premises and 4 changed targets.

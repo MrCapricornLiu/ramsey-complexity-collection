@@ -1,0 +1,6 @@
+Ramsey.Prune.result	Ramsey.Prune.Goal
+Ramsey.Prune.finite_result	Ramsey.Prune.FiniteGoal
+Ramsey.Prune.endpoint	Ramsey.Prune.EndpointGoal
+Ramsey.Prune.consequences	Ramsey.Prune.ConsequencesGoal
+Ramsey.PruneWeight.result	Ramsey.Prune.WeightGoal
+Ramsey.PruneRandom.result	Ramsey.Prune.UniformGoal

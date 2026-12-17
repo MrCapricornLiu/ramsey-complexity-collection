@@ -1,0 +1,155 @@
+\section{The ordered graph and the last two colors}\label{sec:scheme}
+
+We build on Brada\v{c}'s ordered graph
+construction~\cite[Section~3]{Bradac}. Set $h=t-1$. A \emph{label}
+is a pair $(u,w)$ in $(\F_2^h)^2$ satisfying $u\cdot w=1$; there are
+$(2^h-1)2^{h-1}$ labels in total, as each nonzero vector $u$ admits
+exactly $2^{h-1}$ partners. Assign the vertices of an ordered set
+independent uniform labels, and join $i<j$ by an edge whenever
+$u_i\cdot w_j=0$. For any clique listed in vertex order, the matrix
+$(u_i\cdot w_j)_{i,j}$ is lower triangular with unit diagonal, so
+its rank equals the size of the clique and cannot exceed $h$;
+consequently, each layer is $K_t$-free.
+
+A vertex set is \emph{free} in a layer if it contains no edge of
+that layer, meaning that $u_i\cdot w_j=1$ for all $i\le j$ in the
+set. We take $r=\ell-2$ independent layers on the same ordered
+vertex set $[n]$ and color each pair by the first layer in which it
+forms an edge. We write $I(S)$ for the event that $S$ is free in
+every layer and call such a set \emph{free}. The pairs still to be
+colored are exactly the free pairs.
+
+\subsection{Parameters}
+
+Throughout the paper, all logarithms are to base two. Set
+\[
+ C=\binom t2,\qquad \alpha=\frac{r+1}{2},\qquad
+ \epsilon=A(r+1)\frac{\log^2 t}{t},\qquad
+ n=\floor{\frac te\,2^{\alpha(t+1)-\epsilon}} .
+\]
+Here $A$ is a sufficiently large absolute constant to be fixed at
+the end of the proof. All asymptotic estimates are taken as $t$
+grows and hold uniformly over $r\ge1$; in particular, while the
+exponent loss $\epsilon$ may grow with $r$, the ratio
+$\epsilon/\alpha$ tends to zero uniformly. From the rounding above, we have
+\begin{equation}\label{eq:scale}
+ \alpha(t+1)+\log(t/e)-\epsilon-1
+ \le\log n\le\alpha(t+1)+\log(t/e)-\epsilon.
+\end{equation}
+In particular, for sufficiently large $t$ we have
+$\log n\ge 0.99\alpha t$. All implicit constants are independent of
+$A$ and $r$, whereas the lower threshold on $t$ is allowed to depend
+on $A$.
+
+After generating the layers, we delete a small set of vertices and
+color selected surviving free pairs in advance with red and blue; we
+refer to these pairs as \emph{exposed}. For any surviving free
+$t$-set $S$, let $b(S)$ denote the number of exposed pairs contained
+in $S$. For each color $c$ in the final two-color palette, define
+\begin{equation}\label{eq:res}
+ p_{S,c}=\ind{\text{all exposed pairs of } S\text{ have color }c}
+                     2^{-C+b(S)} .
+\end{equation}
+This is the conditional probability that every pair of $S$ receives
+color $c$ when the remaining unexposed pairs are colored by
+independent fair coin flips. Conditional on the labels, vertex
+deletions, and exposed colors, we partition the monochromaticity
+events into \emph{exceptional} and \emph{ordinary} events,
+controlling the former by their total probability and the latter by
+their pair loads. For each surviving free unexposed pair $e$, define
+its load $Y_e$ to be the sum of $p_{S,c}$ over all ordinary events
+with $e\subset S$, and set $Y_e=0$ for all other pairs.
+
+\begin{lemma}[Completion]\label{lem:finish}
+Suppose every ordinary event has $b(S)\le t^2/4$, the sum of the
+exceptional probabilities is at most $t^{-4}$ and $Y_e\le t^{-4}$
+for every pair. For all sufficiently large $t$ there is a completion
+without a monochromatic $K_t$.
+\end{lemma}
+
+\begin{proof}
+Discard all events of probability zero. Every remaining event has
+probability at most $\max(t^{-4},2^{-C+t^2/4})$, since each
+exceptional event is bounded by the total exceptional probability
+and every ordinary event satisfies the assumed upper bound on its
+exposed pairs. Declare
+two events to be neighbors in the dependency graph if they share an
+unexposed pair; each event is then mutually independent of its
+non-neighbors. For any event, its ordinary neighbors contribute at
+most $t^{-4}$ for each of its at most $C$ unexposed pairs, while all
+exceptional events combined contribute at most $t^{-4}$, so the
+probabilities of its neighbors sum to at most $(C+1)t^{-4}$. Assign
+each event a local lemma weight equal to twice its probability. In
+every neighborhood, the product of one minus each weight is at least
+one minus the sum of those weights, and hence at least $1/2$. The
+asymmetric Lov\'asz local lemma~\cite{EL,Spencer} therefore yields
+the desired completion.
+\end{proof}
+
+\subsection{A test for large loads}\label{sec:loads}
+
+A large load on a pair forces a large contribution from ordered
+lists of events containing that pair, even when every successive
+event is required to introduce at least one new vertex; our moment
+estimate counts only such lists. Fix a pair $e$ and set
+\[
+ p=t.
+\]
+For any ordered list $(S_i,c_i)_{i=1}^p$ of ordinary events
+containing $e$, define the successive overlaps by
+\[
+  J_i=S_i\cap\left(e\cup\bigcup_{j<i}S_j\right),\qquad k_i=|J_i|.
+\]
+Let $T_e$ denote the sum of $\prod_i p_{S_i,c_i}$ over all such
+lists satisfying $k_i<t$ at every step, taking the sum to be zero
+whenever the pair is not surviving, free, and unexposed.
+
+\begin{lemma}\label{lem:load}
+Suppose that every ordinary event of positive probability has
+$b(S)\le t^2/4$ (in the random setting, on every outcome). For all
+sufficiently large $t$, whenever $Y_e>t^{-4}$ we have
+$T_e\ge(t^{-4}/2)^p$. Consequently, if for every $e$ we have
+\begin{equation}\label{eq:momentgoal}
+              \E T_e \le 2^{-p\epsilon t/2},
+\end{equation}
+then with probability tending to one $Y_e\le t^{-4}$ for all $e$.
+\end{lemma}
+
+\begin{proof}
+Any prefix of the list spans at most $pt+2$ vertices, so the
+ordinary events supported entirely on those vertices have total
+probability at most
+\[
+        2(pt+2)^t\,2^{-C+t^2/4}=o(t^{-4}).
+\]
+Whenever $Y_e>t^{-4}$, the remaining choices for the next ordinary
+event---those introducing at least one new vertex---therefore carry
+total weight at least $t^{-4}/2$. Extending the empty list $p$ times
+yields $T_e\ge(t^{-4}/2)^p$. Applying Markov's inequality and a
+union bound over all pairs bounds the failure probability by
+$n^2(2t^4)^p2^{-p\epsilon t/2}$, which is $o(1)$ uniformly in the
+number of layers because $2\log n=O(rt)$ by~\eqref{eq:scale} and
+$p\epsilon t=A(r+1)t\log^2 t$.
+\end{proof}
+
+By contrast, an unrestricted moment would also include steps with
+$k_i=t$, where the new set lies entirely inside the union of the
+earlier ones and offers no fresh vertex over which to average. In
+particular, our deterministic bound $2^{-C+t^2/4}$ on a single
+ordinary event is independent of $r$, whereas the target
+in~\eqref{eq:momentgoal} decays exponentially in $r$.
+
+Two elementary estimates will be used repeatedly. At any step with
+overlap size $k$, the number of choices for the next set relative to
+$\binom n{t-2}$ satisfies
+\begin{equation}\label{eq:choices}
+ \frac{\binom{pt+2}{k-2}\binom n{t-k}}{\binom n{t-2}}
+       \le(t^4/n)^{k-2}.
+\end{equation}
+Indeed, $n-t\ge n/2$ eventually. Likewise,
+\begin{equation}\label{eq:base}
+ \log\binom n{t-2}-(r+1)C
+     \le -(t-2)\epsilon-(r+1)+O(\log t).
+\end{equation}
+This follows from the factorial bound $(t-2)!\ge((t-2)/e)^{t-2}$
+together with the identity $(t-2)(t+1)=t(t-1)-2$.

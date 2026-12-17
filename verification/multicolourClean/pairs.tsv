@@ -1,0 +1,4 @@
+Ramsey.Triangular.result	Ramsey.Triangular.Goal
+Ramsey.LayerRank.result	Ramsey.Triangular.RankGoal
+Ramsey.ColourLoad.result	Ramsey.Triangular.LoadGoal
+Ramsey.Exposure.result	Ramsey.Triangular.WitnessGoal

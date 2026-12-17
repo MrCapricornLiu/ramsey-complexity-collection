@@ -1,0 +1,5 @@
+Ramsey.Unary.actual_list	Ramsey.Unary.ActualListGoal	Ramsey.Unary.Actual	Ramsey.Unary.ActualGoal
+Ramsey.Unary.actual_vertex	Ramsey.Unary.ActualVertexGoal	Ramsey.Unary.Actual	Ramsey.Unary.ActualGoal
+Ramsey.Unary.actual_edit	Ramsey.Unary.ActualEditGoal	Ramsey.Unary.Actual	Ramsey.Unary.ActualGoal
+Checked 3 theorem types against named closed propositions.
+Rejected 3 added premises and 3 changed targets.

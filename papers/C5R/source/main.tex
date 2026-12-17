@@ -1,0 +1,78 @@
+% Use pdfLaTeX and BibTeX. Repeat pdfLaTeX until the references stabilize.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Local Lemma Bound for Multicolor Ramsey Numbers},
+            pdfauthor={Chenghao Liu},
+            bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bs}{\setminus}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+
+\title{A Local Lemma Bound for Multicolor Ramsey Numbers}
+\author{Chenghao Liu\thanks{Peking University,
+  \href{mailto:chliu@stu.pku.edu.cn}{\texttt{chliu@stu.pku.edu.cn}}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $R_\ell(t)$ denote the least order of a complete graph in which
+every $\ell$-coloring of the edges contains a monochromatic $K_t$.
+For all sufficiently large $t$ and every $\ell\ge3$, we prove that
+\[
+   R_\ell(t)\ \ge\ \frac te\,
+    2^{(\ell-1)((t+1)/2-O(\log^2 t/t))},
+\]
+with an absolute implicit constant. For fixed $\ell$, this improves
+upon direct vertex deletion in Brada\v{c}'s construction by an
+asymptotic factor of $2^{(\ell-1)/2}$. In particular,
+$R_3(t)\ge(1-o(1))(2t/e)2^t$.
+
+Our construction overlays $\ell-2$ independent copies of
+Brada\v{c}'s ordered graph and reserves two colors for the remaining
+pairs, which are then colored via the Lov\'asz local lemma. We control the total conditional
+probability of ordinary monochromatic events through each uncolored
+pair by coloring selected pairs in advance. For three colors we
+select pairs sharing a row or column label. For more colors we use
+conditional extension probabilities weighted by rank defects.
+\end{abstract}
+
+\input{intro}
+\input{scheme}
+\input{rank}
+\input{three}
+\input{patterns}
+\input{projections}
+\input{exceptional}
+\input{histories}
+\input{completion}
+\input{closing}
+\input{contributions}
+
+\bibliographystyle{plain}
+\pdfbookmark[1]{References}{references}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{exact}
+\end{document}

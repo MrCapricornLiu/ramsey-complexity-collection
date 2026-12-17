@@ -1,0 +1,189 @@
+\section{Capacity in polynomial calculus}\label{sec:capacity}
+
+We turn next to the polynomial calculus degree upper bound of
+Theorem~\ref{thm:small}. Throughout Sections~\ref{sec:capacity}
+and~\ref{sec:recursion}, we assume $m\ge8$ and $e\le L<2c^2$,
+working over an arbitrary field using strictly the formal rules of
+Section~\ref{sec:models}. Our framework tracks how many positions a
+subset of names can accommodate without collision while accounting
+for the degree already invested in conditioning earlier choices.
+
+\subsection{Conditional derivations}
+
+Fix a global degree limit $D$ and a polynomial $M$, called the
+\emph{multiplier}. We say that position $i$ is \emph{restricted to}
+$S\subseteq\cube m$ under $M$ if every exclusion line $M\delta_i(u)$
+with $u\notin S$ is derivable within degree $D$.
+
+\begin{definition}\label{def:cap}
+A set $S$ has capacity $a$ at cost $K$ if for any $D,M$ with
+$\deg M+K\le D$ and any set of more than $a$ positions restricted
+to $S$ under $M$, we can derive $M$ within $D$.
+\end{definition}
+
+Capacity is monotone in all three parameters: enlarging the capacity
+or cost, or shrinking the domain $S$, preserves the property. The
+empty set has capacity zero because $\sum_u\delta_i(u)=1$, and any
+capacity strictly below $k$ at cost $K$ for the full name space
+yields a degree-$K$ refutation upon taking $M=1$.
+
+A \emph{local test} of cost $t$ for a function $f:\cube m\to\F$
+consists, at each position $i$, of a formal polynomial $p_i$ of
+degree at most $t$ in that position's variables together with
+derivations, for every name $u$, of the evaluation identities
+\begin{equation}\label{eq:point}
+            p_i\delta_i(u)-f(u)\delta_i(u)
+\end{equation}
+in degree at most $2m+t$. Constants and literals define tests of
+costs zero and one, respectively, where for a
+literal~\eqref{eq:point} is obtained by multiplying a signed Boolean
+axiom by the remaining $m-1$ literals of the name. Local tests are
+closed under addition and subtraction at the maximum of their costs,
+and under multiplication at the sum of their costs (for a product,
+multiply the first identity by the second test polynomial and add
+the second identity scaled by the first function value).
+Consequently, every formal degree-$t$ polynomial in a single block
+defines a local test of cost $t$ by monomial expansion.
+
+Local tests support three basic operations: imposing a restriction,
+discharging it, and propagating a conflict to another position.
+Assuming $\deg M+t+2m\le D$:
+\begin{itemize}
+\item \emph{Imposing a restriction.} Replacing $M$ by $Mp_i$
+preserves all existing restrictions across every position (by
+multiplying their exclusion lines), and at position $i$ it
+additionally excludes every name $u$ with $f(u)=0$,
+via~\eqref{eq:point} multiplied by $M$.
+\item \emph{Discharging a restriction.} Conversely, once $Mp_i$ has
+been derived, one excludes every name $u$ with $f(u)\ne0$ under the
+original multiplier $M$ by multiplying the derived line by
+$\delta_i(u)$, subtracting the appropriately scaled evaluation
+identity, and dividing by the nonzero scalar $f(u)$.
+\item \emph{Propagating a conflict.} Suppose position $i$ is
+restricted to $S$ and every $u\in S$ with $f(u)\ne0$ conflicts with
+a name $v$ at another position $j$. Provided
+$\deg M+t+3m\le D$, we derive $Mp_i\delta_j(v)$ by expanding
+$1=\sum_u\delta_i(u)$: terms with $u\notin S$ follow from the
+existing restriction, terms with $f(u)=0$ follow
+from~\eqref{eq:point} multiplied by $M\delta_j(v)$, and the
+remaining terms follow by multiplying the corresponding pair axiom
+by $Mp_i$.
+\end{itemize}
+Because each operation multiplies an already derived line, its
+degree overhead depends solely on the current line and multiplier
+rather than on earlier intermediate degrees.
+
+\begin{lemma}[Three ways to combine capacities]\label{lem:combine}
+The following rules hold for the parent domain $U_0$.
+\begin{enumerate}
+\item Suppose $S,T$ have capacities $a,b$ at cost $K\ge2m$.
+For every $u\in U_0\bs T$ suppose a cost-$t$ test is nonzero
+at $u$ with support inside $S$ on $U_0$. Then $U_0$ has capacity
+$a+b$ at cost $K+(a+1)t$.
+\item Suppose removing $q$ monochromatic classes leaves a set
+of capacity $a$ at cost $K\ge3m$. For every name in a removed
+class suppose a cost-$t$ test is nonzero there and its support
+in $U_0$ conflicts with the entire class. Then $U_0$ has capacity
+$a+q$ at cost $K+qt$.
+\item Suppose a partition of $U_0$ into two sides of capacities
+$a,b$ at cost $K\ge2m$ can be recognized by a bit decision tree
+on one name. Designate a charged child at each internal node.
+If at most $u$ charged edges occur on a path, $U_0$ has capacity
+$a+b$ at cost $K+(a+b+1)u$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first rule, begin with more than $a+b$ active positions. For
+every choice of $j$ positions, form a new multiplier by multiplying
+$M$ by one of the designated tests at each of those $j$ positions,
+which restricts them to $S$ while leaving all remaining positions
+restricted to $U_0$. We derive all such multipliers by downward
+induction from $j=a+1$, where the capacity of $S$ applies directly.
+For any $j\le a$ and any unchosen position, multiplying by the test
+for a name in $U_0\bs T$ invokes the previous stage and then
+discharges that name via the converse operation above; once all such
+names are excluded, the more than $b$ unchosen positions are
+restricted to $T$, yielding the current multiplier. This derives $M$
+upon reaching $j=0$, with at most $a+1$ test factors active
+simultaneously.
+
+For the second rule, proceed by induction on $q$. To exclude a
+specified removed name at position $i$, multiply the multiplier by
+its test; the conflict-propagation operation then excludes the entire
+monochromatic class from every other position under the new
+multiplier. Because more than $a+q-1$ other positions remain, the
+induction hypothesis for the remaining classes derives the new
+multiplier, from which we recover the desired exclusion under $M$.
+Repeating this for every removed name and position reduces the
+problem to the remaining domain, with each recursive layer adding at
+most $t$ to the degree beyond the shared reserve of $3m$.
+
+For the third rule, classify $a+b+1$ positions sequentially along
+the decision tree. At an internal node, let $p$ be the literal
+selecting the charged child and $M'$ the current multiplier. First
+recurse on the charged side under $M'p$ to derive $M'p$ as a line;
+then discharge all names on the charged side under $M'$ and continue
+under $M'$ on the uncharged side. Both transitions are valid formal
+derivations by the first two test operations. Along every branch,
+the induction terminates once either more than $a$ positions fall on
+the first side or more than $b$ fall on the second, invoking the
+corresponding child capacity. Only charged edges append a literal to
+the multiplier, and $K\ge2m$ absorbs all local derivation steps.
+\end{proof}
+
+\subsection{The cost of individual slots}
+
+Set $p=3d+2$. On any nonempty set of $v$ Boolean points, every
+function can be interpolated by a local test of cost at most
+$\floor{\log v}$: when more than one point is present, split on a
+nonconstant coordinate, interpolate on the larger side, and correct
+the residual on the smaller side by multiplying its interpolant by
+the selecting literal. Because the smaller side contains at most
+$v/2$ points, induction yields the bound over every field.
+
+For each name $x$, construct an interpolant on $E\cup\{x\}$ taking
+value one at $x$ and zero elsewhere in that set, and multiply it by
+the indicator of its nominal prefix. Because $e+1\le 2^{2d+1}$, the
+resulting test has cost at most $p$. If $x$ is ordinary, its support
+lies inside its ordinary slot; if $x$ is exceptional and the
+ordinary slot at its nominal prefix has already been removed, its
+remaining support collapses to $\{x\}$.
+
+\begin{lemma}\label{lem:slots}
+A set of $W$ slots, considered as a domain of names, has capacity
+$W$ at cost $3m+p+2W$. If it contains $r$ disjoint pairs of
+exceptional names, the two names in each pair having the same
+actual color, it has capacity $W-r$ at cost
+\begin{equation}\label{eq:terminal}
+                        3m+p+2W+3rp .
+\end{equation}
+The full domain always has capacity $2c$ at cost $3m+2cp$.
+\end{lemma}
+\begin{proof}
+We first show by induction that any set of $v$ names has capacity
+$v$ at cost $3m+2v$. For a singleton, apply the second rule of
+Lemma~\ref{lem:combine} with the constant-one test. For larger sets,
+split along any nonconstant bit and apply the first rule with the
+smaller side first: if that side has size $a\ge1$, the added degree
+cost is $a+1\le2a$, completing the induction.
+
+Next, split a general collection of slots recursively along nominal
+prefix bits in the same manner until only a single nominal prefix
+remains. At that leaf prefix, remove its ordinary slot (if present)
+via the second rule using the cost-$p$ tests constructed above, and
+apply the point bound to the remaining exceptional singletons.
+Summing the additive charges along the splits yields a total cost of
+$3m+p+2W$.
+
+To achieve the saving in~\eqref{eq:terminal}, first remove the
+ordinary slots at all nominal prefixes hosting paired endpoints---say
+$q\le2r$ slots in total. Once these ordinary slots are removed, the
+$2r$ paired endpoints admit isolating tests and can be removed in at
+most $r$ monochromatic classes grouped by actual color. Applying the
+general bound to the $W-q-2r$ remaining slots and restoring the
+removed classes via the second rule increases the capacity by at
+most $q+r$ and the cost by at most $(q+r)p\le3rp$. Finally, for the
+coarse bound on the full domain, removing all ordinary slots and
+then all exceptional names grouped by actual color empties the
+domain in at most $2c$ monochromatic classes.
+\end{proof}

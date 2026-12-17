@@ -1,0 +1,179 @@
+\section{Introduction}
+
+How much easier does it become to refute a clique formula when the
+encoding itself may be chosen after seeing the graph? Even permuting the
+binary vertex names can turn a single bit into a high-degree function of
+the original coordinates, so substituting directly into a proof can
+inflate its degree by a factor of the row length. More generally, an
+adaptive encoding could record adjacency to selected vertices, assign
+different representations to different clique positions, or operate over
+a field tailored to the graph.
+
+Let $N=2^m$, $k=3m$, and $G\sim G(N,1/2)$. With high probability $G$
+contains no $k$-clique, and we study algebraic and semantic refutations
+of this fact over the grid of all $k$-tuples of vertices. Each row
+selects one clique vertex, and a feature is an arbitrary scalar function
+of that vertex. In polynomial calculus (PC), proof lines are formal
+polynomials in the feature variables; for binary coordinates, for
+instance, the input axioms may include Boolean relations and indicators
+of forbidden pairs of vertex names. In fact, our model grants the proof
+every polynomial whose evaluation depends on at most two rows and
+vanishes on all legal vertex choices for those rows.
+
+\paragraph{Results.}
+For every fixed $C>0$, with high probability every PC refutation using at
+most $Cm$ features per row has degree $\Omega_C(m^2)$, simultaneously
+over all fields and all graph-dependent choices of the features. Indeed,
+this degree is already reached by some line when it is used as a
+multiplication operand, prior to the multiplication itself. Moreover,
+the proof depends only on the dimensions of the spaces spanned by
+low-degree monomials within each row.
+
+This degree lower bound follows from a broader theorem on representing
+multiplication operands by products of one-row functions. Viewing a
+collection of such products as a common dictionary, we allow the operand
+at each multiplication step to be written afresh as any linear
+combination of dictionary entries. If all but a small fraction of the
+factors in every entry lie in prescribed low-dimensional row spaces,
+then no dictionary of any size permits a refutation. Allowing sparse
+pointwise errors in those nonexceptional rows restores completeness, yet
+every refutation still requires $2^{\Omega(m^2)}$ entries; in
+particular, this yields a size--degree tradeoff for unary polynomial
+calculus with formal complements.
+
+Turning to semantic proof systems over fields of bounded order, we
+consider proofs in which each line asserts the vanishing of a linear
+combination of common-zero indicators of bounded-degree tests, and any
+sound two-premise inference on the vertex grid is permitted. Under the
+same feature budget, every refutation requires $2^{\Omega(m^2)}$
+distinct indicators across all its lines. Because the falsifying set of
+a disjunction of bounded-degree polynomial equations is captured by a
+single such indicator, this yields the same exponential node lower bound
+for semantic resolution over bounded-degree equations. Over $\F_2$, the
+indicator count also matches the number of distinct nonzero products in
+semantic depth-four PC of bounded bottom fan-in. Over larger
+fields, replacing arbitrary products by their support indicators
+can change which terms cancel. Our sum bound thus concerns the
+indicators themselves.
+
+All three lower bounds accommodate unrestricted reuse of lines, an
+optional linear order on the vertices requiring the clique to be
+increasing, arbitrary edge additions, and up to $N^{2-\eps}$ edge
+deletions for any fixed $0<\eps\le1$ (with hidden constants depending on
+$\eps$), holding simultaneously whenever a refutation exists. The
+precise models and theorem statements are given in
+Section~\ref{sec:statements}.
+
+\paragraph{The random graph argument.}
+Our starting point is the detection condition introduced
+in~\cite{Ramsey}, which establishes PC degree and parity resolution
+lower bounds for the binary Ramsey formula of Lauria, Pudl\'ak, R\"odl,
+and Thapen~\cite{LPRT} under a common vertex labeling, simultaneously
+over label permutations and bounded total edge edits. The core step is
+to find a restricted grid on which low-degree functions of the bits in
+one row are detected by clique extensions, even modulo sums of
+low-degree functions in other rows.
+
+Extending this framework to arbitrary graph-dependent row spaces
+introduces two obstacles: restricting to a binary subcube can leave
+nonzero functions of very small support, and the row spaces themselves
+may depend on the very edges used to test them. To overcome the first
+obstacle, we initially fix the field and a generating set for each row
+space, and across many independent trials we select columns on which the
+joint span of the generators has large minimum distance; the fixed-field
+detection estimate then ensures a constant probability of success in
+each trial.
+
+To allow both the field and the generators to depend adaptively on the
+graph, we express the success of every candidate embedding in terms of
+matrix ranks whose entries are zero, one, or shared scalar parameters
+recurring across many trials. Counting all realizable rank vectors on a
+pair of samples across all fields and parameter specializations
+together, and applying a double-sampling exchange argument, yields a
+single high-probability graph event on which every choice of field and
+generators admits a regular grid embedding---with the embedding itself
+allowed to depend on that choice.
+
+\paragraph{The semantic argument.}
+The common-multiplier method for proofs over polynomial equations has
+been developed in several settings~\cite{Braun,Pang,AIR}. Here we
+combine it with an arbitrary multiplicative filtration of row functions.
+Quotienting by local consequences preserves the subspace of functions
+having low degree in every row, yet reveals little directly about how
+much dimension survives at any individual total degree. Deleting one
+high-degree factor from a product and expanding it in point indicators
+bounds the dimension lost at a given level in terms of a strictly lower
+level. Summing this comparison with geometric weights across degrees
+supplies enough surviving quotient rank to annihilate the approximation
+errors of all atoms simultaneously with a single multiplier, using
+neither a monomial basis for the row spaces nor any regularity
+assumption on their dimension growth.
+
+\subsection{Related results and scope}\label{sec:prior}
+
+Lauria et al.~\cite{LPRT} proved an exponential lower bound for ordinary
+resolution on the binary Ramsey formula. For resolution over parities on
+binary multipartite clique, de Rezende et
+al.~\cite[Theorem~5.1]{DEGJRlong} obtained a depth--size tradeoff when
+the edge probability is at least $1-n^{-\gamma}$ for a constant
+$\gamma>0$. At density $1/2$, de Rezende et
+al.~\cite[Theorem~4.1]{DEGR} established tree-like semantic lower bounds
+for sufficiently small families of lines on a fixed grid: taking part
+size $n=2^{\floor{m/8}}$ with their parameters $D=2\log n$ and
+$\eps=1/2$ gives $n^{-2/D}=1/2$ and eventually $k<n^{1/122}$, yielding
+the corresponding exponential lower bound for parity trees
+(see~\cite[Appendix~A]{Ramsey}). Charging a reused line only once in DAG-like
+proofs requires a separate argument.
+
+At the same density and part size, de Rezende, Potechin, and
+Risse~\cite[Theorem~3.1]{DPR} proved a Sherali--Adams coefficient-size
+lower bound of $n^{\Omega(D)}$, since $k\le n^{1/66}$. Our
+size measures count distinct products or indicators across
+representations while permitting arbitrary cancellation, line reuse, and
+unrestricted coefficients.
+
+For a binary CNF of width $O(m)$ on $\Theta(m^2)$ variables, a linear PC
+degree lower bound already implies exponential monomial-size lower
+bounds for PC and polynomial calculus resolution (PCR) via the
+size--degree relation~\cite{IPS,MN}, and likewise gives exponential node
+lower bounds for syntactic resolution over bounded-degree polynomials
+over fixed prime fields by Pang's theorem~\cite[Theorem~1.1]{Pang} (see
+also~\cite[Appendix~A]{Ramsey}). Our results distinguish formal monomial
+counts from functional representations on a grid;
+Appendix~\ref{app:sparse} develops the binary counterpart of this
+distinction.
+
+Alekseev et al.~\cite[Sections~2 and~4]{AIR} use the same cost
+measure---counting distinct nonzero top products---for semantic
+depth-four PC over $\F_2$, and their Corollary~4.6 applies to ordinary
+Boolean variables once a suitable quotient rank is established
+(Section~\ref{sec:binary} compares that route directly with ours). While
+their random logarithmic-width CNF lower bound~\cite[Theorem~7.2]{AIR}
+samples clauses independently, in clique formulas many forbidden pairs
+involve the exact same two blocks of variables. Their Theorem~4.5 also
+treats groups of mutually exclusive variables, but for $k$ groups of $N$
+unary variables its exponential factor is $\exp((l/4)(j/(2kN))^w)$
+subject to $j,lw\le k$ and bottom degree $w\ge1$, giving an exponent of
+only $O(k/N)$. In addition, their Theorem~2.4 simulates semantic
+disjunctions of polynomial equations over arbitrary fields by products;
+over fields of order greater than two, our sum bound applies
+specifically to linear combinations of common-zero indicators. In a
+different setting involving polynomial operators,
+Xiao~\cite[Lemmas~3.3--3.4]{Xiao} compares ranks via a space of minimum
+relative growth, whereas our weighted estimate operates directly on
+pointwise functions and derives its quotient-rank lower bound from the
+row spaces of the clique instance.
+
+The integer subset-sum technique used in our rank count originates in
+Nelson's all-field zero-pattern bound~\cite[Theorem~2.1]{Nelson}, and
+all-field pattern counting was similarly applied to the minrank of a
+random graph by Alon et al.~\cite[Theorem~5.1]{Minrank}. By recording a
+single nonvanishing maximal minor per matrix and counting the resulting
+rank patterns directly, we keep the pattern bound independent of the
+number of columns; the subsequent double-sampling step follows the
+classical exchange argument of uniform convergence~\cite{VC}.
+
+Throughout the paper, $\log$ denotes $\log_2$, $\ln$ denotes the natural
+logarithm, and $\exp$ has base $\mathrm e$. We write $[a]$ for a set of
+$a$ indices, starting from zero whenever the indices appear in
+arithmetic expressions.

@@ -1,0 +1,120 @@
+\section{Estimates on overlapping sets}\label{sec:projections}
+
+Given a labeled set $J$ of $k$ vertices with $0\le k\le t$, place
+the vertices of $J$ into an ordered $t$-tuple in their given order
+and populate the remaining slots with independent labels from the
+original distribution. Define $L(J)$ to be the maximum of the
+resulting conditional expectation of $W$ over all such placements;
+in particular, $L(\varnothing)=\E W$. This quantity depends only on
+the ordered labels of $J$. Moreover, for any subset $X\subseteq J$,
+with the labels on $X$ prescribed and all remaining labels
+independent,
+\begin{equation}\label{eq:proj}
+            \E[L(J)\mid X]\le t^k L(X).
+\end{equation}
+Indeed, bounding the maximum by the sum over all placements and
+integrating out $J\bs X$ in each term leaves the conditional
+expectation for an induced placement of $X$.
+
+Introduce the thresholds
+\[
+    H=1000(D+1),\qquad K=\floor{H\sqrt t},\qquad
+    \delta=\epsilon/16,\qquad B=2^{\delta t}.
+\]
+We take $t$ large enough that $K<t$. For any particular placement
+of $J$, define
+\[
+ M=2^{rC}\Pr(I\ \text{and regular}\mid J).
+\]
+
+The next two lemmas control the step cost of an overlap of size $k$,
+where $M$ captures the label contribution and an additional factor
+of up to $2^{\binom k2}$ accounts for exposed pairs whose colors
+were already fixed. For $k\le K$, we bound both factors by imposing a threshold on
+the weighted projection of the overlap. For larger $k$,
+regularity of the completed set already suffices.
+
+\begin{lemma}[Small overlaps]\label{lem:small}
+Assume $r\ge2$ and that $t$ is sufficiently large. Suppose
+$2\le k\le K$ and
+\begin{equation}\label{eq:ordinaryJ}
+                 L(J)\le n^{k-2} B\,t^{20rk}.
+\end{equation}
+Then, for every placement,
+\[
+          M\,2^{\binom k2}
+          \le n^{k-2}t^{-6k} B\,2^{O(r\log^2t)} .
+\]
+\end{lemma}
+
+\begin{proof}
+If $M\,2^{\binom k2}\le n^{k-2}t^{-6k}$, then the claim holds
+immediately. Otherwise, the prescribed labels must carry a
+substantial rank defect: applying~\eqref{eq:smallcond} in each layer
+gives
+\[
+ (k-2)\log n-6k\log t-\binom k2
+       <\log M\le t Z(J)+O\big(r(k^2+\log^2t)\big).
+\]
+It follows that $Z(J)\ge\alpha k-O_H(r)$, since $k^2\le H^2t$ and
+$k\epsilon/t=O(r)$ for all sufficiently large $t$. Because $r\ge2$
+implies $\sigma\alpha^2/r\ge1/2+r/64$, we obtain
+\[
+      \sigma Z(J)^2/r\ge\binom k2+rk^2/64-O_H(rk).
+\]
+Every completion of the placement has total defect at least $Z(J)$,
+so the definition of the weight in~\eqref{eq:weight} yields
+$M2^{\sigma Z(J)^2/r}\le L(J)$. Combining this with~\eqref{eq:ordinaryJ}
+and noting that $26rk\log t-rk^2/64+O_H(rk)\le O_H(r\log^2t)$
+completes the proof.
+\end{proof}
+
+\begin{lemma}[Large overlaps]\label{lem:large}
+Assume $r\ge2$ and that $t$ is sufficiently large. If $K<k<t$, then,
+for arbitrary prescribed labels and placements,
+\[
+       (t^4/n)^{k-2}M\,2^{\min\{\binom k2,t^2/4\}}
+       \le 2^{-\alpha(k-2)(t-k)/4}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $m=t-k\ge1$, and reveal the $m$ unprescribed slots from left to
+right. At an unprescribed slot of absolute index $i$, let $Q$ denote
+the set of prescribed slots following it. In each layer, the new row
+must pair to one with every column on $Q$, and the new column must
+then pair to one with every row up through index $i$, including its
+own. Across all layers, the combined row and column rank losses
+relative to $r(|Q|+i)$ cannot exceed $2Dr\sqrt t$ in any regular
+completion.
+
+More precisely, the total column rank loss $a$ on the prescribed
+columns is already fixed, leaving at most $2^{rh-r|Q|+a}$ admissible
+choices for the new row tuple. Retaining only those choices for
+which the total row rank loss up through $i$ is at most
+$2Dr\sqrt t-a$, each surviving choice admits at most
+$2^{rh-ri+2Dr\sqrt t-a}$ compatible column tuples. Dividing by the
+$2^{r(2h-1)}(1-2^{-h})^r$ total label tuples and observing that
+summing $i-1+|Q|$ over all unprescribed slots counts each pair
+containing at least one unprescribed slot exactly once, we obtain
+\[
+          \log M \le r\binom k2+2Drm\sqrt t+O(rm2^{-h}).
+\]
+Using the identity
+\[
+   (k-2)(t+1)-k(k-1)=(k-2)(t-k)-2
+\]
+together with~\eqref{eq:scale}, the base-two logarithm of the
+left-hand side of the desired inequality is at most
+\[
+ -\alpha(k-2)m+2\alpha+2Drm\sqrt t
+        +O(k\log t+rm2^{-h})+(k-2)\epsilon
+        -\max\{0,\tbinom k2-t^2/4\}.
+\]
+Because $k>H\sqrt t$, the rank-loss term is at most one quarter of
+$\alpha(k-2)m$. The terms $2\alpha+O(rm2^{-h})+(k-2)\epsilon$ are
+uniformly $o(\alpha(k-2)m)$, since $m\ge1$ and $\epsilon/\alpha=o(1)$.
+When $m\ge\sqrt t$, the error term $O(k\log t)$ is likewise
+$o(\alpha(k-2)m)$; when $m<\sqrt t$, the subtracted maximum is at
+least $t^2/8$ eventually and absorbs that term.
+\end{proof}

@@ -1,0 +1,95 @@
+% Use pdfLaTeX and BibTeX. Repeat pdfLaTeX until the references stabilize.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomial Calculus Lower Bounds for Random Clique with Ordered or List-Restricted Positions},
+            pdfauthor={Chenghao Liu},
+            bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bs}{\setminus}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\CN}{\mathrm{CN}}
+
+\title{Polynomial Calculus Lower Bounds for Random Clique\\
+       with Ordered or List-Restricted Positions}
+\author{Chenghao Liu\thanks{Peking University,
+  \href{mailto:chliu@stu.pku.edu.cn}{\texttt{chliu@stu.pku.edu.cn}}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove size lower bounds for polynomial calculus refutations of the
+unary clique equations in which the vertices of a proposed clique must
+appear in strictly increasing order. Fix $\alpha>2$ and sample $G\sim
+G(n,n^{-\alpha/k})$. For any fixed $0<\xi<1/2$ and any $k$ between a
+sufficiently large constant and $n^{1/2-\xi}$, with high probability
+every polynomial calculus refutation uses $n^{\Omega(k)}$ distinct
+monomials simultaneously over all fields and all vertex orders, even
+when the order is chosen adaptively after inspecting $G$. Moreover,
+for any fixed $0<\varepsilon\le1$ and $0<\xi<\varepsilon/2$, the same lower
+bound holds for $k$ up to $n^{\varepsilon/2-\xi}$ even after at most
+$n^{2-\varepsilon}$ adversarial edge deletions and arbitrary edge
+additions, whenever the edited graph remains $k$-clique-free.
+
+We also establish lower bounds for the unordered clique equations when
+each position is restricted to a list of $a$ vertices. The lists are
+fixed before sampling and may overlap arbitrarily. At density
+$a^{-\alpha/k}$, with high probability every refutation uses
+$a^{\Omega(k)}$ distinct monomials whenever $k$ lies between a
+sufficiently large constant and $a^{1-\xi}$, for any fixed $0<\xi<1$.
+
+We count only the distinct sets of $q$ vertices that occur as the
+exact vertex support of a legal monomial in an operand of a multiplication
+step. At edge
+density $1/2$ with $n=2^m$ and $k=3m$, we determine the exact leading
+exponent of this count for unordered full lists, showing that at level
+$q=2\lfloor m/3\rfloor$ the minimum count is $n^{(4/27+o(1))k}$ with
+high probability. Our proof combines an alternating-deletion
+elimination argument for linear relations on partial choices with a
+packing and pruning estimate that extracts suitable lists
+simultaneously across every vertex order.
+\end{abstract}
+
+\input{introduction}
+\input{criterion}
+\input{elimination}
+\input{orders}
+\input{rates}
+\input{overlaps}
+\input{closing}
+\input{contributions}
+
+\bibliographystyle{plain}
+\pdfbookmark[1]{References}{references}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{verification}
+\end{document}

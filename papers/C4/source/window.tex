@@ -1,0 +1,430 @@
+\section{An erasure estimate on unordered pairs}\label{sec:tail}
+
+Any polynomial supported on the violating pairs of a single comparison
+vanishes on one of the two colors off the diagonal. In this appendix
+we first prove that, at low degree, the probability that such a
+nonzero polynomial exists is small enough to sustain a union bound
+over all vertex labelings, establishing Lemma~\ref{lem:rich}; duality
+then yields the upper bound for every prescribed violation in
+Theorem~\ref{thm:window}. Throughout this appendix the parameter $b$
+of the lemma is denoted by $m$, with $N=2^m$ and $L=\floor{\log m}$,
+while the symbols $A,r$ are local to this section. Finding a nonzero
+low-degree function supported on one color is closely related to
+algebraic immunity \cite{Didier}, except that our adjacency table is
+symmetric with a prescribed diagonal; passing to unordered pairs
+restores independent erasures.
+
+\subsection{Two estimates on the full cube}
+
+Set $n=2m$ and $A=2^n=N^2$, and let $V_r$ denote the space of binary
+words on $\cube n$ of degree at most $r$. Following the support-growth
+framework of Pfister, Sprumont, and
+Z\'emor~\cite[Theorems 6--7 and Corollary 10]{PSZ}, we establish a
+direct real-parameter estimate together with a bound on low-weight
+codewords; here the support of a subspace is the union of the
+supports of its words.
+
+\begin{lemma}\label{lem:window-weights}
+Let $0\le r\le n/2$ and put $J=2^n\exp(-100\sqrt{n\ln n})$, $W=Nm^3$.
+For all sufficiently large $m$ the following hold.
+\begin{enumerate}
+\item A subspace of $V_r$ of dimension $j\le J$ has support size
+at least $jn^6$.
+\item At most $2^{\floor{N/8}}$ words of $V_r$ have weight at most $2W+N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Support of a subspace.}
+For arbitrary $n,r\ge0$, denote the support size of the subspace by
+$s$, and for any $\alpha\ge1$ set $b=2^\alpha-1$. We prove that
+\begin{equation}\label{eq:power-support}
+                      j b^{n-r}\le s^\alpha .
+\end{equation}
+Proceed by induction on $n$, the base case $n=0$ being trivial. Split
+the cube along its last coordinate and let $x,y$ denote the sizes of
+the intersection and union of the two section supports, so that
+$x\le y$ and $x+y=s$. Consider the linear map sending each word to
+the sum of its two sections: viewed on the smaller cube, its kernel
+consists of words of degree at most $r$ with support size at most $x$,
+while its image consists of words of degree at most $r-1$ with
+support size at most $y$ (and vanishes when $r=0$). Applying the
+induction hypothesis to the kernel and image and summing gives
+\[
+             j b^{n-r}\le b x^\alpha+y^\alpha\le(x+y)^\alpha .
+\]
+Here the second inequality holds because $(x+y)^\alpha-y^\alpha$ is
+increasing in $y$ and at $y=x$ equals $b x^\alpha$.
+
+Now choose $u=\sqrt{(\ln n)/n}$ and $\alpha=1+\log(1+u)$, so that
+$b=1+2u$. If a subspace of dimension $1\le j\le J$ satisfied
+$s\le jn^6$, taking logarithms in the bound above would yield
+\[
+ \tfrac n2\ln b\le (\alpha-1)\ln j+6\alpha\ln n
+ \le nu-50nu^2+12\ln n .
+\]
+Here the second step uses $(\alpha-1)\ln 2\le u$, $\alpha-1\ge u/2$,
+and $\alpha\le2$. Since $\ln(1+2u)\ge2u-4u^2$, this produces a
+contradiction.
+
+\emph{Counting words of small weight.} We adapt the higher-derivative
+method of Kaufman, Lovett, and Porat~\cite[Lemmas 8--10]{KLP} (the
+count also follows from Sberlo and Shpilka~\cite[Corollary 3.6 and
+the first bound of Section 3.2]{SS}), using a weighted iteration to
+keep all constants explicit. Given a word $f$ as in the claim, set
+$k'=m-\floor{m/16}$. We first observe that under \emph{any}
+nonnegative point weights, there exists a word of degree at most
+$\floor{m/16}$ that disagrees with $f$ on at most $1/16$ of the total
+weight. Indeed, for a uniformly random shift $v$, the discrete
+derivative $g(x)+g(x+v)$ of any word $g$ differs from $g$ at each
+fixed point $x$ with probability $\operatorname{wt}(g)/A$, so some
+direction achieves at most this weighted error fraction while at most
+doubling the weight and strictly lowering the degree unless the word
+is already zero. Iterating this step $k'$ times under the same point
+weights and summing the errors yields a total weighted error of at
+most $(2^{k'}-1)(2W+N)/A\le1/16$ for sufficiently large $m$.
+
+Starting from unit weights, repeatedly choose such low-degree
+approximations to $f$ and multiply the weight of every misclassified
+point by $16$ after each round. Because each step at most doubles the
+total weight, after $2m+1$ rounds the total weight is at most
+$2^{4m+1}$, whereas any point misclassified $m+1$ times would alone
+carry weight $2^{4m+4}$. Thus the sequence of approximations
+uniquely determines $f$ by pointwise majority vote, at a bit cost of
+at most
+\[
+ (2m+1)\sum_{i\le m/16}\binom{2m}{i}
+ \le (2m+1)16^{m/16}(1+1/16)^{2m}=o(N).
+\]
+\end{proof}
+
+\subsection{Independent coordinates on unordered pairs}
+
+Because both orientations of an undirected edge carry the same bit,
+we pass to symmetric polynomials so that each unordered pair appears
+only once, at the mild expense of tracking the diagonal.
+
+Set $r=m-L-2$. Whenever a nonzero word vanishes on one off-diagonal
+color, so does a nonzero symmetric word: retain the word if it is
+already symmetric, and otherwise add its transpose. Restricting this
+symmetric subspace to one representative of each unordered pair of
+distinct names yields a linear code $S$ of block length $s=\binom N2$.
+
+This restriction is injective because every nonzero word has weight at
+least $2^{n-r}=N2^{L+2}>N$ on the full cube; hence the minimum
+distance of $S$ satisfies
+\begin{equation}\label{eq:window-distance}
+        d_1(S)\ge N(2^{L+2}-1)/2\ge(m+1/2)N .
+\end{equation}
+Likewise, lifting any subcode of dimension $1\le j\le J$ back to the
+full cube loses at most $N$ diagonal coordinates---at most half of
+its lifted support by the same distance bound---while each remaining
+unordered pair is counted twice, so its support in $S$ has size at
+least $jn^6/4$.
+
+Furthermore, the rate $R$ of the code satisfies, for some absolute
+constant $\gamma>0$,
+\begin{equation}\label{eq:window-rate}
+ R\le\frac{\sum_{i\le r}\binom ni+N}{A-N}\le
+          \tfrac12-4e,\qquad e=\gamma\,\frac{L+1}{\sqrt m}.
+\end{equation}
+The first inequality holds because a polynomial is uniquely determined
+by its values on inputs of Hamming weight at most $r$, a set preserved
+by transposition with at most $N$ fixed points, so one sample per
+orbit suffices. For the second inequality, each layer $m-i$ with
+$0\le i\le L+1$ carries probability mass $\Omega(1/\sqrt m)$ by the
+central binomial estimate together with
+$\prod_{t=1}^i(m-t+1)/(m+t)\ge1-i^2/m$; summing by symmetry around
+the middle layer yields the gap, while the additive correction of
+order $1/N$ is negligible.
+
+Finally, the affine group of $\F_2^m$ acting simultaneously on both
+names preserves $S$ (since affine substitutions cannot raise degree)
+and acts transitively on unordered pairs. Moreover, the pointwise
+stabilizer of the two endpoints of a given pair acts transitively on
+all remaining vertices, since translating one endpoint to zero leaves
+the second endpoint and any third vertex linearly independent. Every
+other unordered pair contains at least one outside endpoint and
+therefore has orbit size at least $(N-2)/2\ge N/4$.
+
+\subsection{From bit erasure to block erasure}
+
+Interpret a subset $E$ as the set of erased coordinates; block
+recovery fails precisely when two distinct codewords agree outside
+$E$, or equivalently when a nonzero codeword is supported entirely on
+$E$.
+
+For any linear code $U$, let $U[E]$ be the subcode supported on $E$,
+where each coordinate enters $E$ independently with probability $p$,
+and set $F_U(p)=\Prb[U[E]\ne0]$. We establish the median bound
+\begin{equation}\label{eq:window-median}
+                   F_S(1/2+e)\le 1/2 .
+\end{equation}
+Our derivation follows the EXIT-function framework of Kudekar et
+al.~\cite[Propositions 1 and 8--9]{KKMPSU} together with the
+generalized-weight passage from bit to block recovery in~\cite{PSZ};
+in particular, passing from small expected dimension and support
+growth to \eqref{eq:window-median} instantiates Anthony's
+dimension-layer estimate \cite[Lemmas 4--5]{Anthony}. Because the two
+orientations of an edge experience dependent erasures on the full
+cube, we give the direct argument on the symmetric code using a
+logarithmic potential, and then note an alternative reduction to full
+Reed--Muller codes on independent slices.
+
+Let $h(p)$ denote the probability that some codeword of $S$ taking
+value one at a fixed coordinate $i$ is supported on $E\cup\{i\}$; by
+transitivity this probability does not depend on $i$. Differentiating
+the product measure shows that, for any function of $E$, the
+derivative of its expectation equals the sum of the expected
+differences between forcing a coordinate into the erasure set and
+forcing it out. For $D=\dim S[E]$, this difference equals one
+precisely on the event defining $h$ and vanishes otherwise, whence
+\[
+       (\E D)'=s h(p),\qquad \int_0^1 h(p)\,dp=R,\qquad
+       \E D\le\E|\operatorname{supp}S[E]|=sp h(p).
+\]
+Here the final identity uses independence of the event from the bit
+at $i$.
+
+For the monotone event defining $h$, each coordinate influence is the
+probability that forcing that coordinate in versus out changes the
+event, so the influences sum to $h'(p)$, with zero influence at $i$.
+If some other coordinate has influence at least $N^{-1/2}$, the
+stabilizer orbit bound immediately yields $h'(p)\ge\sqrt N/4$;
+otherwise Lemma~\ref{lem:erasure-inf} in Appendix~\ref{sec:erasure}
+with $b=N^{-1/2}$ gives $h'(p)\ge(\ln N)h(p)(1-h(p))/2$. Combining
+both regimes, $h'(p)\ge cmh(p)(1-h(p))$ holds throughout $0<p<1$ for
+all sufficiently large $m$ with $c=1/8$.
+
+Because the minimum distance exceeds one and the all-one vector lies
+in $S$, we have $h(0)=0$ and $h(1)=1$. On either side of a median
+$\theta$, integrating $(\ln(h/(1-h)))'\ge cm$ bounds the smaller of
+$h$ and $1-h$ by $\exp(-cm|p-\theta|)$, and the area identity gives
+$|\theta-(1-R)|\le 2/(cm)$. Evaluating at $p_1=1/2+2e$ therefore
+yields
+\[
+        h(p_1)\le\exp(-\Omega(\sqrt m\log m)),\qquad
+        \E_{p_1}D=o(J).
+\]
+
+Now consider the logarithmic potential $\psi(p)=\E_p\ln(1+D)$.
+Deleting any coordinate in $\operatorname{supp}S[E]$ reduces $D$ by
+exactly one, so the product-measure derivative identity yields
+\[
+       p\psi'(p)\ge
+       \E_p\left[\one_{\{1\le D\le J\}}\,
+          |\operatorname{supp}S[E]|\ln(1+1/D)\right]
+       \ge \tfrac{n^6}8\Prb_p[1\le D\le J],
+\]
+with the integrand understood as zero when $D=0$. Throughout the
+interval $[1/2+e,p_1]$, monotonicity and Markov's inequality bound
+the right-hand probability below by $F_S(1/2+e)-\E_{p_1}D/J$.
+Integrating across this interval and using $0\le\psi\le\ln(1+s)$
+yields $F_S(1/2+e)\le o(1)+8\ln(1+s)/(e n^6)=o(1)$, establishing
+\eqref{eq:window-median}.
+
+\paragraph{An alternative proof of the median bound.}
+For each coordinate index $i\in[m]$, restrict the ordered pair
+$(u,v)$ to the slice $u_i=0,\ v_i=1$. No two points of such a slice
+are transposes of one another, so its erasures are independent;
+moreover, every nonzero symmetric word above is nonzero off the
+diagonal and hence nonzero on at least one slice. Each slice
+restriction belongs to the full Reed--Muller code $C$ of order $r$ on
+$2m-2$ variables, giving $F_S(p)\le m F_C(p)$. This code has block
+length $Q=N^2/4$, minimum distance $N2^L\ge Nm/2$, and rate gap
+$g=1/2-\operatorname{rate}(C)=\Theta((L+1)/\sqrt m)$ by the central
+layer estimate; shrink $\gamma$ if needed so that $g\ge4e$.
+
+Evaluating at $p=1/2+e$ and applying Hassani, Kudekar, Mondelli, and
+Urbanke~\cite[Theorem~3.1(i) and (4.1)]{HKMU} with $\varepsilon=1/4$
+and gap $g-e$ shows that the expected fraction of unrecoverable bits
+is $O(Q^{-3/4}/e^2)$. Because every block decoding failure leaves at
+least minimum-distance many bits unrecoverable, it follows that
+\[
+ F_S(1/2+e)\le m F_C(1/2+e)
+       =O\bigl(Q^{1/4}/(Ne^2)\bigr)=o(1).
+\]
+This likewise establishes \eqref{eq:window-median}. To survive a
+union bound over all vertex labelings, we now amplify this median
+bound at $p=1/2$.
+
+\subsection{Amplifying the tail for all labelings}
+
+For every nonzero subcode $U\le S$, the median of $F_U$ is at least
+$1/2+e$, which yields the exponential tail bound with $c'=1/36$:
+\begin{equation}\label{eq:window-tail}
+             F_U(1/2)\le \exp(-c' d_1(U)e^2).
+\end{equation}
+Up to the value of the absolute constant, this estimate follows from
+Tillich and Z\'emor~\cite[Theorem 5.2, (5.1)]{TZ}. To obtain the
+stated constant, consider the monotone event $U[E]\ne0$ and set
+$F=F_U(p)$. Throughout $1/2\le p\le1/2+e$ we have $0<F\le1/2$.
+Whenever $\dim U[E]=1$, deleting any coordinate in the support of its
+unique nonzero codeword leaves the event, whereas in higher dimension
+no single deletion can do so because one linear constraint reduces
+dimension by at most one. Hence the boundary count $H$ in
+Lemma~\ref{lem:erasure-bdy} is always either zero or at least
+$d_1(U)$. Since each pivotal coordinate contributes to $H$ when its
+bit is one, we have $p F'=\E H$, and the lemma yields
+\[
+     -\frac{d}{dp}\sqrt{-\ln F}
+     =\frac{F'}{2F\sqrt{-\ln F}}\ge\frac{\sqrt{d_1(U)}}{6p}.
+\]
+Integrating from $1/2$ to $1/2+e$ gives
+$\sqrt{-\ln F_U(1/2)}\ge e\sqrt{d_1(U)}/6$, proving
+\eqref{eq:window-tail}. For $U=0$ the failure probability is zero.
+
+Applying \eqref{eq:window-tail} directly to $S$ would lose too much
+in the exponent to absorb a union bound over all labelings. Hassani et al.~\cite[Theorem 2 and (16)]{HKOPU} split the
+erasure boundary by weight and evaluate a low-weight enumerator at
+the median. Here we count low-weight words at $1/2$ and apply
+\eqref{eq:window-tail} to random subcodes containing no such words.
+
+Call a nonzero codeword of $S$ \emph{light} if its weight is at most
+$W$. There are at most $B=2^{\floor{N/8}}$ light words, since their
+full-cube lifts have weight at most $2W+N$. At $p=1/2$, the probability that $E$ covers a light word is at most
+$B2^{-(m+1/2)N}$. Now draw $q=\floor{N/8}+1$ independent uniform
+linear functionals on $S$, intersect their kernels, and replace the
+intersection by the zero space if it contains any light word; denote
+the resulting subcode by $U$. Any fixed codeword of weight strictly
+exceeding $W$ survives in $U$ with probability at least
+\[
+                2^{-q}(1-B2^{-q})\ge 2^{-q-1}.
+\]
+Indeed, any two distinct nonzero binary words are linearly
+independent, so conditioning on all checks vanishing on the given
+word leaves the survival probability of every light word unchanged.
+
+Whenever $E$ covers a codeword of weight greater than $W$, select one
+such codeword as a deterministic function of $E$. Applying the
+survival bound to that codeword and reversing the order of
+expectation yields
+\[
+ F_S(1/2)\le B\,2^{-(m+1/2)N}
+             +2^{q+1}\exp(-c'W e^2).
+\]
+Because $W e^2=\Omega(Nm^2\log^2 m)$ and $q\le N/8+1$, both terms on
+the right-hand side are at most $2^{-mN-m-2}$ for sufficiently large
+$m$. For any fixed labeling and color, the unordered pairs missing
+that color form independent erasures of probability $1/2$; taking a
+union bound over both colors and applying the symmetric reduction
+establishes Lemma~\ref{lem:rich} with its stated failure probability.
+
+\subsection{From the tail estimate to pointwise certificates}
+
+\begin{proof}[Proof of the first part of Theorem~\ref{thm:window}]
+Taking a union bound of Lemma~\ref{lem:rich} over all $N!\le2^{mN}$
+labelings together with \eqref{eq:first} fails with probability at
+most $2/N$. Fix any labeling on the complementary event. With $n=2m$
+and $r=m-L-2$, no nonzero polynomial of degree at most $r$ can be
+supported inside $B_c$, immediately yielding the lower bound
+$r+1=m-L-1$.
+
+For the upper bound, fix $z\in B_c$ and put $d=n-r=m+L+2$. We seek a
+polynomial $P$ of degree at most $d$ taking value one at $z$ and
+vanishing outside $B_c$. If this target vector lay outside the image
+of degree-at-most-$d$ polynomials evaluated on
+$\{z\}\cup B_c^{\mathrm c}$, then some linear functional would vanish
+on that image while evaluating to one on the target vector, forcing
+its coordinate at $z$ to equal one. Extend its coefficient vector $g$
+by zero outside $\{z\}\cup B_c^{\mathrm c}$.
+
+By~\eqref{eq:dual}, $g$ has degree at most $n-d-1$.
+Moreover, $g$ is orthogonal to the constant polynomial one and
+therefore takes a nonzero value at some $w\ne z$. Multiplying $g$ by
+a literal that vanishes at $z$ and equals one at $w$ produces a
+nonzero polynomial of degree at most $r$ supported entirely outside
+$B_c$, contradicting the two-color condition. Thus the desired
+polynomial $P$ exists, certifying the violation via the equation
+$1+P=0$.
+
+We now construct a decision tree querying polynomials of degree at
+most $d$ whose leaves output violated input clauses. Fix an ordering
+of the position pairs:
+\begin{enumerate}
+\item Scan the position pairs in order for a collision by querying
+$\prod_{h=1}^m(1+x_{ih}+x_{jh})$. At the first positive answer, read
+the bits of $x_i$, output the corresponding collision clause, and
+terminate.
+\item If no collision occurs, query the selector $y$. Given the
+outcome $c$, take a fixed list of the polynomials $P$ constructed
+above, one for each off-diagonal $z\in B_c$, and test this list on
+$(x_i,x_j)$ across all position pairs in order. At the first answer
+one, read both vertex labels, output the corresponding input clause,
+and terminate.
+\end{enumerate}
+Every assignment reaches a leaf: in the second stage the chosen
+polynomials vanish outside $B_c$ while detecting every off-diagonal
+violating pair, so an assignment evading all tests would satisfy
+$\Psi_G$.
+
+Prune unreachable branches and contract unary nodes. No two
+surviving leaves can output the same clause: a collision clause
+determines where the first stage terminates and all bits read on
+that branch, while any non-collision
+clause uniquely determines $c$, the position pair, and both endpoint
+labels, which in turn specify that all earlier tests failed, identify
+the first succeeding test on that pair, and fix all remaining bit
+queries. Consequently the pruned tree has at most $C$ leaves.
+
+Finally, labeling each node by the disjunction excluding the query
+outcomes along its root-to-node path assigns to each node the exact
+set of assignments reaching it. Each leaf line is implied by its
+output clause and the two children of every internal node partition
+their parent's falsifying set, giving a partitioning semantic
+refutation of size at most $2C-1$.
+\end{proof}
+
+\subsection{One labeling witnessing all four extremes}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:window}]
+Set $\ell=L-1$, $h=2^\ell$, $b=m-\ell-3$, and $a'=2^b$, and encode
+each vertex name as
+\[
+          (\text{side},c,\text{type},i,s)
+          \in\cube3\times\cube b\times\cube\ell .
+\]
+Here the side bit distinguishes left from right and the type bit
+distinguishes easy from hard. For each color, we arrange two sets of
+pairs with low-degree indicators: one lying entirely inside the
+violating pairs and the other intersecting the violating pairs in a
+single element. Prior to revealing the graph, fix all vertex names on
+the left, and on the right fix every coordinate except $i$, thereby
+partitioning the right vertices into $4h$ buckets of size $a'$
+indexed by $c$, type, and suffix.
+
+Within a bucket of suffix $t$, declare a right vertex eligible to
+receive index $i$ if its $h$ edges to the left group sharing the same
+$c$, type, and index---one edge for each left suffix $s$---all match
+a prescribed color: $1-c$ for the easy type and $c$ for the hard
+type, except that in the hard type we flip the prescribed bit when
+$i,s,t$ are all zero, planting a single violation per color.
+
+Because distinct pairs of right vertices and indices inspect disjoint
+sets of graph edges, the eligibility graph in each bucket is a random
+bipartite graph with independent edge probability $\rho=2^{-h}$. If
+no perfect matching exists, Hall's theorem furnishes an empty cut
+with side sizes $j,k'\ge1$ satisfying $j+k'=a'+1$. Setting
+$v=\min(j,k')$, for each fixed $j$ there are at most
+$\binom{a'}{j}\binom{a'}{k'}\le(a')^{2v}\le2^{2mv}$ such cuts, and
+each is empty with probability at most
+$\exp(-\rho a'v/2)\le 2^{-5mv}$ for sufficiently large $m$ (since
+$h\le m/2$ and $a'=N/(8h)$ imply $\rho a'\ge 10m$ eventually).
+Summing over at most $2^m$ choices of $j$ bounds the failure
+probability for one bucket by $2^{-2m}$, and a union bound over all
+buckets totals at most $1/N$. Selecting a perfect matching in every
+bucket produces a single labeling with all prescribed patterns.
+
+For each of the four combinations of $c$ and type, consider all
+left-to-right ordered pairs sharing those class bits and having equal
+indices. The indicator of this set is a product of six literals and
+$b$ affine equalities, hence has degree at most $b+6=m-L+4$. For the
+easy type, its entire nonempty support is contained in $B_c$. For the
+hard type, its support intersects $B_c$ solely at the single planted
+exception $w$, so multiplying this indicator by any local certificate
+for $w$ yields a singleton indicator, which must have degree $2m$ by
+uniqueness of multilinear representation; consequently
+$d_c(w)\ge m+L-4$. Since both constructions use distinct left and
+right endpoints, combining the two failure probabilities completes
+the proof.
+\end{proof}

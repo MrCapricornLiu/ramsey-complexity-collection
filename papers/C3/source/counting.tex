@@ -1,0 +1,130 @@
+\section{Restricting the lists}\label{sec:count}
+
+We now return to full bijections on $G(n,1/2)$ and deduce
+Theorem~\ref{thm:total}. Randomly shortening every list to
+approximately $n^\eta$ labels preserves the expected normalized cost
+while shifting the closure threshold from $m^2$ down to roughly
+$\eta^2m^2$; in the proof we vary the restriction exponent around
+$\eta$ (using only smaller exponents when $\eta=1$). Fix
+$0<\gamma<1$, set $q=\floor{n^\gamma}$ and $\ell=\log_2 q$, and apply
+Proposition~\ref{prop:base} with list size $q$, ambient size $n$, and
+exponent $p>1/\gamma$. We condition on the resulting high-probability
+graph event together with the requirements that every vertex degree in
+both the graph and its complement is at least $0.4n$ and that the
+reservoir-density bound of Lemma~\ref{lem:repair} holds for both list
+sizes $n$ and $q$, guaranteeing that every full table of eligible cells
+maintains density $1/2+o(1)$ even after restriction. For any prescribed
+tolerances, we invoke only finitely many choices of $\gamma$ and of the
+proposition's margin parameter.
+
+Given any admissible system with $T\le2m^2$, restrict each list
+independently to a uniformly random $q$-subset and denote restricted
+quantities by primes. For a fixed subset $U$, put
+$T_{\rm out}(U)=T-T(U)$. Linearity of expectation over individual cells
+and tuples immediately gives
+\begin{equation}\label{eq:restrict}
+       \E T'=T,\qquad \E T'_{\rm out}(U)=T_{\rm out}(U),\qquad
+       \E Z'=Z(R)(q/n)^k .
+\end{equation}
+Outside probability $o(1)$, the restricted system satisfies the row
+condition and every individual table density changes by at most
+$2q^{-1/4}$. Indeed, at most $2m^2 n^2$ nonempty forbidden tables
+require checking: row counts concentrate around the number of allowed
+partners in each sampled list, and two successive applications of
+Hoeffding's inequality for sampling without replacement control each
+table density. Because these concentration bounds depend only on the
+number of nonempty tables, they hold uniformly regardless of how many
+isolated positions the system contains, and they simply guarantee the
+existence of a suitable tuple of restricted sublists.
+
+\subsection{The minimum}
+
+Suppose $T\le(\eta^2-\epsilon)m^2$, and pick $0<\gamma<\eta$ with
+$\gamma^2>\eta^2-\epsilon$. For sufficiently small fixed $a>0$,
+Markov's inequality ensures that $T'\le(1-11a)\ell^2$ and the row
+condition hold simultaneously with probability bounded away from zero.
+On this event Proposition~\ref{prop:base} gives $Z'\ge1$, and hence
+$Z(R)\ge\Omega(1)(n/q)^k\ge n^{(1-\eta)k}$ for sufficiently large $n$.
+
+Conversely, when $\eta<1$, impose all clique constraints on
+$k=\ceil{2(\eta+\xi)m}$ positions under a common labeling for any fixed
+$0<\xi<1-\eta$. Because every solution must map to distinct vertices,
+$\E_G Z\le n^k2^{-\binom{k}2}$, so Markov's inequality yields
+$Z<n^{(1-\eta)k}$ with high probability at total cost
+$T=((\eta+\xi)^2+o(1))m^2$. When $\eta=1$, take $k=\ceil{2m}$; the
+expected number of unordered cliques of this size is at most
+$n^k 2^{-\binom k2}/k!\le 2^{k/2}/k!=o(1)$, so the system is closed
+with high probability. Because the possible values of the normalized
+cost are discrete nonnegative multiples of $1/n^2$, the infimum is
+attained and these bounds establish the minimum-cost assertion.
+
+\subsection{Near equality}
+
+Now assume $T\le(\eta^2+\delta)m^2$ and $Z(R)\le n^{(1-\eta+\delta)k}$,
+and choose the restriction exponent $\gamma=\eta-2\delta>0$.
+By~\eqref{eq:restrict} and Markov's inequality, the restricted system
+is closed except with probability at most $n^{-\delta k}$. On the other
+hand, for any fixed small $a>0$ and sufficiently small $\delta>0$, a
+random restriction satisfies $T'\le(1+a)\ell^2$ with probability
+bounded away from zero. We can therefore fix a restriction that is
+closed and simultaneously satisfies this cost bound, the row condition,
+and the individual table-density estimates. Applying
+Proposition~\ref{prop:base} together with the uniform lower bound on
+eligible table densities yields a subset $U$ of $2\ell+O(\sqrt a)\ell$
+positions with $T'(U)\ge(1-O(\sqrt a))\ell^2$. Since the individual
+table-density discrepancies across $U$ sum to $o(m^2)$, we deduce that
+\[
+             T(U)\ge(\eta^2-O(\sqrt a+\delta)-o(1))m^2.
+\]
+Subtracting this estimate from the total cost controls $T_{\rm out}(U)$,
+and subtracting it from $(1/2+o(1))\binom{|U|}2$ controls the omitted
+eligible entries within $U$. Choosing $a$ and then $\delta$
+sufficiently small therefore establishes the size and
+symmetric-difference bounds for any prescribed tolerances.
+
+\subsection{Why the full length is determined for \texorpdfstring{$\eta<1$}{eta < 1}}
+
+While the preceding argument pins down the set of positions supporting
+almost all of the cost, it remains to rule out many additional
+positions: on slightly larger sublists, a positive fraction of those
+extra positions would become nonheavy, forcing too many solutions by
+Proposition~\ref{prop:base}.
+
+Fix $0<\epsilon\le1$ and suppose for contradiction that
+$k>(2\eta+\epsilon)m$. Set $\omega=\epsilon/8$, choose a second
+exponent $\gamma=\eta+s<1$ with $0<s<\eta\omega/8$, and pick $a_1>0$
+small enough that $(1-11a_1)\gamma^2>\eta^2$. For all sufficiently
+small $\delta$ and sufficiently large $n$, Markov's inequality gives
+\[
+        \Prb\{T'\le(1-11a_1)\ell^2\}\ge v
+\]
+for a fixed constant $v>0$. Letting $r_1=r(a_1)$ be the threshold from
+Proposition~\ref{prop:base}, we take the tolerances in the preceding
+subsection sufficiently small to guarantee
+\[
+   |U|\le(2\eta+\epsilon/4)m,\qquad
+   T_{\rm out}(U)\le v r_1\gamma\epsilon m^2/100 .
+\]
+Note that $v$ and $r_1$ are fixed before these tolerances and before
+the final choice of $\delta$. By~\eqref{eq:restrict} and Markov's
+inequality, except with probability at most $v/2$ we have
+$T'_{\rm out}(U)\le r_1\ell\,\epsilon m/8$, so with probability at
+least $v/3$ both cost bounds and the row condition hold simultaneously.
+On this event, at most $\epsilon m/4$ positions outside $U$ can be
+heavy in the restricted system (since their degrees sum to at most
+twice the exterior cost), whence the restricted heavy count satisfies
+$h_0'\le(2\eta+\epsilon/2)m$. Because $k>(2\eta+\epsilon)m$ and
+$\eta,\epsilon\le1$,
+\[
+       \frac{k-h_0'}{k}>
+       \frac{\epsilon}{4\eta+2\epsilon}
+       \ge\frac{\epsilon}{6}>\omega .
+\]
+Combining Proposition~\ref{prop:base} with~\eqref{eq:restrict} then
+yields
+\[
+        (v/12)q^{\omega k/2}\le \E Z'\le n^{(s+\delta)k}.
+\]
+This is a contradiction for $\delta<\eta\omega/8$ and sufficiently
+large $n$. Finally, the matching lower bound on $k$ follows immediately
+from the size of $U$, completing the proof of Theorem~\ref{thm:total}.

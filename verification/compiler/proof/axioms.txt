@@ -1,0 +1,8 @@
+'Ramsey.Unary.compile_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.compile_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.Compile.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.Compile.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.Compile.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.Compile.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.Sequence.mem_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey.Unary.count_to_positions' depends on axioms: [propext, Classical.choice, Quot.sound]

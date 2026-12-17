@@ -1,0 +1,151 @@
+\section{The total cost and a capacity condition}\label{sec:plan}
+
+We now turn to Theorem~\ref{thm:total}, in which the number of
+positions is unrestricted. The main technical engine is the following
+proposition, which establishes the threshold for existence and
+characterizes closed systems near that threshold; its quantitative
+lower bound on $Z(R)$ will also allow us to recover the total number
+of positions when $\eta<1$.
+
+To count solutions later, we will randomly restrict the label lists,
+producing injective maps into a random graph whose vertex set may be
+larger than each restricted list. Accordingly, in the proposition
+below $n$ denotes the list size, $w$ the number of ambient vertices,
+and $m=\log_2 n$. We impose the \emph{row condition}: every label has
+at least $n/3$ \emph{allowed} partners at every other position. For
+full bijections, degree concentration in the graph and its complement
+ensures that this condition holds with high probability simultaneously
+for all admissible tables.
+
+\begin{proposition}\label{prop:base}
+Fix $p\ge1$ and let $n\le w\le n^p$. For each sufficiently small
+fixed $a>0$ there is a constant $r=r(a)>0$ with the following
+properties. With high probability on $G(w,1/2)$, every admissible
+system on $k$ lists of size $n$ with injective maps, the row condition,
+and $T\le2m^2$ satisfies both assertions below.
+\begin{enumerate}
+\item Put $h_0=\#\{i:\sum_{j\ne i}a_{ij}>rm\}$. If
+$T\le(1-11a)m^2$, then
+\[
+                       Z(R)\ge \tfrac14 n^{(k-h_0)/2}.
+\]
+\item If the system is closed and $T\le(1+a)m^2$, there is a set
+$U$ with
+\[
+      \big||U|-2m\big|=O(\sqrt a)m,\qquad
+      |R\triangle R[U]|=O(\sqrt a)m^2 n^2 .
+\]
+The constants in the two $O$ terms are absolute.
+\end{enumerate}
+\end{proposition}
+
+For general injections, the row condition cannot be omitted. Indeed,
+take $w=4n$ and a star with $n$ leaves: with high probability some
+ambient vertex has at least $n$ distinct nonneighbors, so along each
+star edge we can map a distinct label of the center to this vertex,
+embed the leaf list into its nonneighbors, and forbid the entire row of
+that central label. This construction eliminates all solutions at a
+total normalized cost of only one.
+
+\subsection{Which positions to treat together}
+
+The global cost bound forces all but $O(m)$ positions to incur small
+incident cost, allowing us to handle the high-cost positions jointly
+and then extend their partial solutions to the remaining positions.
+Fix $0<a<1/100$ and set
+\begin{equation}\label{eq:parameters}
+ \sigma=a/100,\qquad b=\sigma/10^8,\qquad
+ c=b/10^3,\qquad r=c/10^6,\qquad A_0=10/r .
+\end{equation}
+These parameters are local to the total-cost argument. Writing
+$d_i=\sum_{j\ne i}a_{ij}$ for the incident cost of a position, we
+partition the positions into \emph{heavy} ($d_i>rm$), \emph{middle}
+($n^{-b}<d_i\le rm$), and \emph{light} ($d_i\le n^{-b}$) sets. We
+temporarily omit isolated positions and restore their free choices at
+the end; since every nonempty table costs at least $1/n^2$, at most
+$4m^2 n^2$ positions remain. Padding the heavy set with auxiliary
+positions carrying empty tables if necessary, we ensure that
+\[
+       3m\le h=|H|\le A_0m,\qquad |H|+|J|\le n^{2b},
+\]
+where $H,J,L_0$ denote the resulting heavy, middle, and light sets
+(noting that $\sum_i d_i\le4m^2$). This padding merely supplies a
+convenient heavy domain for sampling and introduces no artificial
+multiplicity into our final solution count.
+
+We work with symmetric matrices on $H$ with zero diagonal, writing
+$e_D(S)=\sum_{i<j,\ i,j\in S}D_{ij}$ and $e_D=e_D(H)$. Define
+\[
+          f(d)=\frac{d}{1+d},\qquad P=f(D)
+\]
+entrywise for $0\le D_{ij}\le1$. Our central structural criterion is
+the capacity condition
+\begin{equation}\label{eq:capacity}
+         2e_P(S)\le z|S|\quad(S\subseteq H),\qquad z=(1-a)m .
+\end{equation}
+In our construction, $D$ will record the density of $A=R+M$ across
+selected label types. Intuitively, a pair of density $d$ is reserved
+for the final random-graph test with probability $f(d)$, leaving an
+expected unreserved load of $(1-f(d))d=f(d)$; balancing the reserved
+and unreserved budgets in this way allows the single matrix $P$ to
+control both phases simultaneously.
+
+\begin{lemma}\label{lem:tangent}
+If~\eqref{eq:capacity} fails on a set $S$ of size $s$, then
+\[
+                 z(s-2z)^2< 2s(e_D(S)-2z^2).
+\]
+Thus $e_D\le2z^2$ suffices for~\eqref{eq:capacity}.
+If the test fails and $e_D\le(2+6a)m^2$, then
+$s=2m+O(\sqrt a)m$ and $e_D-e_D(S)=O(a)m^2$ with absolute constants.
+\end{lemma}
+
+\begin{proof}
+For any $d\ge0$, the tangent inequality $(s+2z)^2 f(d)\le s^2d+4z^2$
+follows directly from $(sd-2z)^2\ge0$. Summing over all pairs in $S$,
+applying $\binom{s}{2}\le s^2/2$ together with $2e_P(S)>zs$, and
+rearranging yields the first inequality. Under the final hypothesis,
+this reduces to $(s-2z)^2=O(a)ms$, which first implies $s=O(m)$ and
+then the stated estimate on the size of the set; the cost outside $S$
+is at most $e_D-2z^2$.
+\end{proof}
+
+\subsection{Steps in the proof}
+
+Our objective is to show that whenever a suitable approximating matrix
+$D$ satisfies~\eqref{eq:capacity}, the system admits many solutions.
+The principal obstacle to reserving position pairs for a final graph
+test is adaptivity: the system itself may depend on every edge of the
+random graph, including the very edges we wish to test.
+
+Section~\ref{sec:records} overcomes this difficulty by establishing a
+uniform estimate before the system is chosen. We introduce a short
+binary description---called a \emph{record}---that specifies a family
+of heavy tuples together with a set of reserved position pairs, while
+encoding no graph bits on the reserved pairs. Provided the decoded
+family supports a probability distribution whose coordinate projections
+satisfy appropriate upper bounds, Janson's inequality combined with a
+union bound over all fixed records yields a heavy tuple passing every
+reserved test.
+
+The subsequent sections construct such a record and its witnessing
+distribution. Section~\ref{sec:partition} produces the matrix $D$, the
+reserved graph, and a collection of short sublists indexed by shared
+random coordinates. Within these sublists, we sample heavy labels
+sequentially using weights $0,1,2$ on the unreserved pairs, recording
+each weight-two interaction as a \emph{mark}. The capacity condition
+serves a dual purpose: it controls weight growth along the forward
+sampling order (Section~\ref{sec:draws}) and bounds the cost of
+summing over tuple completions in a custom order chosen separately for
+each tuple (Section~\ref{sec:post}), while averaging over the shared
+coordinates sharpens two-coordinate projections across reserved pairs.
+Section~\ref{sec:extension} then shows how to append enough information
+about the middle and light positions to the record to guarantee many
+full extensions of each retained heavy tuple.
+
+Finally, we complete the proof of Proposition~\ref{prop:base} in
+Section~\ref{sec:structure}. For a closed system, the capacity
+condition must fail even under small perturbations of the initial
+measures on the heavy lists; this variational observation yields the
+row-concentration estimates needed to transfer stability from $D$ back
+to $R$.

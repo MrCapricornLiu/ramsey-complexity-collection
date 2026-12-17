@@ -1,0 +1,49 @@
+cellTree inputs 110 source.sha256 d160b0f1c7bec9ca25090ccb9b86abab48766c1574c3afa07d0261fbd7e74d39
+Exact type checks passed for 4 theorem-goal pairs.
+Audited 106 local modules, 1431 distinct declarations, 1437 module entries.
+Closed named targets use 276 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 23 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 33), ('def', 344), ('ind', 17), ('rec', 17), ('thm', 1020)]
+Exact type checks passed for 4 theorem-goal pairs.
+Audited 106 local modules, 1431 distinct declarations, 1437 module entries.
+Closed named targets use 276 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 23 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 33), ('def', 344), ('ind', 17), ('rec', 17), ('thm', 1020)]
+Thu Dec 17 05:56:16 UTC 2026
+d160b0f1c7bec9ca25090ccb9b86abab48766c1574c3afa07d0261fbd7e74d39  <A>/formal/source.sha256
+2cd5160b2bb13256dbf892ae18d5b3c360f2233785dfd7883aeedfaa7448e805  <A>/Audit.lean
+fe847b8f163b04889ad43b5214a2f238dfd6efe17adc5190352028d97a704480  <A>/pairs.tsv
+c76c9460ff91b7aba8edcbc2ef4aa7ad0260ec9df69d1a603fe18270d66b5b47  <A>/positive.json
+1327df971ea6e553c17215a0247209bcffea17f5ba31378b67f9c2501194367c  <A>/negative.json
+3b2fcd974f444fc5cf6fb29aeb50fc3a489f9071790c1f726a2e724b6f136913  <A>/types.txt
+26aa4ab9e92c0f88f89797a878c265cd112f80bda89a1f08c69ba12c550c351a  <A>/inventory.tsv
+65c939419bac730d082fc1ae00fe03084a7f50e596531c6ae6af836f1f5fac18  <A>/signatures.jsonl
+36df82cd6b017f77f6cfb4931cf26962e481c1019503e286fc0cb01d6de97579  <A>/axioms.txt
+f5e661a9ac76c347d8907fe925d503a21d96696a853ed9cbbacf0d65e5e3e906  <A>/inspection.txt
+1f47100b0ff5f36858159b67206cf38040440fe57920ed065b7f67d22fea9811  <A>/export-check.txt
+c385ff126a3d383b6072616665f24bc150096c07f561259ce764ef868b4cdf97  <A>/complete.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 2048
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 2175
+[anonymous]:thmDecl _private.Mathlib.RingTheory.AdicCompletion.AsTensorProduct.0.AdicCompletion.piEquivOfFintype_comp_ofTensorProduct_eq: lean4lean took 1350
+[anonymous]:thmDecl _private.Mathlib.RingTheory.AdicCompletion.AsTensorProduct.0.AdicCompletion.ofTensorProduct_eq: lean4lean took 1035
+checked 47691 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 47694 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 47694 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit 0. Seconds 1568.05. Max RSS 1010624 KiB.
+Thu Dec 17 06:23:14 UTC 2026
+Both builds agree.

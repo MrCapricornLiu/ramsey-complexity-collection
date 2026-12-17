@@ -1,0 +1,196 @@
+\section{Introduction}
+
+In a unary clique formula, renaming the vertices merely permutes the
+variables within each row and leaves proof complexity unchanged. In
+the binary encoding, however, each vertex is represented by an
+$m$-bit string, so permuting the vertex names can fundamentally alter
+what individual bits reveal about the underlying graph. Can moving
+only a small fraction of the names destroy all short refutations?
+
+We study this phenomenon on a graph whose clique obstruction is
+transparent under the initial naming. Throughout, logarithms are
+taken to base two. For each integer $m\ge8$, set
+\[
+ N=2^m,\qquad k=3m,\qquad
+ d=\floor{\log\floor{m/8}},\qquad c=2^d .
+\]
+By construction, $8c\le m<16c$. Identifying the vertex set with the
+$m$-bit strings, we connect two vertices precisely when their first
+$d$ bits differ, obtaining a balanced complete $c$-partite graph. A
+labeling permutation $\pi$ assigns vertex $\pi(u)$ to each name $u$;
+we write $\gamma(u)$ for the first $d$ bits of $\pi(u)$ and call this
+string the \emph{color} of the name. The binary clique formula
+assigns a name to each of $k$ positions and forbids any two distinct
+positions from choosing names of the same color; each input clause
+rules out a single forbidden pair of complete names, including equal
+names. Because $k>c$, the formula is unsatisfiable under every
+labeling.
+
+For a labeling $\pi$, let $T(\pi)$ denote the minimum number of nodes
+in an ordinary regular resolution tree refuting the formula, and let
+$S(\pi)$ and $A(\pi)$ denote the minimum numbers of nodes in
+resolution over parities and in its binary semantic affine extension,
+respectively, both of which permit line reuse. Similarly, let
+$D_{\F}(\pi)$ be the minimum polynomial calculus degree over a field
+$\F$; full definitions of all four proof systems appear in
+Section~\ref{sec:models}. For any integer budget $0\le L\le N$, define the
+worst-case refutation cost
+\[
+ T_L=\max_{|\supp\pi|\le L} T(\pi),\qquad
+ \supp\pi=\{u:\pi(u)\ne u\},
+\]
+and define $S_L,A_L,D_{\F,L}$ analogously. Although the same
+permutation is applied simultaneously at all positions, its support
+counts each moved name only once. As the graph, the clique size $k$,
+and the proof rules remain fixed while $L$ varies, a lower bound
+requires exhibiting a single labeling within budget, whereas an upper
+bound must hold uniformly for every admissible labeling.
+
+\begin{theorem}[Regular trees]\label{thm:tree}
+Uniformly in $L$,
+\[
+ \log T_L=
+ \begin{cases}
+  \Theta\bigl(m+\min\{L,c\}\log m\bigr) & 0\le L\le 2c^2,\\
+  \Theta(m\log L) & 2c^2\le L\le N .
+ \end{cases}
+\]
+For all sufficiently large $m$ and all $0\le L\le N$, an involution
+evaluable in polynomial time in $m$ per name witnesses the lower bound.
+\end{theorem}
+
+\begin{theorem}[Large supports]\label{thm:large}
+Uniformly for $2c^2\le L\le N$,
+\[
+ D_{\F,L}=\Theta(m\log L),\qquad
+ \log S_L=\Theta(m\log L),\qquad
+ \log A_L=\Theta(m\log L).
+\]
+A single involution for each $m,L$, evaluable in polynomial time
+in $m$ per name, gives the lower bounds here and in
+Theorem~\ref{thm:tree}, simultaneously over all fields.
+The original labeling has $T(\mathrm{id})\le 2^{3m+1}-1$ and
+$D_{\F}(\mathrm{id})\le 3m$.
+\end{theorem}
+
+The two regimes for $\log T_L$ match up to constant factors at
+$L=2c^2$. Throughout, asymptotics are taken as $m\to\infty$, with
+implicit constants and thresholds independent of the field and budget
+unless noted otherwise; exhaustive bit search ensures that every
+labeling admits a finite refutation in all four systems, so all
+worst-case quantities are well defined.
+
+For the remaining three measures, smaller budgets exhibit markedly
+different behavior. The next theorem bounds them in terms of the
+ratio $L/c$ and the number $s$ of slots that must be saved to bring
+the slot count below $k$, counting one slot for each original color
+together with one additional slot for each moved name.
+
+\begin{theorem}[Smaller supports]\label{thm:small}
+For $0\le L<2c^2$ put
+\[
+ s=(L+c-k+1)_+,\qquad
+ B=m\bigl(1+\log(1+L/c)\bigr),\qquad
+ Q=m+\min\{c,\floor{s^2/c}\}(d+1),
+\]
+where $x_+=\max\{0,x\}$. Then
+\begin{align*}
+ \Omega(B)&\le D_{\F,L}\le 2^{21}Q,\\
+ \Omega(B)&\le \log A_L\le \log S_L
+           \le O\bigl(m+\min\{m,s\}\log m\bigr).
+\end{align*}
+The upper bound $D_{\F,L}\le 2^{21}Q$ holds for every $m\ge8$, while
+the remaining bounds are asymptotic in $m$. For all three lower bounds,
+a single involution evaluable in polynomial time in $m$ per name
+suffices simultaneously over every field. It may differ from the regular-tree witness of Theorem~\ref{thm:tree}. In
+the upper bounds on the costs of an individual labeling, $L$ may be
+replaced by the number of names that change color, provided this number
+is less than $2c^2$.
+\end{theorem}
+
+These bounds reveal a sharp separation already at linear support: at
+$L=c$, there exists a labeling requiring $2^{\Theta(m\log m)}$ nodes
+in any regular resolution tree, whereas \emph{every} admissible
+labeling admits a polynomial calculus refutation of degree $O(m)$ and
+a parity refutation of size $2^{O(m)}$. Raising the budget to $2c^2$,
+however, suffices to force $2^{\Omega(m\log m)}$ nodes even in the
+binary semantic affine system---still moving only polynomially many
+of the $2^m$ vertex names.
+
+More generally, for any fixed $C\ge0$, the worst-case polynomial
+calculus degree remains $\Theta_C(m)$ up to
+$L=k-c+C m/\sqrt{\log m}$, while $\log A_L,\log S_L$ remain
+$\Theta_C(m)$ up to $L=k-c+C m/\log m$, as follows directly from
+$c=\Theta(m)$ and $d+1=\Theta(\log m)$. At the upper end of the
+sub-quadratic range, for any fixed $0<\delta\le1$ and
+$c^{1+\delta}\le L<2c^2$, we have $B=\Theta_\delta(m\log m)$ while
+both upper bounds are $O(m\log m)$, closing the gap up to constant
+factors. In the intermediate regime---at $L=2k$, for instance---a gap
+remains between our linear lower bounds and upper bounds of order
+$m\log m$.
+
+\subsection{Context and strategy}
+
+Binary encodings of clique and Ramsey principles have been
+extensively studied~\cite{LPRT,DEGJRlong}. In the unary encoding,
+Beyersdorff, Galesi, and Lauria~\cite[Section~5.2]{BGL} investigated
+complete multipartite instances, and Atserias et
+al.~\cite[Proposition~3.3]{AB} constructed regular resolution
+refutations of length at most $2^k k^2N^2$ for every
+$(k-1)$-colorable graph. Under the binary encoding, however, each
+positive unary literal expands into a conjunction of bit literals,
+obstructing a direct clause-by-clause translation of that upper
+bound. Moreover, whereas in the standard bit pigeonhole principle
+every hole has a unique name---so applying a common permutation to
+the names preserves all equality constraints---in our setting each
+color class comprises many names, and reshaping the partition of the
+Boolean cube into color classes can drastically change refutation
+complexity. A different notion of small support arises in
+symmetry-augmented proof systems, where individual proof steps may
+permute a bounded number of propositional variables~\cite{Gaevoy}.
+
+The random Ramsey formulas of~\cite{Ramsey} include a selector bit
+and both clique and independent-set branches. With high probability
+the lower bounds there hold simultaneously for every common
+labeling. Our fixed multipartite graph carries only the clique
+branch and admits both easy and hard labelings. We use the block
+descent and affine size bound of~\cite{Ramsey}, the latter drawing
+on Braun~\cite{Braun}, Pang~\cite{Pang}, and Alekseev et
+al.~\cite{AIR}, to quantify how a support-bounded vertex permutation
+affects the \emph{minimum} refutation cost.
+
+\paragraph{Proof strategy.}
+Our regular-tree upper bounds in Section~\ref{sec:trees} track an
+overfull nominal prefix and branch along a trie to isolate
+exceptional names. To prove the matching lower bound even at small
+budgets, we swap unit vectors into distinct colors: restricted to
+those names, every bit query merely tests whether a position equals
+one specific name, reducing the task to the unary pigeonhole search
+problem. Parities evade this obstruction because a single parity
+query can test membership in an arbitrary subset of the unit vectors.
+
+For polynomial calculus and the affine systems, our lower bounds rely
+on two distinct restrictions. At large budgets, we embed the same
+coloring on a common subcube at every position so that every
+low-degree function is uniquely determined on the entire subcube by
+its values on any single color class; Sections~\ref{sec:transfer}
+and~\ref{sec:colors} combine this interpolation property with block
+descent to establish both degree and affine-size lower bounds. At
+smaller budgets, we reserve a dedicated address field for each
+position within the vertex name and restrict each position to sixteen
+local choices, encoding a binary-lifted pigeonhole principle over a
+sparse boundary-expanding graph (Sections~\ref{sec:board}
+and~\ref{sec:sparse}). Both lower bounds invoke the affine size bound
+strictly on the \emph{free} bits of the restriction.
+
+Finally, our small-budget upper bounds allocate extra slots only to
+names that actually change color. In resolution over parities, parity
+queries split weighted label sets efficiently, and line reuse allows
+derived name exclusions to be discharged across subproblems
+(Section~\ref{sec:parity}). In polynomial calculus, a recursive
+partition of the slots preserves enough monochromatic pairs of
+exceptions on both sides to realize capacity savings in each child;
+because child savings add whereas only the larger child cost
+propagates to the parent degree bound, we obtain the quadratic
+dependence on $s$ in $Q$ (Sections~\ref{sec:capacity}
+and~\ref{sec:recursion}).

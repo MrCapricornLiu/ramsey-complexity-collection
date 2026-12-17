@@ -1,0 +1,154 @@
+\section{A static optimum}\label{sec:price}
+
+Fix the set of inputs appearing as initial lines in a strict proof.
+The linear rank of these inputs already lower-bounds the product
+cost, and the excess cost is governed by the minimum number of
+linear combinations of the inputs required to refute every
+assignment.
+
+We call a subfamily $B\subseteq\cA$ a \emph{cover} if the supports
+of its elements cover $\Omega$, and for any cover we define
+\[
+ I_B=\Span_{\B} B,\quad r_B=\dim I_B,\quad
+ d_B=\min\left\{|T|:T\subseteq I_B,\
+                   \bigcup_{h\in T}\supp(h)=\Omega\right\}.
+\]
+Since every basis of $I_B$ is itself a cover, we have
+$1\le d_B\le r_B$. Equivalently, form the binary matrix whose rows
+are a basis of this span and whose columns are indexed by the
+points of $\Omega$; the covering property means precisely that
+every column is nonzero. Selecting $d$ linear combinations of the
+rows corresponds to applying a linear map into $\B^d$ to the
+columns, and these combinations cover the cube if and only if the
+kernel of the map avoids every column. Consequently, $d_B$ is also
+the minimum codimension of a subspace avoiding all columns,
+yielding the critical-exponent interpretation.
+
+\begin{theorem}\label{thm:price}
+Suppose that $\cA$ contains a cover. For every factor bound
+$a$, every strict proof has cost
+\[
+                  S\ge\min_{B\ \mathrm{a\ cover}}
+                         (r_B+\floor{d_B/2}).
+\]
+If every input has degree at most $a$, the lower bound is attained.
+\end{theorem}
+\begin{proof}
+Let $B$ be the set of initial functions used by the proof; by
+soundness, it forms a cover. Starting from the subspace $I_B$, scan
+the derived lines in topological order and retain each line that
+strictly enlarges the current linear span, adjoining it to the
+span. Writing $D_1,\ldots,D_t$ for the retained lines, we observe
+that the span of all charged products contains every proof line,
+and hence $r_B+t\le S$.
+
+We next extract at most two tests in the input span per retained
+line, together with one test for the final contradiction. For each
+$D_j$, both of its premises already lie in the preceding span and
+may therefore be written as elements of $I_B$ plus linear
+combinations of $D_1,\ldots,D_{j-1}$; record these two components
+in $I_B$. Likewise, expand the goal $1$ in the final span and
+record its component in $I_B$. At any common zero of the recorded
+functions, induction along the topological order yields $D_j=0$ for
+every $j$, since both premises of each retained line vanish there
+and force its consequence to vanish as well; substituting into the
+expansion of $1$ then yields a contradiction. This establishes the
+extraction bound
+\begin{equation}\label{eq:extraction}
+          d_B\le 2t+1,\qquad t\le S-r_B .
+\end{equation}
+The claimed lower bound follows immediately, including in the
+degenerate case $t=0$.
+
+Conversely, suppose every input has degree at most the factor
+bound; we process a minimal covering list of tests two at a time at
+the cost of one additional product per pair. Choose a basis of the
+input span from $B$ and enter its $r_B$ elements as strict initial
+lines, each displayed as a single product. Any function in $I_B$
+can then be derived by repeated binary additions using only these
+basis products. Select a covering family of $d_B$ tests from this
+span, set $t=\floor{d_B/2}$, and prepend the zero function if
+needed so that the list becomes $h_0,\ldots,h_{2t}$. If $t=0$, then
+$h_0=1$ and the refutation is already complete; otherwise define
+\[
+              Q_j=\prod_{i=0}^{2j}(1+h_i) \quad (0\le j\le t).
+\]
+Each factor has degree at most the allowed bound, and $Q_j$ is the
+indicator of the event that the first $2j+1$ tests all vanish; in
+particular, $Q_0=1+h_0$ and $Q_t=0$. For each $1\le j\le t$, we
+derive $Q_{j-1}+Q_j$ in a single step from the premises
+$h_{2j-1},h_{2j}$, because both products agree whenever these two
+tests vanish. Summing these telescoping differences together with
+$h_0$ derives the goal $1$. Because the final product vanishes
+identically, every difference and partial sum in this derivation
+can be displayed using only the basis products together with at
+most $t$ further products, namely
+\[
+                      1,\ Q_1,\ldots,Q_{t-1}.
+\]
+In particular, $Q_0$ incurs no separate charge, as it expands into
+the constant one and the basis products for the first test.
+Carrying out this construction for every cover $B$ establishes
+attainment.
+\end{proof}
+
+Note that this upper-bound construction requires only that each
+basis element admit a one-product representation and that the tests
+entering $Q_1,\ldots,Q_{t-1}$ have degree at most $a$. In
+particular, an exceptional test of higher degree may be placed at
+the end, since the identically zero final product $Q_t$ never needs
+to be displayed. The same pointwise product identity appears with
+random linear combinations in algorithms for solving polynomial
+systems over $\F_2$~\cite[Sections~3.1--3.2]{BKW}
+and~\cite[Section~2.3]{Dinur}, whereas our proof-complexity setting
+requires simultaneous coverage of the entire cube together with a
+two-premise implementation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+By soundness, the supports of the initial lines in any proof cover
+the cube. Choosing a basis for their linear span from among these
+initial lines yields a subset whose supports still cover and each
+of which lies inside the support of a single input; hence, even
+with weakening, this basis has size at least $u$. Since its span
+is contained in the span of the charged products, we obtain
+$W_a\ge u$. Moreover, restricting attention to the sub-DAG reaching
+the goal shows by connectivity that at least $u-1$ noninitial lines
+are required, as every derived line has at most two incoming edges.
+
+For the matching weakened upper bound, order a minimum cover as
+$p_1,\ldots,p_u$ and take the weakened initial lines
+$p_i\prod_{j<i}(1+p_j)$. Because the factor-degree bound covers all
+input degrees, each of these lines is a single valid product
+supported on its corresponding input, and together they partition
+the cube according to the first violated input. Summing them by
+binary addition derives $1$ in $u-1$ additional lines without
+introducing any new products.
+
+For strict inputs, let $B$ be the same minimum cover. Because any
+basis extracted from $B$ is again a cover, minimality forces
+$r_B=u$. At each fixed point of the cube, a uniformly random
+element of $I_B$ evaluates to one with probability $1/2$. On any
+nonempty residual set, the expected number of covered points is
+therefore half its size; since the zero function covers no points,
+some element of the span covers strictly more than half of the
+residual set. Starting from $2^M$ points, greedily choosing such
+tests shows that at most $\max(1,M)$ tests suffice: for $M>0$, the
+strict inequality leaves fewer than $2^{M-1}$ uncovered points
+after the first step and, by iteration, fewer than one point after
+$M$ steps. Applying Theorem~\ref{thm:price} yields the strict upper
+bound.
+
+To verify sharpness, fix $M\ge1$ and consider the clause
+$x_1\vee\cdots\vee x_M$ together with the unit clauses $\neg x_i$,
+whose falsity indicators are the origin indicator $P$ and the
+coordinate functions. The origin and the standard basis vectors
+show that every input is indispensable, so the full family is the
+unique cover. Away from the origin, every test in the input span
+coincides with a linear form; since fewer than $M$ linear forms
+share a nonzero kernel vector, we must have $d_B\ge M$. On the
+other hand, the tests $x_1,\ldots,x_{M-1},x_M+P$ cover the entire
+cube, and only the last of them can have degree exceeding one. As
+$P$ is itself a single product of affine factors, placing that last
+test at the end of the construction shows that the strict optimum
+is $u+\floor{M/2}$ even at $a=1$.
+\end{proof}

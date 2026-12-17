@@ -1,0 +1,49 @@
+cliqueNext inputs 95 source.sha256 dcbb8723b8c4bc9f133ae5be939ecedacd6dc68a3a00c5b9db879fc3d9b89a4b
+Exact type checks passed for 22 theorem-goal pairs.
+Audited 91 local modules, 1084 distinct declarations, 1091 module entries.
+Closed named targets use 798 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 71 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 38), ('def', 232), ('ind', 12), ('rec', 12), ('thm', 790)]
+Thu Dec 17 03:46:19 UTC 2026
+Exporting all 1084 distinct local names and dependencies.
+Exit 0. Seconds 60.98. Max RSS 6828924 KiB.
+6eee632606ffc8fb80145123d686475cbec14fe3fe0b65caaa525ad8ee491ee3  <B>/complete.ndjson
+  5667353 301478631 <B>/complete.ndjson
+6eee632606ffc8fb80145123d686475cbec14fe3fe0b65caaa525ad8ee491ee3 5667353 rows, 40948 declared names.
+No partial or unsafe definition in the export.
+Present: all 1084 requested, 1084 local names of 1084.
+Local kinds: [('ctor', 38), ('def', 232), ('ind', 12), ('rec', 12), ('thm', 790)]
+Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Rejected dropped theorem, different kind and added axiom.
+Exit 0. Seconds 34.96. Max RSS 6637960 KiB.
+18859985f77e453463feaa643ba0856ccc788993f00bd1c3c95d22451d37013c  <B>/negative.ndjson
+error: Challenge and solution theorem statement do not match: 'Ramsey.Unary.half'
+Command exited with non-zero status 1
+Exit 1. Seconds 30.79. Max RSS 553092 KiB.
+The comparator rejected the extra hypothesis.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl retractionKerCotangentToTensorEquivSection._proof_20: lean4lean took 1016
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 4045
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 3245
+[anonymous]:thmDecl _private.Mathlib.RingTheory.AdicCompletion.AsTensorProduct.0.AdicCompletion.piEquivOfFintype_comp_ofTensorProduct_eq: lean4lean took 1596
+[anonymous]:thmDecl _private.Mathlib.RingTheory.AdicCompletion.AsTensorProduct.0.AdicCompletion.ofTensorProduct_eq: lean4lean took 1172
+[anonymous]:thmDecl AdicCompletion.ofTensorProduct_comp_ofTensorProductInvOfPiFintype: lean4lean took 1284
+checked 39184 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 39187 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 39187 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice
+Exit 0. Seconds 1048.51. Max RSS 552828 KiB.
+Thu Dec 17 04:06:10 UTC 2026
+Completed all without modifying the sources.

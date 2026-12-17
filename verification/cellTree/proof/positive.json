@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Ramsey",
+  "solution_module": "Ramsey",
+  "theorem_names": [
+    "Ramsey.CellTree.result",
+    "Ramsey.CellTree.finite_result",
+    "Ramsey.CellBasis.result",
+    "Ramsey.CellRate.result"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

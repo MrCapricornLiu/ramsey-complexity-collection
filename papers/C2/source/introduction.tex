@@ -1,0 +1,264 @@
+\section{Introduction}\label{sec:intro}
+
+A $k$-clique can be listed in $k!$ orders. Does this symmetry
+account for the high cost of proving that a random graph contains
+no such clique? Two standard encodings break the symmetry. One
+requires the proposed vertices to appear in strictly increasing
+order~\cite[Eq.~(7.8)]{BN}. The other assigns each position its own
+block of vertices, disjoint from all other blocks~\cite{BGL,AB,DPR}.
+
+We prove size lower bounds for polynomial calculus~\cite{CEI} in both
+settings. For the ordered equations, our lower bound holds
+simultaneously over all vertex orders, even when the order is chosen
+adaptively after observing the graph. For the block equations, we
+prove a more general result allowing each position an arbitrary list
+of vertices that may overlap across positions, provided the lists are
+fixed before the graph is sampled. Moreover, in both settings we count
+each partial clique of a single fixed size at most once---regardless
+of how often the refutation reuses it or which positions name its
+vertices---and inspect only those lines that the proof multiplies by a
+variable.
+
+A classical reduction illustrates why removing symmetry complicates
+lower-bound arguments. In the unordered full-list system, restricting
+every position to a single clique of fewer than $k$ vertices yields
+the functional pigeonhole principle~\cite[Theorem~1 and
+Remark~1]{PangClique}. Disjoint blocks immediately rule out this
+restriction, whereas in the ordered system the same restriction admits
+a short refutation that propagates the minimum possible vertex rank
+from one position to the next. We instead use common neighbors to treat both encodings
+in a single argument.
+
+\subsection{The system and the quantity counted}
+
+Let $G=(V,E)$ be a simple graph on $|V|=n\ge1$ vertices, and write
+$u\sim v$ for adjacency (so $v\not\sim v$). Assign to each position
+$i\in[k]=\{1,\ldots,k\}$ a list $A_i\subseteq V$. A partial choice on
+a subset of positions is \emph{legal} if it selects a vertex from the
+corresponding list at each chosen position and the vertices selected
+at distinct positions are pairwise adjacent. Over a field $\F$, the
+unary clique equations require the vanishing of the polynomials
+\begin{align}
+ X_{iv}^2-X_{iv},\qquad
+ \sum_{v\in V}X_{iv}-1,\qquad
+ X_{iv}\quad &(v\notin A_i),\label{eq:row}\\
+ X_{iu}X_{iv}\quad &(u\ne v),\label{eq:function}\\
+ X_{iu}X_{jv}\quad &(i\ne j,\ u\not\sim v).\label{eq:edge}
+\end{align}
+Here the list condition in~\eqref{eq:row} applies only to the unit
+polynomials, so every row sum ranges over all vertices. For full lists
+$A_i=V$, we also permit the positive row-clause polynomial
+$\prod_{v\in V}(1-X_{iv})$ at each position. To form the
+\emph{ordered} system, we fix a linear order on $V$, take full lists,
+and adjoin the ordering axioms
+\begin{equation}\label{eq:order}
+ X_{iu}X_{jv}\qquad(i<j,\ v\le u).
+\end{equation}
+In the ordered system, legality additionally requires strict increase
+along the chosen positions; in either system, full legal choices
+correspond bijectively to solutions over every field.
+
+A polynomial calculus refutation is a sequence of formal polynomials
+ending in $1$, equipped with a specified derivation rule and
+predecessor indices for each line: every line is an input axiom, a
+linear combination of two earlier lines, or the product of an earlier
+line with a single variable, and lines may be reused freely. In a
+multiplication step $P\mapsto X_{iv}P$, we call $P$ the
+\emph{operand}. Formal polynomials are maintained in expanded form
+with like terms collected and variable powers kept unreduced. The
+\emph{degree} of a refutation is the maximum total degree of its
+lines, and its \emph{size} is the sum of the numbers of nonzero terms
+across all lines, including the used input axioms.
+
+A monomial is \emph{legal} if the variables occurring with positive
+exponent specify a legal choice on the positions they mention; in
+particular, $X_{iu}^3X_{jv}$ with $i\ne j$ can be legal, whereas
+$X_{iu}X_{iv}$ with $u\ne v$ cannot. For an integer $q\ge2$, define
+\[
+ \cC_q=\{U\subseteq V:\ |U|=q,\ \text{some legal monomial of an
+ operand names exactly the vertices in }U\}.
+\]
+We call the elements of $\cC_q$ \emph{charged sets}. For instance,
+when $k\ge3$ and $u\sim v$, if both monomials are legal, the
+appearances of $X_{1u}X_{2v}$ and $X_{1u}^3X_{3v}$ in operands
+contribute only the single set $\{u,v\}$ to $\cC_2$. Although the
+collection of operands depends on the specified derivation structure,
+our lower bounds hold for every valid choice of rules and
+predecessors.
+
+Because each charged set requires a distinct monomial, $|\cC_q|$ is
+bounded above by the number of distinct monomials appearing anywhere
+in the refutation, and hence by its size. Moreover, whenever $\cC_q$
+is nonempty, the refutation has degree at least $q+1$, since formal
+multiplication by a variable maps distinct monomials to distinct
+monomials and therefore cannot cancel a charged term.
+
+\subsection{Results}
+
+Write $G(n,p)$ for the Erd\H{o}s--R\'enyi random graph distribution in
+which every unordered pair of distinct vertices is an edge
+independently with probability $p$; all logarithms are natural unless
+a base is indicated. To state our main bounds in a common
+parametrization, for $\alpha>2$ and $b,c,d>0$ we set
+\begin{equation}\label{eq:params}
+ q=\floor{\frac{dk}{2\alpha}}+1,\qquad
+ s(x)=\tfrac12 x^{bdk/(2\alpha)},\qquad
+ k_0=\ceil{\max\left\{\frac{2\alpha}{d},\frac{\alpha+2}{\alpha-2}\right\}}.
+\end{equation}
+
+\begin{theorem}[All vertex orders]\label{thm:order}
+Fix the parameters in~\eqref{eq:params} with $b+2c+d<1$.
+For all sufficiently large $n$ and $k_0\le k\le n^c$, let
+$G\sim G(n,n^{-\alpha/k})$. With probability at least $1-2/n$,
+$G$ has no $k$-clique and
+\[
+                         |\cC_q|\ge s(n)
+\]
+for every vertex order, every field, and every ordered refutation.
+Moreover, for each fixed $\varepsilon$ with $2c+d<\varepsilon\le1$ and
+all sufficiently large $n$ (depending also on $\varepsilon$), the same
+probability bound holds with the refutation lower bound required
+simultaneously for \emph{every} graph obtained by deleting at most
+$n^{2-\varepsilon}$ edges of $G$ and adding arbitrary edges, with the
+vertex order chosen after the edits.
+\end{theorem}
+
+On the event of the theorem, the unedited graph $G$ is clique-free at
+the stated size; adversarial edits may create a $k$-clique, in which
+case the edited system has a solution in every order and the
+refutation lower bound holds vacuously. For any fixed $0<\xi<1/2$, one
+may take $c=1/2-\xi$ in the first assertion by choosing $b,d$
+sufficiently small.
+
+\begin{theorem}[Fixed lists]\label{thm:lists}
+Fix the parameters in~\eqref{eq:params} with $b+c+d<1$.
+For all sufficiently large $a$, let $k_0\le k\le a^c$ and $n\ge a$.
+Fix any $k$ lists of size $a$ in $V$ before sampling the graph.
+For $G\sim G(n,a^{-\alpha/k})$, with probability at least $1-2/a$
+there is no legal full choice, and every refutation over every
+field satisfies $|\cC_q|\ge s(a)$.
+\end{theorem}
+
+This probability bound applies to each fixed family of lists and
+yields $a^{\Omega(k)}$ up to $k=a^{1-\xi}$ for every fixed $0<\xi<1$.
+In particular, for the disjoint-block encoding with $n=ka$, one may
+drop all variables outside the blocks and retain only the random edges
+between distinct blocks, since any refutation using the shortened
+block row sums embeds directly into the ambient system by deriving
+those sums from~\eqref{eq:row} via linear combinations. Because
+disjointness forces $ka\le n$, the condition $k\le a^c$ translates
+here to $k\le n^{c/(1+c)}$. At the opposite extreme, setting every
+list equal to $V$ recovers the unordered full-list bound up to
+$k=n^{1-\xi}$.
+
+At edge density $1/2$, we can evaluate the exponents explicitly; for
+the unordered equations, counting pairs of overlapping cliques yields
+the sharp leading exponent at a single level.
+
+\begin{theorem}[Half density]\label{thm:half}
+Let $m$ tend to infinity through positive integers, and set
+$n=2^m$, $k=3m$ and $G\sim G(n,1/2)$.
+Fix $0<\varepsilon\le1$. With probability tending to one, $G$
+has no $k$-clique. For each of the following choices of a fixed
+$\gamma$, with high probability the bound $|\cC_q|\ge n^{\gamma k}$
+holds simultaneously on all graphs with at most $n^{2-\varepsilon}$
+edge deletions and arbitrary additions, over all fields.
+\begin{enumerate}
+\item For ordered refutations in every order take
+$0<\gamma<\lambda(1-\lambda)/6$, where $\lambda=\min(\varepsilon,1/2)$.
+For each such $\gamma$ there is a $d\in(0,\lambda)$ with
+$d(1-d)>6\gamma$ for which the bound holds at $q=\lfloor dk/6\rfloor+1$.
+\item For unordered full lists take $0<\gamma<4/27$ and
+$q=2\lfloor m/3\rfloor$. This bound also holds for the vertex
+equations of Proposition~\ref{prop:column} whenever a refutation
+exists.
+\end{enumerate}
+\end{theorem}
+
+In particular, on the unedited graph we may take any $\gamma<1/24$
+with $\gamma>0$, even in the ordered system. For comparison, a direct
+branching search refutes both full-list position systems in degree at
+most $k$ and size $n^{O(k)}$ whenever the graph contains no $k$-clique
+(Proposition~\ref{prop:upper}). At the stated unordered level, the
+exponent $4/27$ is optimal to leading order for the count of charged
+sets. Section~\ref{sec:overlap} also explains why, on the same typical
+graphs, the vertex equations become satisfiable in small positive
+characteristic.
+
+\subsection{Proof idea and context}
+
+\paragraph{From neighborhoods to cancellation.}
+Our first step is purely deterministic: if every list contains a
+common neighbor of every set of at most $2q-2$ vertices---including
+sets that contain nonedges---then every refutation of the unordered
+list equations must charge at least one $q$-set. Related
+common-neighborhood conditions appear in the regular resolution lower
+bound of Atserias et al.~\cite[Definitions~5.1--5.3]{AB}, combined
+there with control of exceptional sets, and in the tree-like
+resolution lower bound of Beyersdorff, Galesi, and
+Lauria~\cite[Theorem~10]{BGL}.
+
+Our proof connects common neighborhoods directly to linear relations
+on partial choices. When eliminating a single position, the witnesses
+available for different partial choices may conflict; we reconcile
+these discrepancies on intersections of their neighborhoods via
+alternating deletion. Conceptually, this resembles the use of vertex
+stars in the topology of clique complexes~\cite{Meshulam,Kahle} and
+the extension of prescribed matching moments on the complete board
+over $\mathbb F_2$~\cite[Theorem~4.2]{Braun}, but our setting requires
+an elimination statement accommodating distinct lists, missing edges,
+and arbitrary coefficient fields. We use the elimination lemma to give
+a self-contained cancellation argument adapted
+from~\cite[Lemmas~3.2 and~3.3]{Ramsey} to position-wise constant
+functions. The threshold $2q-2$ is sharp for both steps
+(Proposition~\ref{prop:sharp}).
+
+\paragraph{From one charged set to many.}
+To amplify one charged set to many, we sample a random vertex subset
+by retaining each vertex independently and applying the same
+restriction uniformly across all positions. Choosing the retention
+probability so that the lists still supply all required witnesses with
+high probability while any fixed $q$-set survives with tiny
+probability forces the original refutation to charge many sets, since
+some charged set must survive whenever all witness tests succeed. This
+restriction-based counting argument is related
+to~\cite[Theorem~4.9]{ALN}.
+
+\paragraph{Choosing the order after seeing the graph.}
+Handling graph-dependent vertex orders requires an additional
+combinatorial step. Once the order may depend on the sampled graph, an
+interval can be chosen to miss the entire neighborhood of a given
+vertex. We show that many pairwise disjoint test failures within a
+single interval are unlikely, allowing us to delete a small set of
+vertices so that sufficiently many intervals work simultaneously.
+
+\paragraph{Full lists.}
+In the unordered full-list setting, restricting every position to a
+single clique does succeed, and the functional pigeonhole degree
+bounds of Razborov and of Impagliazzo, Pudl\'ak, and
+Sgall~\cite{Raz,IPS} directly yield the required obstruction.
+Section~\ref{sec:overlap} details this reduction, refines it
+quantitatively by counting overlaps, and exhibits the short ordered
+refutation on the same restriction.
+
+\paragraph{Related proof systems.}
+Size lower bounds for polynomial calculus on random clique formulas
+were highlighted as an open problem in~\cite{AB,Talk}. Here we analyze
+dynamic proofs in the original unary variables with unrestricted line
+reuse. De Rezende, Potechin, and Risse~\cite{DPR} prove a
+lower bound on total coefficient cost for static Sherali--Adams
+refutations of the block equations, and direct monomial arguments also
+apply to static Nullstellensatz certificates over the reals
+(see~\cite[Section~1]{DPR}). The tree-like semantic lower bounds
+of~\cite{DEGR} constrain both line reuse and the class of permitted
+lines, while the binary encoding in~\cite{DEGJR,Ramsey} operates on
+bits of vertex names, where a degree bound does not by itself control
+the number of vertex sets charged in a unary refutation.
+
+Because the row sums in~\eqref{eq:row} are short and linear, our lower
+bounds hold even if the refutation never expands a positive clause. If
+a separate variable is introduced to represent $1-X_{iv}$, however, a
+product of such variables can survive deleting all vertices it names;
+this is precisely where our proof breaks down for polynomial calculus
+with resolution (PCR). For general formulas, adjoining such twin
+variables can change proof size exponentially~\cite{Power}.

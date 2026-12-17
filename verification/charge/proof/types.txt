@@ -1,0 +1,10 @@
+Ramsey.Excess.result	Ramsey.Excess.Goal	Ramsey.Excess.Result	Ramsey.Excess.Goal
+Ramsey.Excess.pattern	Ramsey.Excess.PatternGoal	Ramsey.Excess.Result	Ramsey.Excess.PatternGoal
+Ramsey.Guards.guard	Ramsey.Guards.GuardGoal	Ramsey.Guards.Guard	Ramsey.Guards.Goal
+Ramsey.Guards.many	Ramsey.Guards.ManyGoal	Ramsey.Guards.Result	Ramsey.Guards.Goal
+Ramsey.Signed.tests	Ramsey.Signed.TestsGoal	Ramsey.Signed.Result	Ramsey.Signed.Goal
+Ramsey.Signed.sharp	Ramsey.Signed.SharpGoal	Ramsey.Signed.Result	Ramsey.Signed.Goal
+Ramsey.Signed.exact_dimension	Ramsey.Signed.ExactGoal	Ramsey.Signed.ExactResult	Ramsey.Signed.MatchGoal
+Ramsey.Matching.result	Ramsey.Signed.MatchGoal	Ramsey.Matching.Result	Ramsey.Signed.MatchGoal
+Checked 8 theorem types against named closed propositions.
+Rejected 8 added premises and 8 changed targets.

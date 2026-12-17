@@ -1,0 +1,127 @@
+Too many witnesses could expose more pairs inside $S$ than the
+completion lemma permits. We next show that, conditional on any
+regular assignment of labels to $S$, this event requires a long
+sequence of unlikely extensions outside $S$.
+
+\begin{lemma}[Few exposed pairs]\label{lem:few}
+For a sufficiently large absolute constant $A$ and all sufficiently
+large $t$, fix the labels of any regular $t$-set $S$. Over the
+independent labels outside $S$, the probability that $S$ survives and
+contains more than $t^2/4$ exposed pairs is at most $2^{-12rt}$.
+\end{lemma}
+
+\begin{proof}
+For any pair $e\subset S$, the quantity $g(e)$ counts the number of
+layers in which its two rows coincide plus the number in which its
+two columns coincide. Within a single layer, at most $\binom{a+1}2$
+pairs share a row, because the total number of repetitions beyond
+one vertex per row class is at most $a$ and concentrating all
+repetitions in a single class maximizes the pair count. Applying
+the same bound to columns and summing over all layers yields
+\[
+             \sum_{e\in\binom S2} g(e)\le B_2\le D^2rt .
+\]
+Consequently, at most $8D^2rt/\delta=o(t^2)$ pairs satisfy
+$g(e)>\delta/8$; this bound is uniform because $\delta$ is
+proportional to $(r+1)\log^2 t/t$.
+
+\paragraph{Extracting a sequence of witnesses.}
+Suppose that the event in the lemma occurs. We build a sequence of
+witnesses iteratively, maintaining the set $X$ of vertices already
+used outside $S$ and the cumulative sum $s$ of the sizes of the
+witnesses chosen so far, starting with $X=\varnothing$ and $s=0$
+and stopping as soon as
+\[
+                 s\ge s_0=\ceil{6t/\log t}.
+\]
+Prior to termination we have $|X|\le s<s_0$. At each step, choose a
+subset $P\subseteq S$ maximizing
+\[
+              g(X\cup P)-g(X)-r|P|/8,
+\]
+breaking ties by a fixed rule. Comparing with the empty subset and
+using $g(X\cup S)\le g(S)+2r|X|$ gives
+$|P|\le16D\sqrt t+16|X|=o(t)$. Maximality also implies that for
+every $Y\subseteq S\bs P$ and every $J\subseteq X\cup P$,
+\begin{equation}\label{eq:definc}
+      g(J\cup Y)-g(J)
+      \le g(X\cup P\cup Y)-g(X\cup P)\le r|Y|/8 .
+\end{equation}
+Here the first inequality holds because the rank gained upon
+adjoining $Y$ can only decrease as the starting span grows.
+
+Since the pairs meeting $P$ together with those satisfying
+$g(e)>\delta/8$ account for only $o(t^2)$ pairs, and more than
+$t^2/4$ pairs are exposed, we can select an exposed pair
+$e\subseteq S\bs P$ with $g(e)\le\delta/8$. Pick a witness $Q$
+containing this pair and partition it as $Q=J\cup Y\cup F$, where
+$J\subseteq X\cup P$, $Y\subseteq S\bs P$, and $F$ lies outside
+$X\cup S$; thus $e\subseteq Y$ and $y=|Y|\ge2$. We adjoin $F$ to
+$X$, increase $s$ by $k=|Q|$, and repeat.
+
+\paragraph{Counting the sequences.}
+Because vertex survival and pair exposure may depend on labels
+outside the extracted sequence, we instead bound a larger class of
+histories that can be verified one step at a time. At each step,
+retain the selection rules for $X,P,J,Y,F,e$ (including the bound
+on $g(e)$), but require only
+\[
+ \begin{gathered}
+  2\le k=j+y+f\le K,\qquad
+  L(Q)>n^{k-2}B\,t^{20rk},\\
+  J=\varnothing\quad\text{or}\quad
+  L(J)\le n^{j-1}B^{1/4}t^{20rj}.
+ \end{gathered}
+\]
+Here $j=|J|$ and $f=|F|$. Every history constructed above satisfies
+the second line, since every subset of a witness survives. Because
+this enlarged family omits all global checks of survival or
+exposure, whether a given prefix qualifies depends solely on the
+labels on $S\cup X$.
+
+We claim that every qualifying extension satisfies
+\begin{equation}\label{eq:old}
+             L(J\cup Y)\le n^{j+y-2}B^{1/2}.
+\end{equation}
+Indeed, when $j\ge1$, combining~\eqref{eq:definc} with
+Lemma~\ref{lem:orbit} bounds the logarithm of the factor beyond
+$n^{j-1}B^{1/4}$ by
+\[
+         20rj\log t+hry/8+O(ryK)
+                \le (y-1)\log n .
+\]
+This inequality holds because $y\ge2$, $K\log t=o(t)$, and
+$\log n\ge0.99(r+1)t/2$. When $j=0$, we have
+$L(J)=\E W\le B^{1/4}$ provided $A$ is chosen sufficiently large:
+if $y\ge3$, then $hry/8+O(ryK)\le(y-2)\log n$ since $y-2\ge y/3$,
+while for $j=0$ and $y=2$ we have $Y=e$, incurring a logarithmic
+cost of at most $h\delta/8+O(r)\le\delta t/4$. This
+establishes~\eqref{eq:old}.
+
+For each fixed choice of vertex indices, integrate over the fresh
+labels on $F$. By~\eqref{eq:proj}, \eqref{eq:old}, and Markov's
+inequality, the conditional probability that $Q$ passes the witness
+test is at most
+\[
+              n^{-f}B^{-1/2}t^{-(20r-1)k}.
+\]
+Note that $f=0$ is impossible, as~\eqref{eq:old} already precludes
+the required lower bound on $L(Q)$. For a fixed $k$, there are at
+most $t^{5k}$ choices for the part sizes, the old vertices (drawn
+from at most $2t$ indices), and the marked pair (at most $k^2$
+possibilities), followed by at most $n^f$ choices for $F$.
+Consequently, conditional on its labels, the expected number of
+children of size $k$ of any fixed qualifying prefix is at most
+$t^{-12rk}$.
+
+Assign each prefix the weight $t^{4rs}$. The conditional expected
+total weight of its children is at most its own weight multiplied
+by $\sum_{k\ge2}t^{-8rk}<1$, and stopped histories are carried
+forward unchanged. Summing over all possible prefixes shows that
+the expected total weight never exceeds one, regardless of
+intersections among histories. By step $\ceil{s_0/2}$, every
+remaining history has stopped and carries weight at least
+$t^{4rs_0}\ge2^{24rt}$. Since the event in the lemma implies the
+existence of at least one such history, Markov's inequality yields
+the claimed probability bound.
+\end{proof}

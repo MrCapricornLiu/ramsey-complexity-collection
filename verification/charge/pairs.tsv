@@ -1,0 +1,8 @@
+Ramsey.Excess.result	Ramsey.Excess.Goal
+Ramsey.Excess.pattern	Ramsey.Excess.PatternGoal
+Ramsey.Guards.guard	Ramsey.Guards.GuardGoal
+Ramsey.Guards.many	Ramsey.Guards.ManyGoal
+Ramsey.Signed.tests	Ramsey.Signed.TestsGoal
+Ramsey.Signed.sharp	Ramsey.Signed.SharpGoal
+Ramsey.Signed.exact_dimension	Ramsey.Signed.ExactGoal
+Ramsey.Matching.result	Ramsey.Signed.MatchGoal

@@ -1,0 +1,98 @@
+\section{The effect of a redundant clause}\label{app:extra}
+
+Because the minimum in Theorem~\ref{thm:price} ranges over all
+covers, restricting attention to an inclusion-minimal unsatisfiable
+subformula can be strictly suboptimal even when that minimal
+subformula is unique. For the role of redundant clauses in other
+proof systems, see Heule, Kiesl, and Biere~\cite[Section 5]{HKB}
+and Bonacina et al.~\cite{BBKL}; here we compare two fixed sets of
+allowed inputs under the same two-premise semantic rule.
+
+\begin{proposition}\label{prop:extra}
+Let $B$ be an unsatisfiable CNF and $C'$ an additional clause.
+Suppose every unsatisfiable subformula of the augmented list
+contains all the original clauses.
+\begin{enumerate}
+\item If $C'$ is a unit clause, adding it cannot decrease the strict
+product cost at any factor degree.
+\item For each $n\ge6$ there are such $B,C'$ on $n+2$ bits with
+$C'$ binary, $|B|=u=2n+2+\binom n2$, and strict optima
+$u+\floor{n/2}$ before and $u+2$ after the addition, at every
+factor degree $a\ge2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+As before, we identify each clause with its falsity indicator. For
+every clause $B_i\in B$, deleting it from the enlarged formula
+leaves a satisfiable set of clauses, yielding an assignment that
+violates $B_i$ alone~\cite[Proposition 1]{BM}; we call such an
+assignment \emph{private} to $B_i$.
+
+\emph{A unit clause.} Suppose $C'$ asserts $z=b$. No clause $B_i$
+can contain this literal, since its private assignment satisfies
+$C'$. Flipping $z$ at that private assignment cannot introduce any
+new violation in $B$, so unsatisfiability forces $B_i$ to remain
+violated; hence it cannot contain the opposite polarity either.
+Setting $z=b$ therefore preserves all original inputs identically
+while reducing $C'$ to zero. Applying this restriction to any
+strict proof of the augmented formula and deleting all lines that
+vanish (repeating the surviving premise whenever only one premise
+remains, since two zero premises cannot derive a nonzero
+consequence) yields a strict proof of the original formula in which
+each old product restricts to at most one nonzero product with no
+increase in factor degree.
+
+\emph{A binary clause.} For the second claim, introduce Boolean
+variables $g,h$ and $x\in\cube n$, and let $e_i$ denote the
+standard basis vectors. Define the clauses via the violation events
+below, each fixing a subset of the variables; the first five rows
+form $B$.
+\[
+\begin{array}{c@{\quad}l@{\qquad}l}
+  &\text{violation event}&\text{private assignment }(g,h,x)\\ \hline
+ P_i & h=0,\ x_i=1 &(1,0,e_i)\\
+ D   & g=0,\ h=1 &(0,1,e_1)\\
+ T   & x=0 &(1,1,0)\\
+ R_i & g=h=1,\ x=e_i &(1,1,e_i)\\
+ E_{ij} & g=1,\ i<j\text{ are the first two ones of }x
+                       &(1,1,e_i+e_j)\\ \hline
+ C'  & g=h=0 &
+\end{array}
+\]
+In $E_{ij}$, only the prefix through coordinate $j$ is tested. The
+clauses of $B$ cover the cube: $T$ covers zero data, the $P_i$
+cover all nonzero data at $h=0$, and at $h=1$ the remaining
+assignments are covered by $D$, the $R_i$, and the $E_{ij}$. The
+displayed private assignments simultaneously verify the uniqueness
+hypothesis and establish $r_B=u$.
+
+On the slice $g=h=0$, $x\ne0$, the only surviving inputs from the
+original formula are $P_i=x_i$. Since fewer than $n$ linear forms
+share a nonzero kernel vector on this slice, we obtain $d_B\ge n$.
+Once $C'$ is adjoined, any cover having the same rank as $B$ still
+spans $I_B$ and obeys the same test lower bound, whereas any cover
+of strictly larger rank requires at least two tests: the sets of
+clauses violated at $(0,1,0),(0,1,e_1),(1,1,0)$ are
+$\{D,T\},\{D\},\{T\}$ respectively, so every function in the
+enlarged span sums to zero over these three points and cannot equal
+one on all of them. Theorem~\ref{thm:price} now gives both lower
+bounds.
+
+For the matching upper bounds, write
+$H=T+\sum_i R_i+\sum_{i<j} E_{ij}$, a sum of pairwise disjoint
+indicators. Without $C'$, take the $n$ tests given by the $P_i$,
+adding $H$ to the first and $D$ to the second. At $h=0$, the
+indicator $H$ covers zero data, vanishes on unit vectors, and can
+cancel at most one positive coordinate; at $h=1$, at least one of
+$D,H$ equals one, and they enter separate tests. With $C'$
+available, just two tests suffice: $H+C'$ and $\sum_i P_i+D+C'$.
+Indeed, at $g=h=0$ the first test handles nonzero data and the
+second handles zero data; at $(g,h)=(1,0)$ only unit vectors rely
+on the second test; at $(0,1)$ the second test always evaluates to
+one; and at $(1,1)$ the first test always evaluates to one. In both
+constructions every input is a product of literals, and only the
+test containing $H$ can have degree exceeding two; placing it last
+in the construction of Theorem~\ref{thm:price} attains the stated
+optima.
+\end{proof}

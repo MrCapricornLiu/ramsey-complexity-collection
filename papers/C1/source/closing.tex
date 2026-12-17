@@ -1,0 +1,19 @@
+\section{The remaining range of budgets}\label{sec:closing}
+
+How far past $L=k-c$ do the linear upper bounds persist?
+Our analysis allows $O(m/\sqrt{\log m})$ additional moves for
+polynomial calculus degree and $O(m/\log m)$ for the logarithms
+of both affine proof sizes. At $L=2k$ our lower bounds are linear
+in $m$ and the upper bounds are of order $m\log m$. When $L/c$
+tends to infinity but is $c^{o(1)}$, the lower bounds become
+superlinear, yet the ratio between the upper and lower estimates
+still tends to infinity.
+
+Our two lower-bound restrictions highlight the structural obstacle
+behind this gap. On the unit-vector restriction, individual bit
+queries can isolate only a single candidate value at a time, whereas
+a single parity can query any subset of candidates. Meanwhile, the
+sparse-graph restriction pays a factor of order $k$ in the support
+budget to assign disjoint address spaces to all positions; at
+$L=2k$, this leaves only a bounded number of names per address,
+restricting local block interpolation to constant degree.

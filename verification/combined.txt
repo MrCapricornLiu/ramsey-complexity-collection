@@ -1,0 +1,35 @@
+Combined Lean replay
+
+SHA-256 of the inspection files
+
+fe5bde656b3c08d0255e5cb06b369ffac9d5b4ac0377d1b04396cc28dd5f5b5b  formal/source.sha256
+8de307dadfcdf6502cf9b1ae8a367dfa9717d019b976188129dff95c4e73c226  pairs.tsv
+1df13fc7e2090ae4909bba8a70e13b82b278bc3deb9a143e7825b42a0f02ed13  types.txt
+6d548e918918fd7c9a6805cfc04aa59dd172ccbf9001cf40bde472005d6b48af  Audit.lean
+9847729c35a7297318aa8373162372f8534b376476c796298f4fe9d90478e3cd  axioms.txt
+e72e6407045a596b694182b52200c6b564b3f74e9ebd1e2c2732742ea72a4ddb  inventory.tsv
+b0d0ba9adb2421cc0f16b0b64ed00239fc4fe8ef684e0fac4462d07c62244cff  signatures.jsonl
+397bc3259d921e59efd4d64394b6e3724ac4d6da7e0d3ed222dce946afb8d14e  export-check.txt
+
+Checked 285 theorem types against named closed propositions.
+Rejected 285 added premises and 285 changed targets.
+Inspected 1858 named declarations across a development of 1268 modules.
+
+Explicit export in complete.ndjson
+
+2fcb5af315c97d38f2ba6ca0fb50842aa76e45313235b1963721fe01314a26ea 14098745 rows, 79786 declared names.
+No partial or unsafe definition in the export.
+Present: all 16427 requested, 16427 local names of 16427.
+Local kinds: [('ctor', 276), ('def', 3819), ('ind', 187), ('rec', 187), ('thm', 11958)]
+Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Rejected dropped theorem, different kind and added axiom.
+
+lake check --from-export complete.ndjson --paranoid
+
+Lean paranoid kernel accepts the solution
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche kernel accepts the solution
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice

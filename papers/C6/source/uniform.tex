@@ -1,0 +1,219 @@
+\section{Finding a grid after the row spaces are chosen}\label{sec:uniform}
+
+Fix positive integers $m,k,r$ satisfying
+\begin{equation}\label{eq:room}
+ r\ge16,\quad 4096r\le m,\quad k\le r^2,\quad k,m\le2^r.
+\end{equation}
+Set the parameters
+\begin{equation}\label{eq:parameters}
+ \begin{aligned}
+ X&=2^{256r}, & J_*&=2X, & D&=2^{248r}, & L&=2^{64r},\\
+ B&=2^{704r}, & T&=B^2, & R&=32r, & \ell&=kBJ_* .
+ \end{aligned}
+\end{equation}
+We instantiate the framework of Section~\ref{sec:detection} with label
+set $[X]$. For maps $P_i:[X]\to V$, the induced multipartite graph
+places an edge between $(i,x)$ and $(j,y)$, $i\ne j$, precisely when
+$P_i(x)P_j(y)\in E(G)$.
+
+\begin{theorem}[Uniform restriction]\label{thm:uniform}
+For $G\sim G(2^m,1/2)$, except with probability at most $2^{-m}$,
+the following assertion holds. For every collection of pairwise
+disjoint lists $S_i\subseteq V$ of size $\ell$, every field $F$
+and every collection $W_i\le F^V$ with $\dim W_i\le2^r$, there
+are maps $P_i:[X]\to S_i$ and a space $U\le F^{[X]}$ containing
+$1$ and all functions $f\circ P_i$ for $f\in W_i$, such that the
+induced graph is regular through $R$ for $U$.
+\end{theorem}
+
+The embedding maps $P_i$ may depend on both the field and the subspaces
+$W_i$. We first construct many independent trials in which any fixed
+choice of scalar data succeeds with high probability, and then count how
+many success--failure patterns all choices of fields and generators can
+realize.
+
+\subsection{Independent trials and a code of large distance}
+
+Fix and enumerate the disjoint vertex lists before exposing any edges,
+and partition each list into $kB$ chunks of size $J_*$. Trial $(u,v)$,
+indexed by $0\le u,v<B$, uses chunk $u+iv$ in row $0\le i<k$. Because
+the arithmetic is over the integers, any two distinct trials share a
+chunk in at most one row; since all chunks are pairwise disjoint, no
+cross-row pair of vertices is queried in more than one trial, making the
+cross-edge data independent across all $T$ trials.
+
+For each row, select $2^r$ generators of $W_i$, padding with zeros as
+needed. Within a trial, align the chunks using their fixed enumerations,
+stack the generator evaluations from all rows into a single matrix, and
+append the all-ones row. This yields a matrix with $I=k2^r+1$ rows and
+$J_*$ columns, from which we will select a common set of $X$ column
+indices across all rows.
+
+\begin{lemma}[Column selection]\label{lem:prune}
+Let $D$ be a positive integer.
+If an $I$-by-$2X$ matrix satisfies $(I+1)ID\le X$, there are
+$X$ columns on which its row span has minimum nonzero weight
+at least $D$.
+\end{lemma}
+\begin{proof}
+Among all column subsets $C$ satisfying $|C|\ge X+\rk(C)ID$---a nonempty
+collection, as the full column set is feasible---choose one of minimum
+rank. Removing at most $ID$ columns from $C$ cannot decrease the rank,
+since a subset of strictly smaller rank would still be feasible. Let $E$
+denote the span of the columns in $C$ (which may be strictly smaller
+than the full column space of the matrix). Iteratively extract a basis
+of $E$ from $C$ and delete it until $D$ pairwise disjoint bases have
+been collected; at each stage fewer than $ID$ columns have been removed,
+so the remaining columns still span $E$. Extend the union of these bases
+to a set of size $X$ inside $C$. Any linear combination of rows that is
+nonzero somewhere on the selected columns defines a functional that is
+nonzero on their span, and hence must be nonzero on at least one column
+of each basis.
+\end{proof}
+
+In our parameter range $I+1\le 2^{2r+1}$, so $(I+1)ID\le X$ and
+$I\le L$. For fixed scalar data, we choose the columns guaranteed by
+Lemma~\ref{lem:prune} before examining any edges and take $U$ to be the
+restricted row span. The induced graph on the selected labels has
+independent fair cross-edges; with $A=X^k$, the failure bound
+\eqref{eq:error} is at most $1/4$, since
+\[
+ D\gamma\ge2^{56r},\qquad
+ \log\bigl(4^k k(2D3^R A)^R\bigr)
+ \le 3k+32r(1+312r+256rk)\le2^{20}r^4 .
+\]
+Combining these estimates with $(1-\gamma)^D\le\exp(-D\gamma)$ and
+$r\ge16$ yields the claimed bound.
+
+Call a trial successful if \emph{some} injection
+$[X]\hookrightarrow[J_*]$ yields regularity for the resulting row span.
+We have just shown that every fixed field and scalar tuple succeeds with
+probability at least $3/4$. Minimum distance enters solely into this
+fixed-choice probability bound, whereas the success event itself depends
+purely on matrix ranks---enabling us to count all realizable success
+patterns even when the field and generators are chosen adaptively after
+the trials.
+
+\subsection{Counting all-field rank patterns}
+
+\begin{lemma}\label{lem:ranks}
+Consider $u$ matrices, each with $A$ rows and finitely many columns,
+with entries among $0,1$ and $v$ shared indeterminates. Over
+all fields and all specializations, let $P$ be the number of distinct
+vectors of their ranks. For $u,A\ge1$ put $H=(A!)^u$. Then
+\[
+   2^P\le(1+2PH)^{(uA+1)^v},\qquad
+   \ceil{\log P}\le2(2+a+b),
+\]
+where $a=v\ceil{\log(uA+1)}$ and
+$b=\ceil{\log\max(1,\ceil{\log H})}$.
+\end{lemma}
+\begin{proof}
+We adapt the subset-sum argument of~\cite[Theorem~2.1]{Nelson}. Order
+the realized rank vectors by nondecreasing sum of ranks, breaking ties
+arbitrarily, and fix one witness (consisting of a field and parameter
+specialization) for each vector. At each witness, choose a nonvanishing
+maximal minor from each matrix---taking the empty minor $1$ when the
+rank is zero---and form their product. By determinant expansion, this
+product is an integer polynomial of degree at most $uA$ whose
+coefficient $1$-norm is at most $H$. By construction, it evaluates to a
+nonzero element at its own witness, whereas the polynomial associated
+with any later vector vanishes there because that vector has strictly
+larger rank in at least one matrix.
+
+Consequently, any two distinct subset sums of these polynomials differ
+at the earliest witness where their index sets disagree; this relies
+only on a leading discrepancy coefficient of $1$ or $-1$ in the witness
+field and therefore holds in characteristic two as well. The subset sums
+thus produce $2^P$ distinct integer coefficient arrays, each having at
+most $(uA+1)^v$ entries in $[-PH,PH]$, which establishes the first
+bound.
+
+Setting $p=\ceil{\log P}$ and taking base-two logarithms gives
+\[
+  P\le 2^a(p+2^b+2)\le 2^{a+b}(p+3)
+           \le2^{a+b+\floor{p/2}+2}.
+\]
+Here the last inequality follows by induction in steps of two starting
+from $p=0,1$, and taking the ceiling of the logarithm yields the second
+bound.
+\end{proof}
+
+To determine which matrices encode the regularity tests, write
+$d(S,J)=\dim\cM(S,J)$ for arbitrary subsets $S,J\subseteq[k]$. Because
+the two mixed spaces in \eqref{eq:detect} are nested, the dimension
+formula expresses the inclusion as the equivalent rank identity
+\begin{align*}
+ d(S,J\cup\{i\})-d(S,J)
+   = d(S\bs\{i\},J\cup\{i\})-d(S\bs\{i\},J).
+\end{align*}
+We represent $d(S,J)$ as the rank of a matrix with $A=X^k$ rows indexed
+by all full assignments: include a standard unit column for every
+assignment illegal on $S$, and for each $j\in J$, every choice of the
+remaining coordinates, and every generator of $U$, include the column
+placing that generator on the resulting fiber and zero elsewhere. As the
+fiber and generator vary, these columns span $L_j$, while coordinates
+outside $S$ remain free throughout the rank calculation.
+
+The shared scalar parameters are the evaluations of the original
+generators on their respective vertex lists, so labels recurring across
+different trials use the very same indeterminates. Given any two fixed
+samples of the $T$ trials, collect all matrices constructed above across
+both samples, all trials, every injection, and all pairs $S,J$. The
+counts of parameters and matrices satisfy
+\[
+          v=k\ell 2^r\le2^{1026r},\qquad
+          u=2T(J_*)_X4^k,\qquad
+          (J_*)_X=\frac{J_*!}{(J_*-X)!}.
+\]
+Indeed, $k\ell=k^2 B J_*\le2^{1024r}$. Every matrix entry has the form
+required by Lemma~\ref{lem:ranks}, and the full rank vector determines
+the success bits on both samples. Although the number of candidate
+injections is large,
+\[
+ \log u\le1+1408r+(256r+1)X+2k\le2^{270r},
+ \qquad \log A\le256r^3 .
+\]
+Hence $\ceil{\log(uA+1)}\le2^{272r}$, and $b\le2^{272r}$ in
+Lemma~\ref{lem:ranks} because $\log H\le u A^2$. The total number of
+realizable success patterns is therefore bounded by a quantity $P_*$
+satisfying
+\begin{equation}\label{eq:pattern}
+  \log P_*\le 2\bigl(2+(2^{1026r}+1)2^{272r}\bigr)
+             \le 2^{1360r}.
+\end{equation}
+Notably, this bound is controlled by the number of shared parameters and
+is uniform across all fields.
+
+\subsection{Two samples}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Fix the disjoint vertex lists and consider the event that some choice of
+field and scalar data fails in every trial of a first sample. For each
+of the finitely many graph realizations in which this occurs, fix one
+such all-failure witness. On an independent second sample, the expected
+number of failures for that fixed witness is at most $T/4$, so by
+Markov's inequality it achieves at least $T/2$ successes in the second
+sample with conditional probability at least $1/2$.
+
+Independently swapping the two observations in each trial with fair
+coins preserves the joint distribution of the samples. Conditioning on
+the pair of observations before these exchanges, any realizable pattern
+with all failures in the first sample and at least $T/2$ successes in
+the second after exchange forces the outcomes of at least $T/2$ of the
+swap coins. Because the pattern count is taken on the fixed
+observations, it covers witnesses selected after the exchanges; summing
+over all realizable patterns shows that the probability of an
+all-failure witness in the first sample is at most $2P_*2^{-T/2}$, by
+\eqref{eq:pattern}.
+
+Finally, taking a union bound over the at most $N^{k\ell}$ choices of
+lists gives a total failure probability whose base-two logarithm is at
+most
+\[
+  mk\ell+1+2^{1360r}-2^{1408r-1}
+    \le 2^{1025r}+1+2^{1360r}-2^{1408r-1}\le-m .
+\]
+Every successful trial yields the desired maps from its selected chunks
+together with the common row span, proving the theorem.
+\end{proof}

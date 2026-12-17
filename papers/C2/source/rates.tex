@@ -1,0 +1,83 @@
+\section{Density ranges and resilience}\label{sec:rates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lists}]
+Because the failure probability must be uniform in the number of
+vertices outside the lists, we first eliminate those vertices by
+restricting to $U=\bigcup_i A_i$, whose size lies between $a$ and
+$ka\le a^2$. Substituting zero for every variable $X_{iv}$ with
+$v\notin U$ maps each input axiom either to zero or to an input axiom
+for the induced subgraph $G[U]$, while every multiplication either
+yields zero or remains a multiplication by a single variable (with
+zero itself derivable by a linear combination). Surviving monomials
+retain their vertex supports and legality, so the restricted proof
+incurs no new charges, and full legal choices correspond bijectively.
+Since the edges within $U$ retain their original joint distribution,
+we may assume without loss of generality that $n\le a^2$.
+
+Set $p=a^{-\alpha/k}$, $\rho=a^{-b}$, and $s=s(a)$. For $k\ge k_0$,
+the parameter definitions give $2\le q\le k$, $p^{2q-2}\ge a^{-d}$,
+and $s\rho^q\le1/2$. Because $b+c+d<1$ and $n\le a^2$, we have
+\[
+         \rho ap^{2q-2}\ge a^{1-b-d}\ge 256q\log(n+1)
+\]
+for all sufficiently large $a$, uniformly over the stated range of
+$k$. Applying the first event of Lemma~\ref{lem:tests} together
+with~\eqref{eq:lost} establishes the refutation lower bound. For the
+absence of a legal full choice, it suffices to sum over the $a^k$
+assignments from the lists: repeated vertices are illegal, and every
+injective choice requires $\binom k2$ distinct edges. The probability
+that a legal full choice exists is therefore at most
+\[
+             a^k p^{\binom k2}
+               =a^{k-\alpha(k-1)/2}\le 1/a
+\]
+by the second lower bound in the definition of $k_0$, yielding the
+claimed failure probability.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+Set $p=n^{-\alpha/k}$, $\rho=n^{-b}$, and $s=s(n)$. As above, we have
+$2\le q\le k$, $p^w\ge n^{-d}$, $s\rho^q\le1/2$, and
+$n^kp^{\binom k2}\le1/n$. Taking $a=\lfloor n/(6k)\rfloor$ gives
+$a\ge n/(12k)$ for sufficiently large $n$, whence
+$\rho ap^w\ge n^{1-b-c-d}/12$. Since $1-b-c-d>c$,
+condition~\eqref{eq:room} holds and Proposition~\ref{prop:finite}
+establishes the first assertion.
+
+To accommodate adversarial edits, we build in a reserve of common
+neighbors by first discarding vertices of high edge loss and then
+pruning at twice the target scale. Set $a=\lfloor n/(24k)\rfloor$, so
+that $a\ge n/(48k)$ eventually and~\eqref{eq:room} holds at both
+scales $a$ and $2a$. Work on the second event of Lemma~\ref{lem:tests}
+at scale $2a$ in the original graph $G$, and fix an arbitrary edited
+graph $H$ together with an arbitrary vertex order. Discard every
+vertex incident to more than $4n^{1-\varepsilon}$ edges of $G$ missing
+from $H$; at most $n/2$ vertices are discarded because the total
+number of lost incidences is at most $2n^{2-\varepsilon}$, and we
+denote the remaining vertex set by $V_0$.
+
+Under the induced order on $V_0$, partition a prefix into $2k$
+consecutive pools of size $6a$, apply Lemma~\ref{lem:prune} in $G$ at
+scale $2a$, and put $V_*=V_0\bs Z$. In the unedited graph, each
+resulting list has at least $D_{2a}\ge 2D_a$ common neighbors for
+every test set inside $V_*$. Passing to the edited graph removes at
+most $4wn^{1-\varepsilon}$ witnesses from any such test, since every
+lost witness must lose an edge to some test vertex and every test
+vertex has bounded edge loss. For sufficiently large $n$,
+\[
+     4wn^{1-\varepsilon}\le 8 n^{1+c-\varepsilon}
+       \le \floor{n^{1-c-d}/384}\le D_a ,
+\]
+where the middle inequality follows from $2c+d<\varepsilon$. Thus the
+remaining lists still satisfy the hypotheses of Lemma~\ref{lem:use}
+for $H$. Since $H$ and the vertex order were arbitrary, the second
+assertion follows.
+\end{proof}
+
+\begin{proof}[Ordered part of Theorem~\ref{thm:half}]
+Take $\alpha=3$, so that $n^{-3/k}=1/2$. Set $b=1-\lambda$, choose
+$6\gamma/b<d<\lambda$, and put $c=(\lambda-d)/4$. Then
+$6\gamma<bd<d(1-d)$, $b+2c+d<1$, and $2c+d<\varepsilon$. Eventually
+$k_0\le3m\le n^c$ and $s(n)\ge n^{\gamma k}$, so the claim follows
+directly from Theorem~\ref{thm:order}.
+\end{proof}

@@ -1,0 +1,43 @@
+paletteLift inputs 29 source.sha256 779ac992bc3ccafabcba563f4ff4e7e42a4c3af064ed7688bfa3930ebe4e5144
+Exact type checks passed for 4 theorem-goal pairs.
+Audited 25 local modules, 272 distinct declarations, 272 module entries.
+Closed named targets use 195 local names via expression dependencies.
+Raw signatures, axiom prints and typed inventory agree on 26 names.
+Allowed axioms ['Classical.choice', 'Quot.sound', 'propext']
+No unsafe or partial definitions. Local declaration kinds [('ctor', 6), ('def', 87), ('ind', 6), ('rec', 6), ('thm', 167)]
+Thu Dec 17 05:02:18 UTC 2026
+Exporting all 272 distinct local names and dependencies.
+Exit 0. Seconds 68.37. Max RSS 6769980 KiB.
+c96787909317b9fac1ec63664524a6b0e31efb84606925103a15f604988bad21  <B>/complete.ndjson
+  2936139 158209310 <B>/complete.ndjson
+c96787909317b9fac1ec63664524a6b0e31efb84606925103a15f604988bad21 2936139 rows, 28819 declared names.
+No partial or unsafe definition in the export.
+Present: all 272 requested, 272 local names of 272.
+Local kinds: [('ctor', 6), ('def', 87), ('ind', 6), ('rec', 6), ('thm', 167)]
+Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Rejected dropped theorem, different kind and added axiom.
+Exit 0. Seconds 29.46. Max RSS 6698232 KiB.
+961a1903442a8d983409af5af3581854f6c1ff14537cbf0d85ec7f51399405bd  <B>/negative.ndjson
+error: Challenge and solution theorem statement do not match: 'Ramsey.CliqueScale.result'
+Command exited with non-zero status 1
+Exit 1. Seconds 57.99. Max RSS 338372 KiB.
+The comparator rejected the extra hypothesis.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 27295 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 27298 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 27298 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice
+Exit 0. Seconds 717.65. Max RSS 335612 KiB.
+Thu Dec 17 05:17:29 UTC 2026
+Completed all without modifying the sources.

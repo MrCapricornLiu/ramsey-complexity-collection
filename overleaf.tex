@@ -1,0 +1,28 @@
+% Set this file as the main document in Overleaf.
+% Choose C1, C2, C3, C4, C5, C5K, C5R or C6 here.
+\def\RamseyPaper{C1}
+
+\documentclass[11pt]{article}
+\edef\RamseyDirectory{papers/\RamseyPaper/source/}
+\makeatletter
+\edef\input@path{{\RamseyDirectory}}
+\makeatother
+
+% The paper also starts with \documentclass[11pt]{article} when built alone.
+% Check and consume that one declaration, then restore LaTeX's usual check.
+\let\RamseyClassCheck\documentclass
+\def\documentclass[11pt]#1{%
+  \let\documentclass\RamseyClassCheck
+  \def\RamseySelectedClass{#1}\def\RamseyExpectedClass{article}%
+  \ifx\RamseySelectedClass\RamseyExpectedClass\else
+    \PackageError{ramsey}{Expected the article class}{Build this paper in its own source directory.}%
+  \fi
+}
+
+% BibTeX reads paths relative to the root of the project.
+\def\RamseyBibliography#1{\RamseyOriginalBibliography{\RamseyDirectory#1}}
+\AtBeginDocument{%
+  \let\RamseyOriginalBibliography\bibliography
+  \let\bibliography\RamseyBibliography
+}
+\input{\RamseyDirectory main.tex}

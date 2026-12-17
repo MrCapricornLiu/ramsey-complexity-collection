@@ -1,0 +1,200 @@
+\section{A sparse pigeonhole principle}\label{sec:board}
+
+When the support budget is too small to accommodate a single large
+subcube, we can still assign each position its own small subcube
+under a single common labeling. The resulting restricted formulas
+are captured by a binary-lifted sparse pigeonhole principle. Let $P$
+be a finite set of pigeons and $H$ a finite set of holes, where each
+pigeon $i$ has a list of sixteen ports specified by $E_i:[16]\to H$
+(with repetitions permitted). For any $A\subseteq P$, let
+$\Gamma(A)$ denote the union of the port lists of its members and
+let $\partial A$ denote the boundary consisting of holes adjacent to
+a unique pigeon in $A$. Suppose that for an integer $R\ge40$ the
+graph satisfies the boundary-expansion condition
+\begin{equation}\label{eq:expand}
+             |\partial A|\ge2|A|\quad (|A|\le R).
+\end{equation}
+
+Let $X=\cube b$ and let $\sigma:X\to[16]$ be a port assignment whose
+fibers uniquely determine the space $U$ of functions of degree at
+most $\ell=\floor{b/32}$ over $\F$. Each pigeon $i$ receives a block
+$x_i\in X$, and the clauses forbid all pairs
+\begin{equation}\label{eq:board}
+ x_i=u,\quad x_j=v,\qquad i\ne j,\qquad
+ E_i(\sigma(u))=E_j(\sigma(v)).
+\end{equation}
+Note that distinct port indices can still produce a forbidden pair
+whenever they map to the same hole.
+
+\begin{proposition}\label{prop:board}
+Set $r=\floor{R/512}$ and $\Delta=r(\ell+1)$.
+Every polynomial calculus refutation of~\eqref{eq:board} over
+$\F$ has degree at least $\Delta$. For $r\ge1$ the evaluated
+pair indicators lie in a linear subspace excluding $1$ and stable
+through $\Delta-1$.
+\end{proposition}
+
+For the underlying unary functional graph pigeonhole principle of
+left degree at most sixteen, Mik\v sa and
+Nordstr\"om~\cite[Theorem~5.8]{MN} proved a degree lower bound
+strictly exceeding $R/16$ under the boundary-expansion
+hypothesis~\eqref{eq:expand}. Building on the same boundary-expansion
+method, interpolating within each name block amplifies the degree
+threshold by an additional factor of order $b$. We first construct a
+linear reduction operator on hole assignments and then analyze how
+block interpolation commutes with multiplication.
+
+\subsection{Local reductions on the holes}
+
+Consider the space of all hole assignments
+$y\in(P\cup\{\bot\})^H$, where $\bot$ denotes an empty hole, and
+call a pigeon $i$ \emph{served} if $y_h=i$ at some hole $h$ in its
+port list. For any partial assignment $u$ assigning nonblank values
+on a domain $S\subseteq H$, let $M_u$ be the indicator of agreement
+with $u$. Because the constant function and the nonblank value
+indicators form a basis on each coordinate, taking their tensor
+product shows that these indicators form a basis of all functions,
+and any function depending only on $S$ expands as a linear
+combination of basis terms with domains contained in $S$.
+
+Order the basis terms by nondecreasing domain size, breaking ties
+arbitrarily by a fixed rule. For any subset $B\subseteq P$, restrict
+the basis to assignments serving every pigeon in $B$, retain each
+term whose restriction is linearly independent of all earlier ones,
+and define $N_B f$ to be the unique linear combination of the
+retained full-space terms agreeing with $f$ on that restricted set.
+Observe that whenever $h\notin\Gamma(B)$ and $f$ does not depend on
+$h$, the reduced function $N_B f$ is also independent of $h$: setting
+coordinate $h$ to blank preserves equality on the restricted set
+while eliminating every retained term whose domain contains $h$, so
+uniqueness forces those terms to have zero coefficient.
+
+Now suppose that a pigeon $p\notin B$ has an adjacent hole
+$h\notin\Gamma(B)$ ignored by $f$. We claim that
+\begin{equation}\label{eq:blank}
+                 N_{B\cup\{p\}} f=N_B f .
+\end{equation}
+Indeed, every basis term selected for $B$ whose domain avoids $h$
+remains selected upon adding $p$: any linear dependence with earlier
+terms on assignments serving $B\cup\{p\}$ could be evaluated after
+setting $y_h=p$, yielding a relation valid on all assignments
+serving $B$ (since altering that hole preserves service of $B$),
+under which each earlier term either stays unchanged, vanishes, or
+shrinks in domain and thus remains strictly earlier---a
+contradiction. Consequently, $N_B f$ is supported exclusively on
+terms selected for the enlarged set and agrees there with $f$,
+establishing the equality.
+
+Whenever $|S|\le R$, there exists a unique largest set $C(S)$ of
+size at most $R$ satisfying $\partial C(S)\subseteq S$. Indeed, any
+such candidate has size at most $|S|/2$ by~\eqref{eq:expand}, so the
+union of two candidates still has size at most $R$ and qualifies as
+well (every unique neighbor of the union is a unique neighbor of at
+least one constituent set). The closure $C(S)$ is manifestly
+monotone in $S$. Moreover, if $C(S)\subseteq B$ and $|B|\le R$,
+iteratively removing pigeons that possess a unique neighbor outside
+$S$ never deletes an element of $C(S)$ and can only terminate once
+the set shrinks down to $C(S)$, since any strictly larger subset
+retains such a pigeon.
+
+Define a linear reduction operator $\cR$ on basis terms by setting
+$\cR M_u=N_{C(S)}M_u$ whenever $S$ is the domain of $u$ and
+$|S|\le R$, and extend linearly (with arbitrary values on larger
+domains). For every function $f$ depending only on a set $S$ of size
+$|S|\le R$, we then have
+\begin{equation}\label{eq:collapse}
+  \cR f=N_B f \qquad(C(S)\subseteq B,\ |B|\le R).
+\end{equation}
+Indeed, for each constituent term of domain $S'\subseteq S$, we
+iteratively delete pigeons from $B$ down to $C(S')$ using
+monotonicity and~\eqref{eq:blank}. In particular, $\cR1=1$ because
+$C(\varnothing)=\varnothing$, and specializing to $B=C(S)$ and
+blanking unused coordinates shows that $\cR f$ depends only on
+$S\cup\Gamma(C(S))$.
+
+Two consequences of this reduction handle collision axioms and
+multiplication, respectively:
+\begin{enumerate}
+\item If $f$ depends only on $S=\Gamma(\{i,j\})$ and vanishes
+whenever both $i,j$ are served, then $\cR f=0$: simply take
+$B=C(S)\cup\{i,j\}$ in~\eqref{eq:collapse}, noting that $|S|\le32$
+and hence $|B|\le18$.
+\item If $f$ is a sum of functions each depending on at most $q=16r$
+holes and $g$ depends on at most sixteen holes, then
+\begin{equation}\label{eq:mul}
+             \cR(fg)=\cR((\cR f)g).
+\end{equation}
+For a single summand depending on $S$ and a factor $g$ depending on
+$T$, set $Z=S\cup\Gamma(C(S))\cup T$, so that $|Z|\le 17q+16\le R$.
+Both products depend only on $Z$ and may therefore be reduced via
+$N_{C(Z)}$, while $f$ and $\cR f$ agree on all assignments serving
+$C(Z)$ by~\eqref{eq:collapse} and monotonicity. Extending by
+linearity yields~\eqref{eq:mul} for the entire sum, without
+requiring any bound on the union of its summands' supports.
+\end{enumerate}
+
+\subsection{Interpolation and dynamic multiplication}
+
+For each hole assignment $y$, let $b_i(y)$ denote a port witnessing
+that pigeon $i$ is served whenever one exists (chosen by a fixed
+tie-breaking rule), and a fixed default port otherwise; this choice
+depends solely on the holes adjacent to $i$, and any two distinct
+served pigeons select distinct holes.
+
+For each port $a\in[16]$ and string $z\in X$, choose interpolation
+weights $w_a(z,v)$ supported on $v\in\sigma^{-1}(a)$ satisfying
+\[
+           \sum_{v\in X} w_a(z,v)u(v)=u(z)\qquad (u\in U).
+\]
+Such weights exist because restricting $U$ to this fiber is
+injective, so point evaluation at $z$ factors through the
+restriction and extends linearly to all functions on the fiber.
+Whenever $\sigma(z)=a$, we take the point mass at $z$, which
+reproduces every function on the block.
+
+For every $x\in X^P$, lift any function $f$ on the name blocks to a
+function on hole assignments by setting
+\[
+  L_x f(y)=\sum_{v\in X^P} f(v)\prod_{i\in P} w_{b_i(y)}(x_i,v_i).
+\]
+Whenever every section of $f$ in coordinate $i$ belongs to $U$,
+summing over $v_i$ eliminates all dependence on the port selected at
+$i$. Since any bit monomial of total degree below $\Delta$ has fewer than
+$r$ blocks of local degree exceeding $\ell$, the lifted function
+$L_x f$ for every $f\in V_{\Delta-1}$ decomposes as a sum of
+functions each depending on at most $16r$ holes. Crucially, this
+support-size decomposition depends only on the degree of the
+resulting function and thus persists after cancellation in linear
+combinations.
+
+\begin{proof}[Proof of Proposition~\ref{prop:board}]
+When $r=0$, the degree claim is vacuous. Otherwise, define
+\[
+           I=\{f:\cR L_x f=0\ \text{for every }x\in X^P\}.
+\]
+This is a linear subspace excluding $1$, because $L_x1=1$ and
+$\cR1=1$. For any forbidden-pair indicator in~\eqref{eq:board}, all
+factors outside the two involved pigeons sum to one, so its lift
+depends only on the holes adjacent to $i,j$; moreover, the fiber
+support of the weights and the distinctness of holes chosen by
+served pigeons ensure that the lift vanishes whenever both pigeons
+are served. By the first consequence of~\eqref{eq:collapse}, every
+forbidden-pair indicator lies in $I$.
+
+Now let $f\in I\cap V_{\Delta-1}$ and let $d_i$ denote
+multiplication by an arbitrary function $d$ of block $i$. Then
+\[
+ L_x(d_i f)(y)
+    =\sum_{v\in X} L_{x[i\gets v]}f(y)\,
+                          w_{b_i(y)}(x_i,v)d(v).
+\]
+Indeed, a nonzero summand requires $\sigma(v)=b_i(y)$, in which case
+the updated interpolation row at that coordinate collapses to the
+point mass at $v$, so the identity holds even for sections outside
+$U$. Because the second factor of each summand depends on at most
+sixteen holes, identity~\eqref{eq:mul} permits reducing the first
+factor prior to multiplying; every resulting reduction vanishes by
+assumption. Hence $d_i f\in I$, establishing stability through
+$\Delta-1$, and the degree lower bound follows by the line-by-line
+argument of Section~\ref{sec:transfer} with no fixed bits.
+\end{proof}

@@ -1,0 +1,30 @@
+\section{Formal statements and scope}\label{app:lean}
+
+The Lean~4.35.0 formalization proves both bounds of
+Theorem~\ref{thm:main} by constructing the corresponding colorings.
+The table below lists the matching declarations in the \texttt{Ramsey}
+namespace, whose verification files are grouped under
+\texttt{paletteLift}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\hline
+Paper & Lean\\
+\hline
+Lemma~\ref{lem:cover} & \texttt{CliqueCover.result}\\
+Lemma~\ref{lem:packing} & \texttt{CliqueScale.packing}\\
+Lemma~\ref{lem:lift} & \texttt{CliqueLift.result}\\
+Theorem~\ref{thm:main} & \texttt{CliqueScale.result}\\
+\hline
+\end{tabular}
+\end{center}
+
+In the final formal theorem, a coloring is
+represented by a symmetric function on ordered pairs (with diagonal
+values ignored), yielding both colorings for every sufficiently large
+$k$ with a common positive constant and vertex counts at least
+$(cY^{12})^k$ and $(cY^{19})^k$, respectively, where
+$Y=(k/(\log k)^3)^{1/27}$. The formalization chooses $H$ as the powers $9,3,7$ of an integer
+approximation to $Y$, giving the three required estimates directly. The general parameter calculation for real
+$a,\beta$ and the comparison with earlier bounds are presented in the
+text.

@@ -1,0 +1,262 @@
+\section{Introduction}\label{sec:intro}
+
+How many clauses of a random Ramsey formula are required to make it
+unsatisfiable? Consider encoding a sequence of $3m$ proposed vertices
+in a graph on $n=2^m$ vertices, together with a single selector bit
+specifying whether we seek a clique or an independent set. Each input
+clause forbids a specific ordered pair of vertex names at two given
+positions---for both values of the selector bit in the case of a
+collision, and for only one value otherwise. With high probability,
+retaining all clauses supported on the first $2m$ positions already
+yields an unsatisfiable subformula. It is natural to ask whether one
+can save a constant fraction of these clauses by varying the selected
+tests across different pairs of positions.
+
+We show that keeping all clauses on $2m$ positions is asymptotically
+optimal, accounting for a $4/9+o(1)$ fraction of the original clauses.
+Furthermore, every near-minimum unsatisfiable subformula has
+essentially this structure, up to the freedom of the clique and
+independent-set branches to concentrate their clauses on different
+sets of positions.
+
+We derive this result from a general counting problem for independent
+transversals in multipartite graphs. Viewing the forbidden pairs as
+edges between the parts, a valid solution is a transversal that avoids
+every forbidden edge, while a single ambient random graph prescribes a
+reservoir of pairs that must remain available. Our main theorems
+determine how the number of solutions depends both on the total number
+of prohibitions and on their concentration within subsets of positions.
+
+\subsection{The model}
+
+Throughout, we write $[k]=\{1,\ldots,k\}$, set $m=\log_2 n$, and use
+$\ln$ for the natural logarithm; outside the bit-string application,
+$n$ may be any sufficiently large integer. At each of $k\ge1$
+positions there is a list $X_i$ of $n$ labels, and for every pair
+$i<j$ a table $R_{ij}\subseteq X_i\times X_j$ of forbidden pairs,
+extended by taking the transpose for $R_{ji}$ and setting
+$R_{ii}=\varnothing$. Identifying sets with their indicator functions,
+we define
+\[
+ Z(R)=\#\{x\in\textstyle\prod_i X_i:
+                   R_{ij}(x_i,x_j)=0\text{ for all }i<j\}.
+\]
+Tuples counted by this quantity are called \emph{solutions}, and we
+call the system \emph{closed} if $Z(R)=0$.
+
+Fix a single random graph $G\sim G(n,1/2)$. For each pair $i<j$,
+choose a sign $s_{ij}\in\{0,1\}$ together with bijections
+$\phi_{ij}:X_i\to V(G)$ and $\phi_{ji}:X_j\to V(G)$. The
+\emph{reservoir} for this pair consists of all label pairs whose
+images are distinct vertices with adjacency bit $s_{ij}$, while the
+remaining pairs---including collisions with equal images---are
+\emph{eligible}. A system is \emph{admissible} if every forbidden pair
+is eligible; notably, the bijections assigned to a single position may
+differ across its partners. Throughout the paper, ``with high
+probability'' means with probability tending to one as $n$ tends to
+infinity. Universal assertions over all admissible systems on a graph
+allow $k$, the maps, the signs, and the individual table entries to be
+chosen adversarially after inspecting that graph.
+
+\subsection{Two ways to charge a forbidden pair}
+
+For any subset $S\subseteq[k]$, define
+\[
+ a_{ij}=\frac{|R_{ij}|}{n^2},\qquad
+ T(S)=\sum_{\substack{i<j\\ i,j\in S}}a_{ij},\quad
+ T=T([k]),\qquad
+ C=\max_{S\ne\varnothing}\frac{T(S)}{m|S|}.
+\]
+Thus $n^2 T$ counts the total number of forbidden entries, whereas $C$
+measures the maximum cost per position over all nonempty induced
+subsystems in units of $n^2m$. Given $U\subseteq[k]$, let $R[U]$ denote
+the system containing every eligible pair on $U$ (under the specified
+maps and signs) and no other entries, and write $|R\triangle R'|$ for
+the sum of the sizes of the symmetric differences of the corresponding
+tables, counting each unordered position pair once.
+
+\begin{theorem}[Total cost]\label{thm:total}
+Fix $0<\eta\le1$. With probability tending to one, the least
+$T$ over all admissible systems with
+$Z(R)<n^{(1-\eta)k}$ is $(\eta^2+o(1))m^2$.
+The minimum ranges over all finite positive $k$. The upper bound
+uses one common labeling and only the adjacency sign.
+
+For every $\epsilon>0$ there is $\delta>0$ such that with high
+probability every admissible system with
+\[
+             T\le(\eta^2+\delta)m^2,\qquad
+             Z(R)\le n^{(1-\eta+\delta)k}
+\]
+has a set $U$ satisfying
+\[
+        \big||U|-2\eta m\big|\le\epsilon m,\qquad
+        |R\triangle R[U]|\le\epsilon m^2 n^2 .
+\]
+For $\eta<1$ one also has $|k-2\eta m|\le\epsilon m$.
+\end{theorem}
+
+When $\eta=1$, the defining threshold $Z(R)<1$ requires the system to
+be closed; since arbitrarily many isolated positions can be adjoined
+to a closed system without altering its cost, the length is not
+determined in this case. Notice also that the stability assertion at
+$\eta=1$ remains valid for systems admitting up to $n^{\delta k}$
+solutions.
+
+\begin{theorem}[Induced cost]\label{thm:induced}
+Fix $0<\eta\le1$ and put
+\[
+ u=\min\{\eta,1/2\},\qquad c_\eta=\frac{u(1-u)}2.
+\]
+For each $0\le c<c_\eta$ there is $b>0$ such that with high probability
+every admissible system with $k\le n^b$ and $C\le c$ has
+$Z(R)\ge n^{(1-\eta)k}$. For $c>c_\eta$, with high probability
+there is a system with $k=O_{c,\eta}(m)$, $C\le c$, and
+$Z(R)<n^{(1-\eta)k}$, using one common labeling and one sign; for
+$c>1/8$ this system can be chosen to be closed.
+\end{theorem}
+
+The lower bound on $Z(R)$ in Theorem~\ref{thm:induced} extends to
+injective maps into a single random graph on $w$ vertices with
+$n\le w\le n^p$ for any fixed $p\ge1$, allowing $b$ to depend on $p$;
+likewise, the matching obstructions work for any fixed injection at
+each position chosen prior to sampling the graph. In particular, both
+directions apply when the reservoirs on distinct position pairs are
+independent fair bipartite graphs: taking $p=2$ and reducing $b$ to at
+most one lets the $k$ lists occupy pairwise disjoint $n$-vertex sets
+within a common random graph on $n^2$ vertices. Unlike the total-cost
+setting for injections treated later, no condition on individual rows
+is required here. The upper bound on $k$, however, is essential: under
+a common labeling, forbidding only equal names across $n+1$ positions
+yields $C=1/(2m)$ yet leaves no solution.
+
+The two cost parameters capture genuinely different obstructions. In
+the clique example on $2m+O(1)$ positions, one has $T=(1+o(1))m^2$ and
+$C=1/2+o(1)$, whereas for mere existence of a solution the induced-cost
+threshold is $1/8$. Even when combined with the uniform upper bound
+$1/2+o(1)$ on individual table densities, the elementary comparison
+\[
+ C\le \max_{s\ge1}\frac{\min\{T,(1/4+o(1))s^2\}}{ms}
+    \le (1/2+o(1))\sqrt{T}/m
+\]
+guarantees existence only for $T\le c' m^2$ with fixed $c'<1/16$, and
+only within the length range of Theorem~\ref{thm:induced}. By contrast,
+Theorem~\ref{thm:total} reaches every fixed $c'<1$ and imposes no bound
+on the number of positions.
+
+\begin{corollary}[Binary Ramsey formulas]\label{cor:ramsey}
+For $n=2^m$ use $3m$ positions, a common labeling, and one selector
+bit. With high probability the minimum size of an unsatisfiable
+subformula divided by $\binom{3m}2 n^2$ is $4/9+o(1)$.
+For either value of the selector alone the minimum size is
+$(1+o(1))m^2 n^2$. In every unsatisfiable subformula of size
+within a factor $1+o(1)$ of the minimum, the clause set differs
+in at most $o(m^2 n^2)$ clauses (in symmetric difference) from the
+union of two complete off-diagonal families, one for each sign on
+its own set of $(2+o(1))m$ positions.
+These conclusions hold simultaneously for all common labelings.
+\end{corollary}
+
+\subsection{Context}
+
+\paragraph{Degrees and densities.}
+In general multipartite graphs, most sufficient conditions for
+independent transversals are phrased in terms of degrees. Wanless and
+Wood~\cite[Theorem~9 and Corollary~10]{WW} guarantee at least $(n/2)^k$
+independent transversals whenever each part is incident with at most
+$n^2/4$ edges, and Groenland, Kaiser, Treffers, and Wales~\cite{GKTW}
+showed that this threshold is sharp for existence even for forests.
+Under an additional local degree condition, Glock and
+Sudakov~\cite[Theorem~1.2]{GS} approach $n^2$ edges incident with each
+part; Haxell and Wdowinski~\cite{HW} treat maximum vertex degree and
+average part degree jointly and establish stability results; and Tang
+and Zhao~\cite{TZtrans} study transversal counts near the
+maximum-degree threshold for a fixed number of parts. In our model, by
+contrast, every part can have average degree of order $n\log n$ even
+when all parts carry comparable costs, while an individual part can
+have much higher degree.
+
+In the density Tur\'an problem, one prescribes edge densities between
+pairs of parts and seeks a transversal copy of a target
+graph~\cite{Nagy,CN}. The recurrence $x\mapsto d/(1-x)$ and its
+critical value $d=1/4$ already arise in path and tree constructions as
+well as in the average-degree example of~\cite[Section~2]{GKTW}, and
+recent work of Wang~\cite{Wang} establishes the sharp uniform density
+condition for complete bipartite patterns. Our upper-bound examples for
+the induced cost are built around this same path recurrence. Because a
+typical reservoir precludes forbidding entire rows---which drive the
+forcing steps in deterministic examples---we instead organize positions
+into layers, allow a controlled proportion of exceptions, and track
+restrictions of all surviving tuples simultaneously.
+
+\paragraph{Why partial tables matter.}
+In the special case where every nonempty table contains all eligible
+entries, a direct application of Janson's inequality already explains
+the total-cost threshold for existence. Indeed, given $T\le2m^2$, we
+first discard isolated positions. Unless the system is empty, the
+density $1/2+o(1)$ of each nonempty table leaves $1\le k=O(m^2)$
+positions. Writing $H$
+for the graph of nonempty tables, we can select sublists of size
+$l=\floor{n/(2k^3)}$ for any given maps so that images used by distinct
+positions are pairwise disjoint, because each successive list must
+avoid at most $k^2l$ previously occupied vertices under at most $k$
+maps. If $e_H(S)\le (1-\xi)m|S|$ for all $S$ and a fixed $\xi>0$, then
+the uniform law on these shorter lists satisfies
+\[
+ \sum_{S:\ e_H(S)>0} 2^{e_H(S)}l^{-|S|}
+ \le \sum_{s\ge2}\binom ks l^{-s}
+             2^{\min\{\binom{s}2,(1-\xi)ms\}}
+       \le n^{-2+o(1)} ,
+\]
+as seen by splitting the sum at $m/2$. Lemma~\ref{lem:janson} then
+yields a solution simultaneously for all such choices, since the maps,
+signs, and sublists can be described in only $n^{1+o(1)}$ bits.
+Thus any closed system of full tables must contain at least
+$(2-o(1))m^2$ nonempty tables, since $e_H(S)\le\binom{|S|}2$. Once
+partial prohibitions are permitted, however, this argument penalizes a
+table of arbitrarily small positive density just as heavily as a full
+one; the core challenge in establishing the total-cost bound is
+therefore to charge only for the entries actually forbidden.
+
+\paragraph{Proof complexity.}
+The binary Ramsey encoding in Corollary~\ref{cor:ramsey} was introduced
+by Lauria, Pudl\'ak, R\"odl, and Thapen~\cite{LPRT} in their study of
+resolution length, and subsequent work has examined its polynomial
+calculus degree and resolution-over-parities size~\cite{Ramsey}. The
+minimum number of input clauses captures the unavoidable cost of
+certifying a contradiction even if arbitrary intermediate reasoning is
+free; Section~\ref{sec:ramsey} also derives the resulting lower bound
+on the number of nodes in a binary proof.
+
+\subsection{Proof outline}
+
+Our first step replaces each forbidden entry by weight zero and assigns
+weight two to a carefully chosen set of reservoir entries so that the
+average weight on every sufficiently large rectangle remains close to
+one. This is a dense-model argument~\cite{RTTV,TTV} paired with a
+discrepancy estimate tailored to the ambient random graph.
+
+For the induced-cost lower bound, we choose a sampling order by
+optimizing an objective over random priorities and then reweighting
+their distribution, thereby controlling how much mass a position can
+lose before it is reached. Drawing labels sequentially in this order
+yields a lower bound on the entropy of the output tuple, while
+Section~\ref{sec:layers} constructs the matching upper examples.
+
+The total-cost bound requires a second use of the random graph. We
+reserve a collection of position pairs for a final graph test and
+construct a probability distribution on tuples satisfying the remaining
+constraints. To make the final test uniform over adversarial choices,
+this distribution must satisfy two properties: its support must lie
+inside a family specified by a short record, and its projections must
+assign small mass to every prescribed partial tuple. We obtain both
+properties by sampling within short sublists indexed by shared random
+coordinates and by analyzing the projections via two complementary
+orders of summation; Section~\ref{sec:plan} outlines this strategy in
+detail.
+
+Finally, restricting the label lists at random turns our existence and
+partial-count bounds into sharp solution counts across the full
+parameter range, and a perturbative stability argument shows why any
+near-minimum system must concentrate almost all of its prohibitions on
+a small set of positions.

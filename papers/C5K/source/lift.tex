@@ -1,0 +1,76 @@
+\section{Increasing the largest permitted clique}
+
+The lifting step tracks two parameters: a cap on the size of any
+monochromatic clique, and a tighter bound on its intersection with any
+single part of a color-specific partition.
+
+We say that a coloring has \emph{cap} $q$ if every monochromatic
+clique has at most $q$ vertices. A \emph{$p$-partition of size $B$}
+assigns to each vertex a label in $[B]$ for every color $c$ so that
+every clique of color $c$ whose vertices share the same $c$-label has
+size at most $p$. When $p=1$, these labels define a proper vertex
+coloring of each color class.
+
+\begin{lemma}\label{lem:lift}
+Let a $k$-coloring on $N$ vertices have cap $q$ and a
+$p$-partition of size $B$, with $1\le p\le q$. Take positive
+integers $H,b$ with $Hb\le k$. Suppose maps as in
+Lemma~\ref{lem:cover} exist with $M=HB$ and length $s$, and
+families as in Lemma~\ref{lem:packing} are available with
+sizes $D_j$ for $1\le j\le H$. Then there is a $k$-coloring on
+\[
+                       N\prod_{j=1}^H D_j
+\]
+vertices with cap $q+p$ and a $q$-partition of size $H+1$.
+\end{lemma}
+\begin{proof}
+By induction on $0\le j\le H$, we construct for each set $U$ of $jb$
+colors a coloring on $N\prod_{i=1}^j D_i$ vertices satisfying the bounds
+below for every color, where the last two columns record the label
+budgets of the two partitions.
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Color & Cap & Labels for $p$ & Labels for $q$\\
+\hline
+Outside $U$ & $q$ & $B$ & 1\\
+In $U$ & $q+p$ & $(j+1)B$ & $j+1$\\
+\hline
+\end{tabular}
+\end{center}
+At stage zero we use the given coloring; its cap $q$ allows a single
+label for the $q$-partition of every color.
+
+For $j\ge1$, form $D_j$ disjoint blocks indexed by the packed subsets
+$P$ of $U$, and color the edges within block $P$ by the stage $j-1$
+construction for $U\bs P$. We call a color in $U$ \emph{passive} on $P$
+if it belongs to $P$, and \emph{active} otherwise; a passive color may
+still occur within $P$, subject to cap $q$.
+
+Fix an ordering of the blocks. For each pair of blocks $P<Q$, select
+distinct colors $a_1,\ldots,a_s\in Q\bs P$ and distinct colors
+$b_1,\ldots,b_s\in P\bs Q$, using the same two lists for every edge
+between these two blocks. Assign to each vertex $u$ in $P$ the word $x$
+whose $i$th entry is its internal $p$-partition label for color $a_i$,
+and to each vertex $v$ in $Q$ the word $y$ defined analogously from the
+colors $b_i$; these labels lie in $[M]$ since $jB\le HB$. Color the edge
+$uv$ with $a_i$ if $x_i=f(y)_i$ or with $b_i$ if $y_i=g(x)_i$, choosing
+one successful prediction (guaranteed by Lemma~\ref{lem:cover}) by a
+fixed rule.
+
+Fix a color in $U$. Every inter-block edge of this color joins an active
+block to a passive block, so a clique of this color can meet at most one
+block of each type. One-block cliques satisfy the cap by induction. If a
+clique meets two blocks, its passive part has size at most $q$. Fixing a
+vertex in this passive part determines the prediction for the active
+block; because the color occurs at only one selected coordinate, all of
+its neighbors in the active block share the same internal label for this
+color, so the active part has size at most $p$.
+
+For the $p$-partition, assign disjoint ranges of $B$ and $jB$ labels to
+passive and active blocks, respectively, reusing the same range across
+all blocks of each type. Any monochromatic clique sharing a label then
+lies inside a single block and inherits the required bound. The same argument applies to the $q$-partition with ranges of
+sizes $1$ and $j$. Finally, colors outside $U$ never appear between blocks, so reusing
+their internal labels preserves all bounds and completes the induction.
+\end{proof}

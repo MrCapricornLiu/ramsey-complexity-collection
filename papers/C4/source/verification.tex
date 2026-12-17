@@ -1,0 +1,118 @@
+\section{Formal statements and scope}\label{app:verification}
+
+The Lean~4.35.0 formalization resides in the namespace \texttt{Ramsey}
+and spans four verification profiles corresponding to shared
+refutations, decision trees, local certificates, and low-degree lower
+bounds. Below we map the paper's main statements to their Lean
+declarations and summarize the formalization scope.
+
+\paragraph{Proof model.}
+In \texttt{ResPC}, a proof line is represented as a disjunction of
+polynomial equations $P=0$, whose falsifying set is defined by $P=1$
+over $\F_2$ for every disjunct; replacing each polynomial by $1+P$
+recovers the common zero sets used throughout the paper. Input
+membership is checked via a single falsity indicator from
+\texttt{ramseyInputs}, where reversing the orientation of a position
+pair while swapping the vertex names leaves the cylinder unchanged.
+The predicate \texttt{Core.subformulaSizes} counts original input
+clauses, \texttt{Core.minimum\_equiv} derives the clause minimum from
+an indexed minimum, and \texttt{Core.least\_exists} establishes both
+minima with the same value on every unsatisfiable instance. The final node need only be falsified everywhere and can be
+placed last after dropping unused lines. For tree-like proofs, the
+parameter in \texttt{Local.Tree} bounds reachable leaves, while the
+parameter in \texttt{Local.ClauseTree} counts total nodes in a
+partitioning tree.
+
+\paragraph{Shared refutations.}
+The declarations below belong to the \texttt{cellDag} profile:
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.46\linewidth}%
+                   >{\raggedright\arraybackslash}p{.48\linewidth}@{}}
+\hline
+Statement & Lean proofs\\
+\hline
+Theorem~\ref{thm:main}, both node inequalities and the graph event
+ & \texttt{CellDag.result}\\
+Lemma~\ref{lem:rows}, random event for both colors and all labelings
+ & \texttt{CellDag.rows\_result}, \texttt{CellDag.single\_result},
+   \texttt{CellCommon.result}\\
+Inequalities \eqref{eq:bands}--\eqref{eq:bandsb}
+ & \texttt{CellBands.result}\\
+Lemmas~\ref{lem:rank} and~\ref{lem:cover}
+ & \texttt{CellRank.rank\_bound}, \texttt{CellRank.ratio},
+   \texttt{CellRank.fractional}\\
+Input groups and terminal comparisons
+ & \texttt{CellBatch.result}, \texttt{CellTerminal.result}\\
+Two interpolation requirements and segment covers
+ & \texttt{CellLens.result}, \texttt{CellCover.result}\\
+Center selection and node budget
+ & \texttt{CellSelect.result}, \texttt{CellPrice.result}\\
+\hline
+\end{tabular}
+\end{center}
+Combining \texttt{CellBands.result} with \texttt{CellRank.rank\_bound}
+yields the final assertion of Lemma~\ref{lem:rows}. For
+Lemma~\ref{lem:cover}, \texttt{CellRank.exact\_cover} establishes
+exact covering multiplicity before \texttt{CellRank.fractional}
+relaxes it to a lower bound, while the optimal cube partition uses
+\texttt{CellBasis.exact\_partition} and
+\texttt{CellBasis.Separates.pieces\_le}.
+
+For any input group of size $v>0$, \texttt{CellBatch.exact\_line}
+realizes its exact union and \texttt{CellBatch.block\_rows} derives
+it in $2v-1$ new rows. The exact terminal count $3\binom{k}{2}$
+appears as the cardinality of \texttt{CellTerminal.Entry} in
+\texttt{CellTerminal.with\_exact\_budget}, whereas
+\texttt{CellTerminal.result} bounds this count by a simpler
+polynomial expression.
+
+The main declaration establishes the existence of the minimum $u$,
+the strict lower bound on $2^{32}u$, the general node lower bound
+across all degrees and proof lengths, and an explicit refutation
+within the stated budget at degree $A$ (from which the relative ratio
+follows by arithmetic). Within its dependencies,
+\texttt{CellDag.from\_core} assembles the deterministic construction
+and \texttt{Mass.tight\_typical} supplies Proposition~\ref{prop:mass}.
+The formal proof establishes the numerical margins directly via
+binomial inequalities, producing an explicit budget for the
+additional nodes whose sum plus one is eventually at most $N^2$. In the directed-bit graph
+encoding, each unordered pair is assigned the exclusive-or of two independent fair bits; distinct pairs use
+disjoint bits, yielding the required independent uniform edge law.
+
+\paragraph{Trees and local certificates.}
+In the \texttt{cellTree} profile, Proposition~\ref{prop:celltree}
+follows from the finite and asymptotic bounds in
+\texttt{CellTree.finite\_result} and \texttt{CellTree.result}.
+The proof uses \texttt{CellBasis.result} and \texttt{CellRate.result}.
+The optimal partition count follows from
+\texttt{CellBasis.exact\_partition} and
+\texttt{CellBasis.Separates.pieces\_le}.
+
+In the \texttt{extended} profile, the simultaneous event and the
+extreme labelings of Theorem~\ref{thm:window} are covered by
+\texttt{Window.solution} and \texttt{Window.direct}.
+Proposition~\ref{prop:near} corresponds to \texttt{Near.Tradeoff.solution}.
+These top-level statements express proof costs in terms of
+partitioning trees and related systems, constructing the underlying
+decision trees along the way in \texttt{Local.Pieces.tree} and
+\texttt{Near.tree}. The fixed-labeling erasure estimate
+\texttt{Window.rich\_bound} for Lemma~\ref{lem:rich} formalizes the
+symmetric-code proof (with its eventual numerical inequalities proved
+in \texttt{Window.estimates}); the alternative slice-based reduction
+to full Reed--Muller codes is given in the text as a comparison.
+
+\paragraph{Low-degree lower bounds.}
+In the \texttt{prune} profile, \texttt{Prune.finite\_result} proves
+the leaf lower bound of Proposition~\ref{prop:finite} from
+\texttt{PruneRandom.result} and \texttt{PruneWeight.result}. Its
+general predicate \texttt{Prune.Difficult} allows an independent
+bijection at each position and requires only soundness on the clique
+restriction, while \texttt{Prune.consequences} specializes this to
+the standard shared labeling and derives the DAG depth lower bound
+(the depth bound for position-dependent labelings follows by the same
+unfolding). Both the fixed-rational regime and the corrected endpoint
+are formalized from the finite bound in \texttt{Prune.result} and
+\texttt{Prune.endpoint}; the direct substitution into the earlier
+tree lower bound and the comparisons with prior work appear in the
+text only.

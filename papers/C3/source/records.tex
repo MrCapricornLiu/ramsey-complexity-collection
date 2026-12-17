@@ -1,0 +1,148 @@
+\section{A simultaneous estimate for small records}\label{sec:records}
+
+In this section we control the reserved pairs simultaneously over all
+adversarial choices by counting the possible short descriptions of a
+tuple family---rather than the ways of generating a description from
+the graph---and applying Janson's inequality to each fixed description.
+
+On a set $H$ of $h$ positions, a \emph{record} encodes a simple graph
+$F$ of reserved pairs, the ambient injections and signs on those pairs,
+active label sets $A_i\subseteq X_i$ for $i\in H$, and a nonempty
+family $\cX\subseteq\prod_{i\in H} A_i$ of heavy tuples. A fixed
+decoding rule must recover all of these objects solely from the record,
+without consulting the random graph. For each reserved pair $ij$,
+consider the product $A_i\times A_j$: we require distinct cells across
+all such products (including across different reserved pairs) to map to
+distinct unordered edges of the ambient graph, with no self-loops. This
+disjointness requirement does not restrict inactive labels or
+unreserved pairs, even when the record stores full injections. Under
+this condition, any two tuples $x,x'$ share exactly $e_F(S)$ requested
+graph edges, where $S=\{i:x_i=x'_i\}$ is their set of agreeing
+positions.
+
+For any probability distribution $\mu$ on $\cX$, define its marginal
+probabilities and Janson correlation parameter by
+\[
+ \mu[x_S]=\Prb_{y\sim\mu}\{y_i=x_i\ \text{for }i\in S\},\qquad
+ \Delta_F(\mu)=\sum_{S\subseteq H:\ e_F(S)>0}
+                 2^{e_F(S)}\max_{x_S}\mu[x_S].
+\]
+
+\begin{lemma}\label{lem:janson}
+Fix $0<\zeta<1$ and a decoding rule. With high probability, for every
+record of length at most $n^{2-\zeta/2}$ bits for which some law
+satisfies $\Delta_F(\mu)\le n^{-2+\zeta/3}$, there is a tuple in
+$\cX$ with all requested signs on $F$.
+\end{lemma}
+
+\begin{proof}
+For each fixed record satisfying the hypothesis, fix one witnessing
+distribution ahead of time without inspecting the graph; we may assume
+that $F$ contains at least one edge, as otherwise the conclusion is
+trivial. Put $D_*=n^{-2+\zeta/3}$ and $t=1/(2D_*)$. By symmetry of the
+product space of independent edge bits, we may flip bit values as
+needed so that every requested sign equals one. For each heavy tuple
+$x$, define the event that all $e_F$ required graph bits equal one and
+an independent auxiliary Bernoulli coin for $x$ succeeds with
+probability $t\mu(x)2^{e_F}$---a valid probability at most one by the
+$S=H$ term of $\Delta_F(\mu)$. The individual event probabilities sum
+to $t$, while the sum of joint probabilities over all ordered distinct
+pairs of dependent events is bounded by
+\[
+ t^2\sum_{x,x':\,e_F(S)>0}\mu(x)\mu(x')2^{e_F(S)}
+ \le t^2\Delta_F(\mu).
+\]
+This inequality follows by grouping pairs according to their exact
+agreement set $S$ and upper-bounding the conditional probability of
+agreeing on $S$ by the largest marginal atom. By Janson's
+inequality~\cite[Theorem~1]{RW}, the probability that none of these
+augmented events occurs is at most $\exp(-t+t^2D_*/2)$, which in turn
+bounds the probability that no tuple in the family passes the graph
+tests alone. Taking a union bound over all at most
+$2^{1+n^{2-\zeta/2}}$ records of the permitted length completes the
+proof.
+\end{proof}
+
+Note the clean separation between encoding and decoding: while we may
+inspect the entire random graph to select a record and establish the
+existence of a witnessing law, only the decoding rule must operate
+solely from the record. Because the union bound ranges over all fixed
+records, the conclusion applies immediately to the selected record
+without conditioning the graph on its choice.
+
+\subsection{Shared coordinates}\label{sec:seeds}
+
+We now show how a single short record can encode a large family of
+sublist choices simultaneously: sharing a coordinate between two
+positions makes an unreserved pair inexpensive to record, whereas
+disjoint coordinates across a reserved pair suppress the probability of
+hitting any prescribed pair of labels.
+
+Partition $H$ into a bounded number of groups, reserving all pairs
+between certain pairs of distinct groups and none within any single
+group. Assign one coordinate, taking $D_0=\ceil{n^\zeta}$ values, to
+each unreserved unordered pair of groups (including each group paired
+with itself), and call a vector of all coordinate values a \emph{seed}.
+Each position $i$ observes the $r_i$ coordinates incident with its
+group, and within its label list we carve out $D_0^{r_i}$ pairwise
+disjoint sublists of equal length $l_i$, indexed by the possible local
+coordinate vectors. Denote by $Z_i$ the sublist selected by a given
+seed; in particular, every \emph{active} label---one belonging to some
+sublist---uniquely determines its local vector. Our construction will
+ensure that
+\begin{equation}\label{eq:subsizes}
+        l_i\ge n^{1-\lambda},\qquad l_iD_0^{r_i}\ge n/m^{13}
+\end{equation}
+for a fixed small $\lambda>0$, where the first bound controls behavior
+on each individual seed and the second controls the uniform mixture
+across seeds.
+
+The record specifies the group structure, the coordinate assignment,
+and for every label either its local vector or its inactivity. For each
+unreserved pair of positions, it records $R_{ij}$ only on active cells
+whose endpoints agree on their shared coordinates. Since the two
+positions share at least one coordinate and every coordinate value
+appears equally often on each side, at most $n^2/D_0$ cells are
+recorded per unreserved pair, whereas across any reserved pair the two
+local coordinate sets are disjoint. At this level, the decoded family
+consists of all tuples of active labels consistent with a common seed
+that avoid the recorded forbidden cells; additional constraints may be
+imposed by appending further data to the record. Including the
+injections and signs, the bit length of this header has
+\begin{equation}\label{eq:head}
+      O_p(h^2n\log n)+O(h^2 n^2/D_0)=n^{2-\zeta+o(1)}
+      \quad\text{as an upper bound}.
+\end{equation}
+Here the implicit constants may depend on the fixed upper bound on the
+number of groups.
+
+\begin{lemma}\label{lem:projections}
+Suppose $h\le A_0m$, $0<\tau<1/10$, and $2\lambda+\tau<1/3$, and
+assume~\eqref{eq:subsizes}. Suppose that for at least half the seeds
+there is a law $\mu_z$ on the final family restricted to that seed
+such that for fixed $K_0,\gamma>0$ and every $S\subseteq H$ of size
+$s=|S|$,
+\begin{align}
+ \mu_z[x_S]&\le K_0\,2^{\binom s2}\prod_{i\in S}(2/l_i)
+                                      &&(s\le\tau m),\label{eq:short}\\
+ 2^{e_F(S)}\mu_z[x_S]&\le 2^{-\gamma m^2}
+                                      &&(s>\tau m).\label{eq:long}
+\end{align}
+Then their uniform mixture $\mu$ satisfies
+$\Delta_F(\mu)\le n^{-2+\zeta/3}$ for all sufficiently large $n$.
+\end{lemma}
+
+\begin{proof}
+Only subsets containing at least one reserved pair contribute to
+$\Delta_F$. For subsets of size two, averaging over seeds is essential:
+across a reserved pair, two active labels fix $r_i+r_j$ distinct
+coordinates, so the probability of observing them in the uniform
+mixture over good seeds is at most
+$16K_0/(l_i l_j D_0^{r_i+r_j})\le16K_0m^{26}/n^2$. For
+$3\le s\le\tau m$, even on a single seed each summand in $\Delta_F$ is
+at most $K_0\,2^{s^2}n^{-(1-\lambda)s}$, so summing over all subsets in
+this range contributes at most
+$K_0\sum_{s\ge3}(h n^{-1+\lambda+\tau})^s=o(n^{-2})$. Finally, the
+remaining subsets contribute at most $2^{h-\gamma m^2}$, completing the
+bound.
+\end{proof}

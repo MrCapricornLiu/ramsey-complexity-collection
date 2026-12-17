@@ -1,0 +1,101 @@
+\section{Uniform evaluation of the small-support witness}\label{app:explicit}
+
+We now supply the polynomial-time evaluable port graph behind the
+uniformity assertion of Theorem~\ref{thm:small}, combining two
+standard expander constructions: the routed edge-incidence product
+of Kopparty, Ron-Zewi, and Saraf~\cite[Section~3.2]{KRS} and the
+zig-zag product of Reingold, Vadhan, and
+Wigderson~\cite[Sections~3--4]{RVW}. Our parameter choices produce
+exactly sixteen ports per pigeon and at most $c$ holes for all
+sufficiently large $k=3m$, yielding polynomial-time evaluation with
+fixed constant tables.
+
+\paragraph{A fixed local table.}
+Fix a sufficiently small positive rational $\rho$ and a sufficiently
+large power of four $K$, and set $s_0=K/256$. We first establish the
+existence of a local routing map assigning eight ports to each of
+$K$ labels into $s_0$ slots such that every subset of $j\le\rho K$
+labels has at least $4j$ unique neighbors among the slots. Failure
+for a given subset implies that its entire neighborhood has size at
+most $6j$; choosing ports independently and uniformly at random
+gives, for each positive integer $j$, a failure probability bounded
+by
+\[
+ \binom Kj\binom{s_0}{6j}(6j/s_0)^{8j}
+ \le \bigl[Cj/K\bigr]^j,\qquad
+ C=3^7(6\cdot256)^2 .
+\]
+Choosing $\rho$ so that $6\rho\le1/256$ and $C\rho\le1/4$ makes the
+sum over all sizes strictly less than one, proving that such a table
+exists.
+
+\paragraph{An outer graph of any power-of-two order.}
+We work with regular undirected graphs equipped with labeled ports
+and a rotation involution sending each vertex and outgoing port to
+the opposite endpoint and reverse port (allowing loops and parallel
+edges). Set $\epsilon=\rho/8$ and $\eta=\epsilon/8$. For every power
+of two $n\le K^2$, fix a $K$-regular graph whose normalized
+transition operator has spectral norm at most $\epsilon$ on the
+mean-zero subspace, and fix an auxiliary graph $H_0$ of degree
+$\sqrt K$ on $K^2$ vertices with mean-zero norm at most $\eta$. Both
+families exist by choosing independent uniform translations on a
+binary vector space of the required size: each translation is
+self-inverse, and every nontrivial character has eigenvalue equal to
+an average of independent fair signs. For degree $D$ and spectral
+threshold $\delta$, the exponential moment bound for Rademacher sums
+bounds the union failure probability by $2K^2\exp(-D\delta^2/2)$,
+which falls below one in both regimes for sufficiently large $K$.
+All of these constant-size base tables can be located
+deterministically by finite search, verifying character sums against
+rational thresholds.
+
+Given any $K$-regular graph on $n$ vertices, form the zig-zag
+product of its square with $H_0$: from a vertex together with an
+attached two-step port, take an $H_0$-step on the port, follow the
+resulting two-step walk in the outer graph (replacing the port by
+its reverse), and take a second $H_0$-step. This produces a
+$K$-regular graph on $nK^2$ vertices whose rotation involution
+simply reverses the three steps. Writing $P$ for the middle
+permutation, $J$ for averaging over attached ports, and $A$ for the
+local transition operator, we have $\|A-J\|\le\eta$ and hence
+\[
+       \|APA-JPJ\|\le 2\eta+\eta^2 .
+\]
+On the mean-zero subspace, $JPJ$ has norm at most $\epsilon^2$
+because it acts on port-invariant functions as the squared outer
+walk, so the product's mean-zero norm is at most
+$\epsilon^2+2\eta+\eta^2\le\epsilon$. Starting from the appropriate
+base table and iterating yields every power-of-two order; because
+each enlargement makes two recursive calls to the previous rotation
+map, port evaluation runs in time polynomial in the graph order.
+
+\paragraph{From edges to pigeons.}
+For all sufficiently large $k$, select a power of two $n$ satisfying
+$k\le nK<2k$, and take as pigeons the first $k$ edges (in a fixed
+order) of the bipartite double cover of the outer graph on $n$
+vertices, where each left vertex and outgoing port defines an edge
+whose right endpoint and port are given by the rotation involution.
+Give each of the $2n$ vertices its own $s_0$ dedicated slots,
+consuming $2ns_0<k/64<c$ holes in total. Each edge receives eight
+ports from the local table indexed by its port label at each of its
+two endpoints, giving sixteen ports per pigeon.
+
+Given any subset of $j\le \rho^2 k/8$ selected edges, call a vertex
+\emph{heavy} if it is incident to more than $\rho K$ selected edges;
+each side contains at most $j/(\rho K)$ heavy vertices. Decomposing
+the indicator vectors of the two heavy sets into constant and
+mean-zero components bounds the number of edges (with multiplicity)
+running between heavy vertices by
+\[
+ \frac{K}{n}\left(\frac{j}{\rho K}\right)^2
+       +\epsilon K\frac{j}{\rho K}\le j/4 .
+\]
+Consequently, at least $3j/4$ selected edges have at least one light
+endpoint. Summing the local unique-neighbor guarantees over all
+light vertices---whose slot sets are pairwise disjoint---yields at
+least $3j$ unique-neighbor holes, establishing~\eqref{eq:expand} up
+to $R=\floor{\rho^2 k/8}=\Omega(c)$ (with any surplus holes left
+unused). Fixing a deterministic search order for the constant-size
+tables makes the entire port map uniform, and combining it with the
+addressing and decoding schemes of Section~\ref{sec:sparse}
+completes the polynomial-time evaluation.

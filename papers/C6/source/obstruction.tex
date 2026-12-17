@@ -1,0 +1,83 @@
+\section{An obstruction to rewriting unary operands}\label{app:obstruction}
+
+A natural approach to extending Theorem~\ref{thm:operands} to
+unrestricted unary PCR is to rewrite each operand as a linear
+combination of products close to suitable low-dimensional row spaces.
+Here we show that even a single operand produced by a short derivation
+can force any such conversion to be exponentially large, even when the
+row spaces are chosen specifically for that operand. Throughout this
+appendix we number the rows from $1$ to $k$.
+
+\begin{proposition}\label{prop:obstruction}
+Fix $0<\eps\le1$ and use $\tau,h,e$ from
+Section~\ref{sec:statements}. For all sufficiently large $m$,
+over any field and on any simple graph, there is a unary PCR
+derivation using polynomially many monomials in $N$, containing
+an operand $P$ with the following property. For any spaces
+$\dim W_i\le N^\tau$, an expression for its evaluation as a
+linear combination of tuples satisfying
+$|\{i:\dist(g_i,W_i)>e\}|<h$ must use at least
+\[
+                      N^{(\eps/3)(1/2-\tau)k}
+\]
+distinct tuples.
+\end{proposition}
+\begin{proof}
+Set $r_*=\floor{N^\tau}$ and $b=\ceil{N^{\eps/4}}$, choose a subset $B$
+of $N/2$ vertices, and select $b$ pairwise disjoint subsets $D_j$ of
+size $\floor{N/(2b)}$ inside its complement. Write
+$f_j=\mathbf 1_{B\cup D_j}$ and fix an arbitrary vertex $a$; we
+construct a short derivation whose operand evaluates to
+\[
+          \ind{x_1=a}\ind{x_2=a}
+                      \sum_{j=1}^b\prod_{i=3}^k f_j(x_i).
+\]
+Starting from the collision axiom $X_{1a}X_{2a}$, for each $j$ multiply
+successively by every negative variable $\overline X_{iv}$ with $i\ge3$
+and $v\notin B\cup D_j$, sum the $b$ resulting monomials, and use this
+sum as the operand in one further multiplication. Even counting
+monomial occurrences with multiplicity, $O(bkN+b^2)$ suffice.
+
+Now fix any subspaces $W_i$ satisfying the dimension bound and set
+$L=N^{1-\eps/2}$. In any single row, at most $r_*$ of the functions
+$f_j$ can lie at distance at most $L$ from $W_i$: otherwise, choosing
+approximants for $r_*+1$ such functions would yield a combined error set
+of size at most $(r_*+1)L<\floor{N/(2b)}$, allowing us to pick an
+error-free vertex from each corresponding set $D_j$ on which the
+approximants evaluate to the identity matrix, contradicting the
+dimension bound. Since $r_*/b=o(1)$, averaging yields an index $j$ with
+at least $k/2$ rows among $4,\ldots,k$ lying at distance strictly
+greater than $L$; call these the \emph{far rows}. Fixing the first two
+coordinates at $a$ and the third at a vertex in $D_j$ isolates precisely
+the product of $f_j$ on the remaining rows.
+
+In each far row, we construct at least $L/(r_*+1)$ pairwise disjoint
+vertex sets of size at most $r_*+1$, each supporting a linear functional
+that annihilates $W_i$ and takes value $1$ on $f_j$. Indeed, after
+deleting at most $L$ vertices, $f_j$ still lies outside the restriction
+of $W_i$ to the remaining vertices, so a basis of that restriction
+together with $f_j$ attains full evaluation rank on some surviving set
+of at most $r_*+1$ points, yielding the desired functional. Removing the
+chosen set and repeating until more than $L$ vertices have been deleted
+produces the claimed family.
+
+Independently choose one such functional uniformly at random in each far
+row, and use point evaluation at a vertex of $B$ in every remaining
+non-far row. Their tensor product evaluates to $1$ on the restricted
+operand. On the other hand, every admissible tuple has more than
+$(1/2-\tau)k$ far rows whose factor lies within distance $e$ of $W_i$,
+and for the tuple to survive under the tensor functional, the chosen
+functional in each such row must meet that factor's error set. By
+disjointness of the supports, this occurs in a given row with
+probability at most
+\[
+               (r_*+1)e/L\le N^{-\eps/3}.
+\]
+Because the representation and all coefficients are fixed before
+sampling the random functionals, independence across rows together with
+a union bound over the tuples establishes the required count.
+\end{proof}
+
+This obstruction applies specifically to rewriting individual operands;
+an actual unary PCR refutation need not pass through such a derivation
+fragment.

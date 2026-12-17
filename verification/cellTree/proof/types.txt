@@ -1,0 +1,6 @@
+Ramsey.CellTree.result	Ramsey.CellTree.Goal	Ramsey.CellTree.Result	Ramsey.CellTree.Goal
+Ramsey.CellTree.finite_result	Ramsey.CellTree.FiniteGoal	Ramsey.CellTree.Result	Ramsey.CellTree.Goal
+Ramsey.CellBasis.result	Ramsey.CellTree.CellGoal	Ramsey.CellBasis.Result	Ramsey.CellTree.CellGoal
+Ramsey.CellRate.result	Ramsey.CellTree.VolumeGoal	Ramsey.CellRate.Result	Ramsey.CellTree.CellGoal
+Checked 4 theorem types against named closed propositions.
+Rejected 4 added premises and 4 changed targets.

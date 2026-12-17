@@ -1,0 +1,135 @@
+\section{Avoiding deletions and sparse errors}\label{sec:operands}
+
+We now fix a graph satisfying the conclusion of
+Theorem~\ref{thm:uniform}; every subsequent choice, including the vertex
+lists, may depend adaptively on this graph. We continue to assume
+\eqref{eq:room} and use the parameters in \eqref{eq:parameters}.
+
+\begin{lemma}\label{lem:lists}
+Suppose that a set of at most $2^{2m-4096r+1}$ directed pairs
+covers both orientations of all deleted edges. For any prescribed
+order one can choose disjoint lists of size $\ell$, in increasing
+order from row to row, with no deleted edges between them.
+In addition, given at most $2^{1024r^2}$ families $(E_i)_{i\in[k]}$
+of sets $E_i\subseteq V$ of size at most $2^{m-4096r}$, the lists
+can be chosen so that in each family fewer than $16r$ rows have
+$E_i$ meeting their own list.
+\end{lemma}
+
+\begin{proof}
+Partition the ordered vertex set into disjoint consecutive pools of size
+$a=2^{m-r}$ (feasible since $ka\le N$), and independently sample a
+uniform list of $\ell$ distinct vertices from each pool, which is valid
+since $\ell\le2^{1024r}\le a$. Any fixed directed pair appears across
+two lists with probability at most $(k\ell/a)^2$ by a union bound over
+pairs of distinct row indices, while a given set $E_i$ intersects its
+row's list with probability at most $\ell |E_i|/a$. Because hits across
+different rows are independent for each fixed family, summing over all
+families and all subsets of $16r$ rows bounds the total failure
+probability by
+\begin{align*}
+ &2^{2m-4096r+1}(k\ell/a)^2
+       +2^{1024r^2+k}\bigl(\ell 2^{m-4096r}/a\bigr)^{16r}\\
+ &\hspace{1em}\le 2^{1-2046r}
+       +2^{1024r^2+k-3071r\cdot16r}<1.
+\end{align*}
+Here we used $k\ell\le2^{1024r}$ and $k\le r^2$. (Taking a contiguous
+block after a uniform cyclic shift within each pool works equally well,
+as the calculation depends only on individual vertex inclusion
+probabilities within each pool.)
+\end{proof}
+
+Select the lists via Lemma~\ref{lem:lists} and apply
+Theorem~\ref{thm:uniform} to the given subspaces with $\dim W_i\le2^r$.
+The resulting maps define the restriction
+\[
+             x\in[X]^k\longmapsto
+             (P_i(x_i))_{i\in[k]}\in V^k .
+\]
+Here the restricted multipartite graph inherits its edges from $G$.
+Every clique on a subset of rows maps to a legal choice in the edited
+graph $H$ on those rows, because the lists respect the prescribed vertex
+order, every selected cross-edge survives deletion, and edge additions
+only enlarge the set of legal choices. Both proof models require only
+this one-way implication: by contraposition, any condition supported on
+locally illegal choices in the edited instance pulls back to illegal
+assignments on the restricted grid.
+
+\begin{proposition}[Finite operand bound]\label{prop:transfer}
+Under the deletion bound of Lemma~\ref{lem:lists}, let
+$\dim W_i\le2^r$. There is no refutation using a dictionary with
+at most $2^{1024r^2}$ tuples if each tuple satisfies
+\[
+               |\{i:\dist(g_i,W_i)>2^{m-4096r}\}|<16r.
+\]
+With zero errors outside the exceptional rows, the number of
+tuples is unrestricted.
+\end{proposition}
+
+\begin{proof}
+For each dictionary tuple, select an approximant in $W_i$ at every
+nonexceptional row and supply the resulting disagreement sets as its
+error family in Lemma~\ref{lem:lists}, placing empty sets in the
+exceptional rows (in the exact case, no error sets need to be avoided).
+On the restricted grid, every product has fewer than $32r=R$ rows
+outside the common code $U$---counting both the original exceptions and
+any additional error hits---so every represented operand lies in
+$\cW_{R-1}$.
+
+We show by induction that every restricted proof line belongs to
+$\cI_R$. Each input depending only on a set $S$ vanishes on $\cK_S$ by
+the pullback property above and is constant outside $S$, placing it in
+$B_S\cap W(S)\subseteq\cI_R$. Linear combinations preserve membership,
+and at any multiplication step the operand belongs to
+$\cI_R\cap\cW_{R-1}=\cI_{R-1}$ by Lemma~\ref{lem:descent}, so
+multiplying by the restricted one-row function returns the product to
+$\cI_R$. Applying this invariant to the derived constant $1$ contradicts
+$\cI_R\cap W(\varnothing)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:operands}]
+Set $k=3m$ and
+\[
+                         r=\floor{\eps m/4096}.
+\]
+For fixed $\eps$ and all sufficiently large $m$, the parameter
+hypotheses \eqref{eq:room} hold and $r\ge\tau m$. Consequently,
+$N^\tau\le2^r$, $h\le16r$, $e\le2^{m-4096r}$, and
+\[
+        \log(N^{\tau^2 k})=3\tau^2m^2\le1024r^2 .
+\]
+Moreover, the number of directed edge losses is at most
+$2N^{2-\eps}\le2^{2m-4096r+1}$, so both claims follow from
+Proposition~\ref{prop:transfer}. Finally,
+\[
+    \Prb[K_k\subseteq G]\le N^k2^{-\binom{k}{2}}
+            =2^{-3m^2/2+3m/2}\le1/N
+\]
+for all sufficiently large $m$, and combining this bound with
+Theorem~\ref{thm:uniform} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:degree}]
+Set $W_i=A_i(d)$. Any monomial of formal total degree less than $h(d+1)$
+has fewer than $h$ rows of degree strictly greater than $d$; evaluating
+it factors the monomial over rows so that every remaining row factor
+lies in $W_i$ exactly. Evaluating the formal PC refutation yields a
+valid proof in the grid model (even when the features are not Boolean or
+identify distinct vertices), so the exact part of
+Theorem~\ref{thm:operands} rules out any refutation whose multiplication
+operands all have degree less than $h(d+1)$, regardless of the number of
+monomials. (Each formal proof uses only finitely many variables, even
+for an infinite feature family.)
+
+When each row has at most $Cm$ features, we may enlarge $C$ to a
+positive integer if necessary; counting monomials then gives
+\begin{equation}\label{eq:featurecount}
+       \dim A_i(d)\le\binom{Cm+d}{d}
+          \le\left(\frac{\mathrm e(Cm+d)}{d}\right)^d
+          \qquad(d\ge1).
+\end{equation}
+Choosing a positive integer $L_0$ large enough that
+$\log(\mathrm e(CL_0+1))/L_0<\tau$ and setting $d=\floor{m/L_0}$
+satisfies the dimension hypothesis for all sufficiently large $m$,
+giving the stated quadratic lower bound.
+\end{proof}

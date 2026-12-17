@@ -1,0 +1,6 @@
+Ramsey.Triangular.result	Ramsey.Triangular.Goal	Ramsey.Triangular.Result	Ramsey.Triangular.Goal
+Ramsey.LayerRank.result	Ramsey.Triangular.RankGoal	Ramsey.LayerRank.Result	Ramsey.Triangular.RankGoal
+Ramsey.ColourLoad.result	Ramsey.Triangular.LoadGoal	Ramsey.ColourLoad.Result	Ramsey.Triangular.LoadGoal
+Ramsey.Exposure.result	Ramsey.Triangular.WitnessGoal	Ramsey.Exposure.Result	Ramsey.Triangular.WitnessGoal
+Checked 4 theorem types against named closed propositions.
+Rejected 4 added premises and 4 changed targets.

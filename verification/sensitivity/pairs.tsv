@@ -1,0 +1,7 @@
+Ramsey.TreeProfile.result	Ramsey.TreeProfile.Goal
+Ramsey.TreeUpper.result	Ramsey.TreeProfile.UpperGoal
+Ramsey.Capacity.result	Ramsey.Capacity.Goal
+Ramsey.Expansion.result	Ramsey.Expansion.Goal
+Ramsey.ExpansionGraph.result	Ramsey.ExpansionGraph.Goal
+Ramsey.Expansion.board	Ramsey.Expansion.BoardGoal
+Ramsey.Palette.Maximum.tradeoff	Ramsey.Palette.Maximum.Goal

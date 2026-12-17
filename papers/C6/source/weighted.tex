@@ -1,0 +1,121 @@
+\section{A common multiplier in a filtered algebra}\label{sec:weighted}
+
+Throughout this section we work on an arbitrary finite nonempty domain
+$\Omega$ over a finite field $F$ of order $q$. Let
+$\cL_0\subseteq\cL_1\subseteq \cdots$ be linear subspaces of $F^\Omega$
+containing the constant $1$ and satisfying
+$\cL_i\cL_j\subseteq\cL_{i+j}$. Scaling levels so that each test has
+level one, an atom $Q_A$ is specified by a test subspace $A\le\cL_1$;
+the family of permitted initial supports may be arbitrary, while the
+remaining proof rules follow Theorem~\ref{thm:sums}.
+
+For a subspace $I$, set
+\[
+ \begin{aligned}
+ M&=\sum_{j=0}^t z^j\dim\cL_j, &
+ M(I)&=\sum_{j=0}^t z^j\rho(\cL_j,I).
+ \end{aligned}
+\]
+We call $I$ \emph{stable through $b$} if $f\in I\cap\cL_i$ and
+$g\in\cL_j$ imply $fg\in I$ whenever $i+j\le b$.
+
+\begin{lemma}[Weighted rank criterion]\label{lem:weighted}
+Let $t\ge1$ be an integer, $0<z\le1/4$, and suppose that
+\begin{equation}\label{eq:mass}
+       z^t|\Omega|\le\exp(-zt/2),\qquad M(I)\ge M/2.
+\end{equation}
+Suppose $I$ is stable through $2q^2t$, and that every function
+in $\cL_{qt}$ supported inside any permitted initial support
+belongs to $I$. Then every semantic sum refutation using $s$
+atoms satisfies
+\[
+                          4s\ge\exp(zt/2).
+\]
+\end{lemma}
+
+\begin{proof}
+We adapt the common-multiplier method of~\cite{Pang,AIR,Ramsey}, using
+the same geometrically weighted sum of ranks twice: first to bound the
+approximation error of each individual atom, and then to find a single
+multiplier that annihilates the errors of all atoms simultaneously.
+
+\paragraph{Approximation of one atom.}
+Given $A\le\cL_1$, start with $P=1$; each step updates $P$ to
+\[
+                      P'=P(1-u^{q-1}),\qquad u\in A .
+\]
+By induction, $P$ always evaluates to one on the common zero set, so its
+remaining errors are confined to
+$E_P=\{x:P(x)\ne0,\ u(x)\ne0\text{ for some }u\in A\}$. Write $Z_P$ for
+the space of functions vanishing on $E_P$ and put
+$c_P(j)=\rho(\cL_j,Z_P)$.
+
+For a uniformly random $u\in A$ and any subspace $Y$, we claim that
+\begin{equation}\label{eq:pair}
+     \E_u\rho(uY,Z_P)\ \ge\ \tfrac12\rho(Y,Z_P).
+\end{equation}
+Following the rank argument of~\cite[Claim~4.12]{AIR}, choose points in
+$E_P$ whose evaluation functionals form a basis for the restriction of
+$Y$ to that set. At each selected point, $u(x)$ is uniform over $F$
+because the evaluation functional on $A$ is nonzero; moreover, at the
+surviving points where $u(x)\ne0$, the evaluations on $uY$ remain
+linearly independent by composing with multiplication by $u$. By
+linearity of expectation---requiring no independence across the selected
+points---the expected number retained is $(1-1/q)\rho(Y,Z_P)$,
+establishing \eqref{eq:pair}.
+
+Since $Z_{P'}$ contains $Z_P$ and
+$u\cL_{j-1}\subseteq Z_{P'}\cap\cL_j$ for every $j\ge1$ (as
+$u(1-u^{q-1})=0$ pointwise), we have
+\[
+ c_P(j)-c_{P'}(j)\ge\rho(u\cL_{j-1},Z_P),\qquad
+ \E_u c_{P'}(j)\le c_P(j)-\tfrac12 c_P(j-1).
+\]
+Importantly, the rank gain shifts the filtration index by only one, even
+though multiplying by the zero test costs $q-1$ levels.
+
+Because the level-zero rank cannot increase, summing with weights $z^j$
+yields
+\[
+ \E_u M(Z_{P'})\le (1-z/2)M(Z_P)+(z/2)z^t|\Omega|.
+\]
+Choosing at each step a test performing at least as well as the mean and
+repeating $t$ times produces an approximant $P\in\cL_{(q-1)t}$
+satisfying
+\begin{equation}\label{eq:cost}
+       M(Z_P)\le (1-z/2)^t M+z^t|\Omega|
+               \le 2\exp(-zt/2)M ,
+\end{equation}
+using $M\ge1$ together with \eqref{eq:mass}.
+
+\paragraph{One multiplier for every line.}
+Assume for contradiction that $4s<\exp(zt/2)$. Construct such an
+approximant $P_b$ for each atom $Q_{A_b}$ ($1\le b\le s$), and set
+$Z=\bigcap_b Z_{P_b}$. If $\cL_t\cap Z\subseteq I$, then for every $j\le t$,
+\[
+     \rho(\cL_j,I)\le\rho(\cL_j,Z)
+                   \le\sum_b\rho(\cL_j,Z_{P_b}).
+\]
+Summing with weights would then contradict $M(I)\ge M/2$ by
+\eqref{eq:cost}. We may therefore select a multiplier
+$f\in\cL_t\cap Z$ outside $I$. Because $f$ vanishes wherever any
+approximation errs, the pointwise identity $fQ_{A_b}=fP_b$ holds
+everywhere for every $b$. By linearity, $fg\in\cL_{qt}$ for
+every proof line $g$, regardless of cancellation among the atoms.
+
+\paragraph{The semantic rule.}
+We show by induction along the refutation that $fg\in I$ for every line.
+For an initial line this follows immediately from the hypothesis on
+permitted initial supports. Otherwise, set $h=fg$ and let $u,v$ be the
+two premise lines after multiplication by $f$. Then
+$\supp h\subseteq\supp u\cup\supp v$, yielding the pointwise identity
+\begin{equation}\label{eq:semantic}
+             h=h(u^{q-1}+v^{q-1}-u^{q-1}v^{q-1}).
+\end{equation}
+This extends the two-premise identity
+of~\cite[Definition~14 and Lemma~15]{BKZ} from prime fields to arbitrary
+finite extensions by the exact same calculation. By induction each
+summand has a factor in $I$, and its combined filtration level is at
+most $(2q-1)qt\le2q^2t$, so stability implies $h\in I$. Applying this to
+the constant goal line forces $f\in I$, a contradiction.
+\end{proof}

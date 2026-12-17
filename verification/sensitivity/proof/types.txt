@@ -1,0 +1,9 @@
+Ramsey.TreeProfile.result	Ramsey.TreeProfile.Goal	Ramsey.TreeProfile.Result	Ramsey.TreeProfile.Goal
+Ramsey.TreeUpper.result	Ramsey.TreeProfile.UpperGoal	Ramsey.TreeUpper.Result	Ramsey.TreeProfile.Goal
+Ramsey.Capacity.result	Ramsey.Capacity.Goal	Ramsey.Capacity.Result	Ramsey.Capacity.Goal
+Ramsey.Expansion.result	Ramsey.Expansion.Goal	Ramsey.Expansion.Result	Ramsey.Expansion.Goal
+Ramsey.ExpansionGraph.result	Ramsey.ExpansionGraph.Goal	Ramsey.ExpansionGraph.Result	Ramsey.ExpansionGraph.Goal
+Ramsey.Expansion.board	Ramsey.Expansion.BoardGoal	Ramsey.Expansion.Board	Ramsey.Expansion.BoardGoal
+Ramsey.Palette.Maximum.tradeoff	Ramsey.Palette.Maximum.Goal	Ramsey.Palette.MaximumSolution	Ramsey.Palette.MaximumChallenge
+Checked 7 theorem types against named closed propositions.
+Rejected 7 added premises and 7 changed targets.

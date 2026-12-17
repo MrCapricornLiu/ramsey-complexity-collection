@@ -1,0 +1,147 @@
+Thu Dec 17 00:58:41 UTC 2026
+filters inputs 107 source.sha256 bae890b8ccc881641025d09bca0349f826f9437fdabc61c9a352df671a79bb4d
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+staged <A>/formal
+No previous local .lake/build True
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+is not definitionally equal to the right-hand side
+Rejected the incorrect statement as expected.
+✔ [9047/9152] Built Ramsey.Definitions (12s)
+✔ [9048/9152] Built Ramsey.AdaptiveCode.FeatureCountGoal (15s)
+✔ [9049/9152] Built Ramsey.Rank (13s)
+✔ [9050/9152] Built Ramsey.Interpolate (22s)
+✔ [9051/9152] Built Ramsey.CodeBounds (24s)
+✔ [9052/9152] Built Ramsey.Coordinate (18s)
+✔ [9053/9152] Built Ramsey.Sampling (17s)
+✔ [9054/9152] Built Ramsey.AdaptiveCode.WeightedGoal (16s)
+✔ [9055/9152] Built Ramsey.Adaptive (23s)
+✔ [9056/9152] Built Ramsey.Descent (22s)
+✔ [9057/9152] Built Ramsey.AdaptiveCode.Weighted (28s)
+✔ [9058/9152] Built Ramsey.GraphModel (18s)
+✔ [9059/9152] Built Ramsey.Expose (16s)
+✔ [9060/9152] Built Ramsey.Partition (17s)
+✔ [9061/9152] Built Ramsey.Transport (16s)
+✔ [9062/9152] Built Ramsey.AdaptiveCode.CompressionGoal (17s)
+✔ [9063/9152] Built Ramsey.Bounds (16s)
+✔ [9064/9152] Built Ramsey.Gate (15s)
+✔ [9065/9152] Built Ramsey.Embedding (17s)
+✔ [9066/9152] Built Ramsey.AdaptiveCode.Pattern (17s)
+✔ [9067/9152] Built Ramsey.AdaptiveCode.RankGoal (14s)
+✔ [9068/9152] Built Ramsey.Numerics (16s)
+✔ [9069/9152] Built Ramsey.Asymptotic (19s)
+✔ [9070/9152] Built Ramsey.Union (18s)
+✔ [9071/9152] Built Ramsey.AdaptiveCode.RoomGoal (19s)
+✔ [9072/9152] Built Ramsey.Unary.Cochain (13s)
+✔ [9073/9152] Built Ramsey.Glue (22s)
+✔ [9074/9152] Built Ramsey.Unary.Model (14s)
+✔ [9075/9152] Built Ramsey.AdaptiveCode.Proof (19s)
+✔ [9076/9152] Built Ramsey.AdaptiveCode.PatternChoose (20s)
+✔ [9077/9152] Built Ramsey.AdaptiveCode.RankMinor (16s)
+✔ [9078/9152] Built Ramsey.AdaptiveCode.RankBounds (15s)
+✔ [9079/9152] Built Ramsey.AdaptiveCode.Exchange (16s)
+✔ [9080/9152] Built Ramsey.AdaptiveCode.ListsGoal (14s)
+✔ [9081/9152] Built Ramsey.AdaptiveCode.Room (20s)
+✔ [9082/9152] Built Ramsey.AdaptiveCode.MixedGoal (17s)
+✔ [9083/9152] Built Ramsey.Unary.Cover (15s)
+✔ [9084/9152] Built Ramsey.Retention (24s)
+✔ [9085/9152] Built Ramsey.Unary.Operand (29s)
+✔ [9086/9152] Built Ramsey.Unary.Sequence (22s)
+✔ [9087/9152] Built Ramsey.Unary.Count (26s)
+✔ [9088/9152] Built Ramsey.Unary.Chance (19s)
+✔ [9089/9152] Built Ramsey.AdaptiveCode.PolynomialGoal (15s)
+✔ [9090/9152] Built Ramsey.AdaptiveCode.TensorGoal (21s)
+✔ [9091/9152] Built Ramsey.AdaptiveCode.FeatureCount (13s)
+✔ [9092/9152] Built Ramsey.AdaptiveCode.SieveGoal (19s)
+✔ [9093/9152] Built Ramsey.AdaptiveCode.RankPatterns (19s)
+✔ [9094/9152] Built Ramsey.AdaptiveCode.Lists (19s)
+✔ [9095/9152] Built Ramsey.AdaptiveCode.Mixed (21s)
+✔ [9096/9152] Built Ramsey.AdaptiveCode.MixedPatternsGoal (21s)
+✔ [9097/9152] Built Ramsey.Unary.Exact (26s)
+✔ [9098/9152] Built Ramsey.Evaluate (24s)
+✔ [9099/9152] Built Ramsey.Unary.Mask (23s)
+✔ [9100/9152] Built Ramsey.Unary.Packing (22s)
+✔ [9101/9152] Built Ramsey.Unary.Challenge (20s)
+✔ [9102/9152] Built Ramsey.Unary.Random (25s)
+✔ [9103/9152] Built Ramsey.AdaptiveCode.Tensor (18s)
+✔ [9104/9152] Built Ramsey.AdaptiveCode.Grid (18s)
+✔ [9105/9152] Built Ramsey.AdaptiveCode.Polynomial (26s)
+✔ [9106/9152] Built Ramsey.AdaptiveCode.Sieve (15s)
+✔ [9107/9152] Built Ramsey.AdaptiveCode.MixedPatterns (15s)
+✔ [9108/9152] Built Ramsey.AdaptiveCode.Prune (19s)
+✔ [9109/9152] Built Ramsey.RowRank (22s)
+✔ [9110/9152] Built Ramsey.Unary.Transport (20s)
+✔ [9111/9152] Built Ramsey.Unary.Prune (17s)
+✔ [9112/9152] Built Ramsey.Unary.Local (17s)
+✔ [9113/9152] Built Ramsey.Unary.RealGraph (20s)
+✔ [9114/9152] Built Ramsey.AdaptiveCode.PcrGoal (14s)
+✔ [9115/9152] Built Ramsey.AdaptiveCode.Stable (24s)
+✔ [9116/9152] Built Ramsey.Unary.Targets (17s)
+✔ [9117/9152] Built Ramsey.Detection (25s)
+✔ [9118/9152] Built Ramsey.Unary.PackingLaw (21s)
+✔ [9119/9152] Built Ramsey.AdaptiveCode.UniformGoal (15s)
+✔ [9120/9152] Built Ramsey.AdaptiveCode.Pcr (18s)
+✔ [9121/9152] Built Ramsey.Unary.Arithmetic (24s)
+✔ [9122/9152] Built Ramsey.AdaptiveCode.TransferGoal (13s)
+✔ [9123/9152] Built Ramsey.AdaptiveCode.ChunkGoal (20s)
+✔ [9124/9152] Built Ramsey.AdaptiveCode.Transfer (12s)
+✔ [9125/9152] Built Ramsey.Unary.Fixed (17s)
+✔ [9126/9152] Built Ramsey.AdaptiveCode.ViewGoal (15s)
+✔ [9127/9152] Built Ramsey.AdaptiveCode.SchemeGoal (18s)
+✔ [9128/9152] Built Ramsey.Unary.Ordered (14s)
+✔ [9129/9152] Built Ramsey.AdaptiveCode.ChunkLaw (24s)
+✔ [9130/9152] Built Ramsey.AdaptiveCode.WindowGoal (12s)
+✔ [9131/9152] Built Ramsey.AdaptiveCode.StrengthGoal (12s)
+✔ [9132/9152] Built Ramsey.AdaptiveCode.Scale (25s)
+✔ [9133/9152] Built Ramsey.AdaptiveCode.BudgetGoal (16s)
+✔ [9134/9152] Built Ramsey.AdaptiveCode.Chunk (17s)
+✔ [9135/9152] Built Ramsey.AdaptiveCode.SumGoal (16s)
+✔ [9136/9152] Built Negative (15s)
+✔ [9138/9152] Built Ramsey.AdaptiveCode.Scheme (14s)
+✔ [9139/9152] Built Ramsey.AdaptiveCode.Window (26s)
+✔ [9140/9152] Built Ramsey.AdaptiveCode.Budget (21s)
+✔ [9141/9152] Built Ramsey.AdaptiveCode.EquationGoal (14s)
+✔ [9142/9152] Built Ramsey.AdaptiveCode.SchemeGraph (13s)
+✔ [9143/9152] Built Ramsey.AdaptiveCode.Equations (15s)
+✔ [9144/9152] Built Ramsey.AdaptiveCode.UniformRows (14s)
+✔ [9145/9152] Built Ramsey.AdaptiveCode.Uniform (12s)
+✔ [9146/9152] Built Ramsey.AdaptiveCode.View (13s)
+✔ [9147/9152] Built Ramsey.AdaptiveCode.FiniteSum (13s)
+✔ [9148/9152] Built Ramsey.AdaptiveCode.Strength (14s)
+✔ [9149/9152] Built Ramsey.AdaptiveCode.Sum (12s)
+✔ [9150/9152] Built Ramsey.AdaptiveCode.Equation (12s)
+✔ [9151/9152] Built Ramsey (11s)
+Build completed successfully (9152 jobs).
+	Command being timed: "python3 -IBS <LEAN-LAUNCHER> lake -d <A>/formal build Ramsey Negative"
+	User time (seconds): 1122.52
+	System time (seconds): 299.98
+	Percent of CPU this job got: 198%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:54.86
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3036400
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 21371904
+	Voluntary context switches: 177146
+	Involuntary context switches: 141879
+	Swaps: 0
+	File system inputs: 736
+	File system outputs: 1197088
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Thu Dec 17 01:11:04 UTC 2026
+Build completed with sources unchanged.

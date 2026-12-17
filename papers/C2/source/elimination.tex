@@ -1,0 +1,189 @@
+\section{Eliminating a position}\label{sec:elimination}
+
+To prove the cancellation lemma, we establish a stronger elimination
+statement in which auxiliary terms need only omit a prescribed
+coordinate. Setting $L_j=U_{[k]\bs\{j\}}$, put
+\[
+                 \cM(S,J)= B_S+\sum_{j\in J}L_j .
+\]
+Congruence modulo this subspace therefore means equality on all legal
+choices on $S$, up to a sum of terms each independent of some position
+in $J$.
+
+\begin{lemma}[Elimination]\label{lem:elim}
+Take $i\in S$, $T=S\bs\{i\}$ and $J\subseteq T$.
+If the lists are rich through $|T|+|J|$, then
+\begin{equation}\label{eq:elim}
+                  L_i\cap\cM(S,J)\ \subseteq\ \cM(T,J).
+\end{equation}
+\end{lemma}
+
+When $J=\varnothing$, one can simply extend each legal choice on $T$
+to position $i$. For general $J$, however, selecting a witness for
+position $i$ depending on $x_j$ could cause a term in $L_j$ to acquire
+a dependence on $x_j$. We therefore track all witnesses
+simultaneously: a pair of witnesses gives two decompositions on the
+intersection of their neighborhoods, and longer tuples record the
+consistency of these decompositions on higher intersections.
+
+\begin{proof}
+Consider tuples $\ell$ of elements of $A_i$ (with repetitions
+allowed), and write $|\ell|$ for length. For a fixed $\ell$, restrict
+every list $A_h$ to the common neighborhood of the entries of $\ell$,
+and attach the subscript $\ell$ to $\cM$ to denote the corresponding
+subspace under these restricted lists, while keeping $V^k$ as the
+common domain of all functions. A cochain of length $t$ assigns to
+each tuple $\ell$ of length $t$ a function $f(\ell)$ on $V^k$. For a
+tuple of length $t+1$, define
+\[
+   (\partial f)(v_0,\ldots,v_t)=
+   \sum_{a=0}^t(-1)^a f(v_0,\ldots,\widehat v_a,\ldots,v_t).
+\]
+Here the hat indicates deletion of an entry, and the space of
+cochains of length $-1$ is taken to be zero. Deleting an entry enlarges the
+restricted lists, so the legality sets grow and the corresponding
+subspace $\cM$ can only shrink; thus $\partial$ preserves membership
+in these spaces across consecutive lengths. Moreover, $\partial^2=0$,
+as the two ways of deleting any pair of entries cancel with opposite
+signs.
+
+Because our induction passes from tuples of length $t$ to longer
+tuples while reducing $|J|$, we prove the following stronger claim for
+all $t\ge0$: assuming richness through $|T|+|J|+t$, whenever a cochain
+satisfies
+\begin{equation}\label{eq:closed}
+    (\partial f)(\ell)\in\cM_\ell(T,J)\qquad (|\ell|=t+1),
+\end{equation}
+there exists a cochain $g$ of length $t-1$ such that
+\begin{equation}\label{eq:exact}
+    f(\ell)-(\partial g)(\ell)\in\cM_\ell(T,J)\qquad (|\ell|=t).
+\end{equation}
+When $t=0$, the correction term is understood to be zero. This
+base length yields~\eqref{eq:elim}: indeed, given $f(\varnothing)$ in
+the left-hand side of~\eqref{eq:elim} and any $v\in A_i$, freeze
+$x_i=v$ in a decomposition modulo $\cM(S,J)$. Every choice legal on
+$T$ under the lists restricted by $(v)$ extends legally by assigning
+$v$ to the pivot position. Freezing maps every term of $L_j$ into
+$L_j$ and leaves $f(\varnothing)$ fixed. This verifies~\eqref{eq:closed}
+for the length-zero cochain.
+
+We proceed by induction on $|J|$, simultaneously over all families of
+lists, choices of pivot, sets $T$, and lengths $t$. In the base case
+$J=\varnothing$, richness furnishes for each $x\in V^k$ a witness
+$a(x)\in A_i$ adjacent to $x_h$ for every $h\in T$. For $t\ge1$,
+define
+\[
+          g(\ell)(x)=f(a(x),\ell)(x)\qquad(|\ell|=t-1),
+\]
+where $(a(x),\ell)$ denotes prepending a single entry. For every tuple
+with $|\ell|=t$, evaluating $f(\ell)-(\partial g)(\ell)$ at $x$ yields
+$(\partial f)(a(x),\ell)(x)$, an identity that also holds under our
+convention at $t=0$. If $x$ is legal on $T$ under the lists restricted
+by $\ell$, it remains legal after prepending $a(x)$,
+so~\eqref{eq:closed} forces this value to vanish, as required.
+
+For the inductive step, write $J=J'\cup\{j\}$ with $j\notin J'$.
+By~\eqref{eq:closed}, we may choose a cochain $p$ of length $t+1$
+satisfying
+\[
+ p(\ell)\in L_j,\qquad
+ (\partial f)(\ell)-p(\ell)\in\cM_\ell(T,J').
+\]
+Applying $\partial$ gives $(\partial p)(\ell)\in L_j\cap\cM_\ell(T,J')$
+at length $t+2$. Invoking the inductive hypothesis~\eqref{eq:elim} for
+the smaller index set $J'$ with pivot $j$ on the lists restricted by
+$\ell$, we deduce that
+\[
+             (\partial p)(\ell)\in\cM_\ell(T\bs\{j\},J').
+\]
+Here the required richness holds by adjoining the entries of $\ell$ to
+each test set, since $(|T|-1)+|J'|+(t+2)=|T|+|J|+t$.
+
+Next, apply the induction hypothesis to $p$ at length $t+1$, using the
+original lists, pivot $i$, and position set $T\bs\{j\}$; this requires
+richness only through $(|T|-1)+|J'|+(t+1)=|T|+|J|+t-1$, yielding a
+length-$t$ cochain $w$ such that
+\[
+       p(\ell)-(\partial w)(\ell)\in\cM_\ell(T\bs\{j\},J')
+       \qquad (|\ell|=t+1).
+\]
+Freeze $x_j$ at a single fixed vertex throughout $w$. Because the same
+value is substituted in every term, this operation commutes with
+$\partial$, and it preserves the congruence above since the modulus
+ignores position $j$ in its legality test while $p(\ell)$ is
+independent of $j$. Thus $w(\ell)\in L_j$, and the right-hand subspace
+is contained in $\cM_\ell(T,J')$. Adding the two congruences yields
+$\partial(f-w)(\ell)\in\cM_\ell(T,J')$ at length $t+1$. One final
+application of the induction hypothesis at length $t$ to $f-w$
+establishes~\eqref{eq:exact} upon restoring the $L_j$ term. Since all
+cancellations rely only on additive inverses, the proof holds over
+every field.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:descent}]
+Consider an element of $\cI_r\cap\cW_{r-1}$ written as a sum grouped
+by sets of positions, and for each set $S$ of size $r$, write
+$f_S\in U_S\cap B_S$ for its contribution. Fix an arbitrary base
+vertex and let $E_i$ be the operator that sets position $i$ to that
+vertex. Applying $\prod_{i\in S}(1-E_i)$ annihilates all other
+summands as well as $\cW_{r-1}$, and therefore annihilates $f_S$. In
+the resulting expansion, every term other than $f_S$ itself is
+independent of at least one coordinate in $S$; grouping these terms by
+one such omitted position yields
+\[
+              f_S=\sum_{i\in S} g_i,\qquad
+              g_i\in U_{S\bs\{i\}} .
+\]
+
+We eliminate these summands one by one. At any stage, let
+$R\subseteq S$ denote the remaining indices, maintaining the invariant
+that the remaining sum vanishes on $\cK_S$. Choose $i\in R$ and set
+$J=R\bs\{i\}$, so that $g_i\in L_i\cap\cM(S,J)$. Applying
+Lemma~\ref{lem:elim}---valid since $|S|-1+|J|\le 2q-2$---we obtain a
+decomposition
+\[
+        g_i=b+\sum_{j\in J} h_j,\qquad
+        b\in B_{S\bs\{i\}},\quad h_j\in L_j .
+\]
+Freezing all coordinates outside $S\bs\{i\}$ on both sides leaves $g_i$
+unchanged, preserves the indicated subspace memberships, and places
+$b$ in $\cI_{r-1}$. Setting $b$ aside and absorbing each frozen $h_j$
+into $g_j$ for every $j\in J$ ensures that each updated term still
+omits its own index and belongs to $U_S$; since $b$ vanishes on
+$\cK_S$, the invariant is preserved. Processing all indices yields
+$f_S\in\cI_{r-1}$ for each $S$. The reverse inclusion is immediate,
+and iterating the identity down to $\cI_0$ excludes $1$.
+\end{proof}
+
+\begin{proposition}[Sharpness for elimination]\label{prop:sharp}
+For $k\ge q\ge2$, take full lists in the complete graph on $2q-2$
+vertices. They are rich through $2q-3$. Over every field,
+\eqref{eq:elim} fails when $|S|=q$ and $J=T$, and
+$\cI_q\cap\cW_{q-1}\ne\cI_{q-1}$.
+\end{proposition}
+
+\begin{proof}
+Set $r=q-1$ and partition the vertex set into two parts $A,B$ of size
+$r$. For $T=S\bs\{i\}$, define
+\[
+       f=\prod_{j\in T}\ind{x_j\in A},\qquad
+       g=(-1)^r\prod_{j\in T}\ind{x_j\in B}.
+\]
+On every assignment legal on $S$, we have $f=\ind{x_i\in B}(f-g)$: by
+distinctness of the chosen vertices, $x_i\in A$ forces $f=0$, whereas
+$x_i\in B$ forces $g=0$. Rewriting each $B$-indicator as one minus the
+corresponding $A$-indicator cancels the top product in $f-g$,
+expressing the right-hand side as a sum of terms each independent of
+some position in $T$.
+
+Fix a bijection between $A$ and $B$ and assign one matched pair to
+each position of $T$. Consider the linear functional given by the
+alternating sum of evaluations over the two choices from each pair,
+with sign $+1$ at the all-$A$ choice and all other coordinates held
+fixed. This functional annihilates $B_T$ and every $L_j$ with
+$j\in T$, yet evaluates to one on $f$; hence $f$
+violates~\eqref{eq:elim}. Moreover, the difference $f-\ind{x_i\in B}(f-g)$ lies
+in $\cI_q\cap\cW_{q-1}$ and attains the same nonzero alternating sum,
+whereas every summand defining $\cI_{q-1}$ either omits some member of
+$T$ or belongs to $B_T$, proving the second failure.
+\end{proof}
