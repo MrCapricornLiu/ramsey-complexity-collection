@@ -7,10 +7,10 @@ Start in the repository root. Choose the checks that match your question. Readin
 For a project imported from this repository, set [overleaf.tex](overleaf.tex) in the root as the [main document](https://docs.overleaf.com/getting-started/recompiling-your-project/the-main-document) and choose pdfLaTeX. Edit this line in `overleaf.tex` to select a paper.
 
 ```tex
-\def\RamseyPaper{C1}
+\def\RamseyPaper{C0}
 ```
 
-Choose `C1`, `C2`, `C3`, `C4`, `C5`, `C5K`, `C5R` or `C6`. Compile with `overleaf.tex` open. The file loads the selected manuscript and directs BibTeX to its bibliography. If references from a previous selection persist, recompile from scratch.
+Choose `C0`, `C1`, `C2`, `C3`, `C4`, `C5`, `C5K`, `C5R` or `C6`. Compile with `overleaf.tex` open. The file loads the selected manuscript and directs BibTeX to its bibliography. If references from a previous selection persist, recompile from scratch.
 
 For a project containing just one paper, copy the contents of that paper's `source/` directory into the root of a blank project. Keep `main.tex`, the other `.tex` files and `references.bib` together and select `main.tex` as the main document.
 
@@ -42,10 +42,12 @@ Use Python 3.10 or later, Bash, GNU coreutils and `cmp`. The scripts use only th
     python3 -IBS verification/check.py | cmp - verification/records.tsv
     python3 -IBS verification/controls.py | cmp - verification/controls.txt
     python3 -IBS verification/combined.py
+    python3 -IBS verification/C0/check.py
+    python3 -IBS verification/C0/examples.py | cmp - verification/C0/examples.txt
 )
 ```
 
-The checksum file covers all distributed files except itself. The record checker reconstructs the import closure of each profile and compares its inputs and acceptance records. The controls alter nine scratch records and require the checker to reject each change. The last command matches the combined root and source list to the union of the 14 profiles. These commands are offline consistency checks. They use the supplied files as their reference and run no proof kernel.
+The checksum file covers all distributed files except itself. The record checker reconstructs the import closure of each of the 14 profiles and compares its inputs and acceptance records. The controls alter nine scratch records and require the checker to reject each change. `combined.py` matches the combined root and source list to the union of the 14 profiles. The final two commands run the C0 consistency checks (covering its 117-file Lean manifest, article cross-references, compiled inventories, edge-change records and claim correspondence) and deterministic finite examples. These commands are offline consistency checks. They use the supplied files as their reference and run no proof kernel.
 
 To examine one profile or to check just its sources, use
 
@@ -76,7 +78,7 @@ The default build target is `Ramsey`. The locked Lake configuration also declare
 
 The Lean commit is `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The dependency check compares each package commit and its tracked files with the manifest. The first download needs network access. The recorded runs reused the locked package cache. No local build products, downloaded dependencies or large proof exports are distributed here. Allow tens of gigabytes of free space for full replays, especially for the extra package copy made by the default check.
 
-## Build and inspect all eight papers together
+## Build and inspect C1–C6, C5K and C5R together
 
 The shared [import root](formal/Ramsey.lean) combines the imports of all 14 profiles. From the repository root, run
 
@@ -128,3 +130,20 @@ The inspector needs a new output directory. It reads the compiled environment, c
 5. The final `default` mode makes a separate copy of the pinned dependencies and runs `lake check` without an explicit export.
 
 Compare the results with the [profile records](verification/records.tsv), especially `types.txt`, `inspection.txt`, `axioms.txt`, and the export digest in `summary.json`. Expect times, local paths and resource figures in newly generated logs to differ.
+
+## Replay C0 and its edge-change proof
+
+C0 uses the same locked Lean 4.35.0 toolchain and mathlib package cache in `formal/`. Its [replay script](verification/C0/replay.sh) stages C0's exact 117-file Lean input (113 shared files from `formal/` plus four C0 configuration files from `verification/C0/`) into a fresh directory under `.cache/`, verifies [formal.sha256](verification/C0/formal.sha256), and runs the build, inspection, comparator, export and paranoid kernel checks.
+
+```bash
+export LEAN_NUM_THREADS=3
+bash verification/C0/replay.sh all
+```
+
+To run the edge-change proof for Corollary 7.3 against a staged C0 build directory `$C0_DIR` (printed on the first line of `verification/C0/replay.sh build`), run
+
+```bash
+LEAN_NUM_THREADS=3 bash verification/C0/resilience/replay.sh "$C0_DIR"
+```
+
+See the [C0 verification report](verification/C0/VERIFICATION.md) for the exact scopes, declaration counts and recorded digests.

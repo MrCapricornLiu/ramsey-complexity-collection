@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this collection, its preprints, or the Lean 4 formalizations, please cite this repository."
+title: "Ramsey Complexity: Preprints and Lean 4 Formalizations on Clique Formulas, Proof Complexity, and Multicolor Ramsey Numbers"
+type: software
+authors:
+  - family-names: "Liu"
+    given-names: "Chenghao"
+    affiliation: "Peking University"
+repository-code: "https://github.com/MrCapricornLiu/ramsey-complexity"
+url: "https://github.com/MrCapricornLiu/ramsey-complexity"
+license: MIT
+keywords:
+  - proof complexity
+  - Ramsey theory
+  - polynomial calculus
+  - resolution over parities
+  - Lean 4
+  - formal verification

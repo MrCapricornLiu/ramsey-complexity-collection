@@ -1,6 +1,6 @@
 # What Lean checks
 
-Each paper ends with **Formal statements and scope**. Start there to see which Lean declarations express the claims, which conclusions follow by combining several declarations and which arguments are given in the text alone. The [theorem index](verification/INDEX.md) links directly to the named propositions and their proofs. The [appendix name index](verification/NAMES.md) also includes definitions and auxiliary results cited by short names.
+Each paper ends with **Formal statements and scope**. Start there to see which Lean declarations express the claims, which conclusions follow by combining several declarations and which arguments are given in the text alone. For C1–C6, C5K and C5R, the [theorem index](verification/INDEX.md) links directly to the named propositions and their proofs, and the [appendix name index](verification/NAMES.md) also includes definitions and auxiliary results cited by short names. For C0, see the [C0 proof index](verification/C0/INDEX.md) and [C0 verification report](verification/C0/VERIFICATION.md).
 
 ## Guide by paper
 
@@ -8,6 +8,7 @@ Links in the middle column lead to representative Lean statements. The appendice
 
 | Paper | Main formal results | Where to read the remaining arguments |
 | --- | --- | --- |
+| [C0](papers/C0/paper.pdf) | [Simultaneous finite and limiting bounds](formal/Ramsey/Paper/Results.lean#L16-L72) for [all vertex labelings](formal/Ramsey/Paper/Statement.lean#L37-L45), [multipartite degree](formal/Ramsey/Scale/Upper.lean#L34-L42), [general CNF bounds](formal/Ramsey/Paper/ClauseBounds.lean#L121-L188) and [edge-change resilience](verification/C0/resilience/Resilience.lean#L146-L197) | [Appendix B](papers/C0/source/verification.tex) and the [C0 verification report](verification/C0/VERIFICATION.md) cover the general clique-size extension, asymptotic notation, examples and Appendix A comparisons proved in the text. |
 | [C1](papers/C1/paper.pdf) | [Regular resolution trees](formal/Ramsey/TreeProfile/Goal.lean#L42-L44), the [large-budget bounds](formal/Ramsey/Palette/MaximumChallenge.lean#L58-L61) and the [lower](formal/Ramsey/Expansion/Goal.lean#L19-L26) and [upper](formal/Ramsey/Capacity/Goal.lean#L19-L24) degree bounds for small budgets | [Appendix B](papers/C1/source/verification.tex) identifies the small-budget affine arguments, the common witness comparison and evaluation-time claims proved in the text. |
 | [C2](papers/C2/paper.pdf) | [Ordered positions](formal/Ramsey/Unary/Targets.lean#L78-L82), [fixed lists](formal/Ramsey/Unary/AdditionsGoal.lean#L15-L21), support counts at half density ([lower bound](formal/Ramsey/Unary/EditGoal.lean#L27-L33), [level size](formal/Ramsey/Unary/AdditionsGoal.lean#L23-L31)), [compilation to sequences](formal/Ramsey/Unary/CompilationGoal.lean#L21-L26) and [actual operands](formal/Ramsey/Unary/ActualGoal.lean#L65-L69) | [Appendix A](papers/C2/source/verification.tex) explains the field-size convention, the block presentation and the alternative pigeonhole argument. |
 | [C3](papers/C3/paper.pdf) | The [induced-cost lower bound](formal/Ramsey/Transversal/DenseGoal.lean#L29-L33) and [matching constructions](formal/Ramsey/Transversal/UpperGoal.lean#L64-L68), the [minimum clause fraction](formal/Ramsey/ReserveJanson/MinimumGoal.lean#L53-L55) and [stability](formal/Ramsey/ReserveJanson/StabilityGoal.lean#L60-L62) for the binary Ramsey application with $3m$ positions | [Appendix A](papers/C3/source/verification.tex) explains the endpoint at $\eta=1$. The unrestricted-length total-cost theorem uses additional extension, restriction and stability arguments in the text. |
@@ -40,9 +41,13 @@ A profile is a choice of Lean imports and checks. Its `pairs.tsv` lists the proo
 
 The [record table](verification/records.tsv) counts 286 entries. The pair for `Ramsey.Palette.Maximum.tradeoff` occurs twice, leaving 285 distinct pairs. The union includes 1,858 inspected names and 1,267 shared Lean modules, excluding the top-level import root. The counts include intermediate lemmas, encodings and supporting results. Several statements can contribute to one theorem.
 
+## C0 standalone records
+
+C0 shares 102 core Lean modules and the same Lean 4.35.0 / mathlib lock with the 14 joint profiles, adds nine paper-specific modules in [formal/Ramsey/Paper/](formal/Ramsey/Paper/) and four edge-change modules in [verification/C0/resilience/](verification/C0/resilience/), and keeps its own archived verification bundle under [verification/C0/](verification/C0/). Its core build checks nine theorem–goal pairs across 109 local modules (1,323 distinct declarations and 356 audited names), plus one pair and 73 declarations for Corollary 7.3. See the [C0 verification report](verification/C0/VERIFICATION.md), the [C0 proof index](verification/C0/INDEX.md), and the [offline checker](verification/C0/check.py).
+
 ## Joint verification
 
-The [joint replay record](verification/combined.txt) covers a fresh build of the full collection. Counting the import root gives 1,268 modules. The inventory contains 16,427 distinct local declarations, including definitions and automatically generated auxiliary declarations. The record gives the exact type checks, the digest of the export containing all local declarations and their dependencies, and the outcome of each kernel run. The [reproduction guide](REPRODUCE.md) explains how to regenerate it with the combined inspector. The two-build comparisons below concern the individual profiles.
+The [joint replay record](verification/combined.txt) covers a fresh build of the 14 profiles for C1–C6, C5K and C5R. Counting the import root gives 1,268 modules. The inventory contains 16,427 distinct local declarations, including definitions and automatically generated auxiliary declarations. The record gives the exact type checks, the digest of the export containing all local declarations and their dependencies, and the outcome of each kernel run. The [reproduction guide](REPRODUCE.md) explains how to regenerate it with the combined inspector. The two-build comparisons below concern the individual profiles.
 
 ## Reading a record
 

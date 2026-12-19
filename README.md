@@ -1,10 +1,16 @@
-# Ramsey papers
+# Ramsey complexity
 
-Eight preprints on clique formulas, proof complexity and multicolor Ramsey numbers. Each paper includes a PDF, self-contained LaTeX sources and an appendix mapping its results to a shared Lean 4 development.
+Nine preprints on clique formulas, proof complexity and multicolor Ramsey numbers. Each paper includes a PDF, self-contained LaTeX sources and an appendix mapping its results to a shared Lean 4 development.
 
-For a starting point, **C3** counts how many input clauses are needed to rule out a clique and an independent set. **C4** asks how close a proof can come to the resulting lower bound on its number of lines. For edge colorings, **C5K** gives a six-page construction for two fixed clique sizes.
+For a starting point, **C0** proves simultaneous polynomial calculus degree and parity-resolution size lower bounds for binary Ramsey formulas across all vertex labelings. **C3** counts how many input clauses are needed to rule out a clique and an independent set. **C4** asks how close a proof can come to the resulting lower bound on its number of lines. For edge colorings, **C5K** gives a six-page construction for two fixed clique sizes.
 
 ## Clique formulas and refutations
+
+### C0 · Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas
+
+For a random graph on $N=2^m$ vertices with edge probability $1/2$, the binary Ramsey formula asserts that there is a clique or an independent set of size $3m$. With high probability, refuting the formula requires polynomial calculus degree $\Theta(m^2)$ over every field and $2^{\Theta(m^2)}$ nodes in resolution over parities, simultaneously for every vertex labeling and even after an adversary changes up to $N^{2-\varepsilon}$ edges. The proof controls all fields on a single random multipartite sample using two rounds of edge exposure, integer minors and a common multiplier argument.
+
+[PDF](papers/C0/paper.pdf) · [LaTeX](papers/C0/source/) · [Lean coverage](papers/C0/source/verification.tex) · [C0 proof index](verification/C0/INDEX.md)
 
 ### C1 · How Many Vertex Names Must Move to Make Binary Clique Hard?
 
@@ -58,16 +64,25 @@ For all sufficiently large clique orders $t$, one bound applies to every number 
 
 ## Proofs and reproduction
 
-The [Lean sources](formal/) are shared across the collection. Each [verification profile](VERIFICATION.md) selects an import root, a list of theorem–goal pairs and the evidence for that list. Formal coverage varies by result. For example, C3 formalizes the total-cost result for the binary Ramsey application and gives the unrestricted-length argument in the paper.
+The [Lean sources](formal/) are shared across the collection. For C1–C6, C5K and C5R, each [verification profile](VERIFICATION.md) selects an import root, a list of theorem–goal pairs and the evidence for that list; C0 builds on the same shared Lean 4.35.0 development and keeps its standalone [verification report](verification/C0/VERIFICATION.md), [proof index](verification/C0/INDEX.md) and edge-change proof in [verification/C0/](verification/C0/). Formal coverage varies by result. For example, C3 formalizes the total-cost result for the binary Ramsey application and gives the unrestricted-length argument in the paper.
 
-- [Browse theorem statements and proofs](verification/INDEX.md) or [look up a name from a paper](verification/NAMES.md)
+- [Browse theorem statements and proofs](verification/INDEX.md) (C1–C6, C5K, C5R), [look up a name from a paper](verification/NAMES.md), or open the [C0 proof index](verification/C0/INDEX.md)
 - [Switch papers in Overleaf](REPRODUCE.md#overleaf) using the root [overleaf.tex](overleaf.tex)
 - [Build the papers, check the records or replay the proofs](REPRODUCE.md)
 - [File checksums](SHA256SUMS)
 
-## Related preprint
+## Citation
 
-[Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas](https://github.com/MrCapricornLiu/ramsey-proof-complexity) has its own [PDF](https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/paper.pdf), source files and verification records.
+If you use this collection, its preprints, or the Lean 4 formalizations, please cite this repository (also available via GitHub's **Cite this repository** button from [CITATION.cff](CITATION.cff)):
+
+```bibtex
+@misc{liu2026ramseycomplexity,
+  author       = {Chenghao Liu},
+  title        = {Ramsey Complexity: Preprints and Lean 4 Formalizations on Clique Formulas, Proof Complexity, and Multicolor Ramsey Numbers},
+  year         = {2026},
+  howpublished = {\url{https://github.com/MrCapricornLiu/ramsey-complexity}}
+}
+```
 
 ## License
 
