@@ -1,4 +1,4 @@
-# Ramsey complexity
+# Refutation Complexity of Random Ramsey Formulas and Multicolor Ramsey Lower Bounds
 
 Nine preprints on clique formulas, proof complexity and multicolor Ramsey numbers. Each paper includes a PDF, self-contained LaTeX sources and an appendix mapping its results to a shared Lean 4 development.
 
@@ -78,9 +78,9 @@ If you use this collection, its preprints, or the Lean 4 formalizations, please 
 ```bibtex
 @misc{liu2026ramseycomplexity,
   author       = {Chenghao Liu},
-  title        = {Ramsey Complexity: Preprints and Lean 4 Formalizations on Clique Formulas, Proof Complexity, and Multicolor Ramsey Numbers},
+  title        = {Refutation Complexity of Random Ramsey Formulas and Multicolor Ramsey Lower Bounds},
   year         = {2026},
-  howpublished = {\url{https://github.com/MrCapricornLiu/ramsey-complexity}}
+  howpublished = {\url{https://github.com/MrCapricornLiu/ramsey-complexity-collection}}
 }
 ```
 
