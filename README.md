@@ -77,7 +77,7 @@ If you use this collection, its preprints, or the Lean 4 formalizations, please 
 
 ```bibtex
 @misc{liu2026ramseycomplexity,
-  author       = {Chenghao Liu},
+  author       = {Chenghao Liu and {GPT 6.3 Astra}},
   title        = {Refutation Complexity of Random Ramsey Formulas and Multicolor Ramsey Lower Bounds},
   year         = {2026},
   howpublished = {\url{https://github.com/MrCapricornLiu/ramsey-complexity-collection}}

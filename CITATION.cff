@@ -6,6 +6,7 @@ authors:
   - family-names: "Liu"
     given-names: "Chenghao"
     affiliation: "Peking University"
+  - name: "GPT 6.3 Astra"
 repository-code: "https://github.com/MrCapricornLiu/ramsey-complexity-collection"
 url: "https://github.com/MrCapricornLiu/ramsey-complexity-collection"
 license: MIT
